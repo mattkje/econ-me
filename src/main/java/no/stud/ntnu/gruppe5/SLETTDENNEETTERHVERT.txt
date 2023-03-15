@@ -1,0 +1,45 @@
+Date	 // Description //  Amount // Category // Sender info
+20.02.23 // Food		// 320	   // Food	   // Rema 100
+
+20.02.23,Food,320,Food,Rema 1000
+
+reader.split(",") --> For hver linje danner et object
+
+Transaction trans1 = new Transaction([0],[1].....)
+
+Object --> 20.02.23 + "," --> lesbart produkt
+
+TransactionList --> Nok av transactions
+
+
+
+
+Invoice object --> Date, Amount, Sender Inf, Description, Category
+
+invoice.getAmount() --> Regne sammen ting
+
+invoiceArrayList --> sum( For å regne gjennomsnitt)
+
+
+Da må vi ha:
+
+Et object for både expenses:
+
+	Date, Amount, Sender Inf, Description, Category
+
+Et
+
+
+
+Ting vi må kunne kalkulere:
+
+ - Legg sammen alle summer - DONE
+ - Legg sammen alle summer innen en gitt tidsperiode - DONE
+ - Hent ut siste data
+ - Hent ut spesifikk mengde av data (Siste data)
+
+ TODO:
+
+ - Finn ut om javafx støtter en tabell som er så lang som den må
+ - Fiks legg til bruker
+	- Den må ikke kunne adde en bruker som allerde eksisterer

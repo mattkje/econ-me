@@ -56,6 +56,7 @@ public class FxmlLoginController implements Initializable {
     public void userLogin(ActionEvent event) throws IOException{
         checkLogin();
     }
+
     private void checkLogin() throws IOException {
         Main m = new Main();
 
@@ -101,10 +102,17 @@ public class FxmlLoginController implements Initializable {
         m.changeScene("createNewUser.fxml");
     }
 
+
+
     public String setNewUser(ActionEvent actionEvent) {
-        name.getText().toString();
-        username.getText().toString();
-        password.getText().toString();
-        return null;
+        String nm = name.getText().toString();
+        String usr = username.getText().toString();
+        String pwd = password.getText().toString();
+        return nm+","+usr+","+pwd;
+    }
+
+    public String getFullName(ActionEvent actionEvent) {
+        String nm = name.getText().toString();
+        return nm;
     }
 }

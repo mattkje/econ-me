@@ -23,10 +23,10 @@
          </image>
       </ImageView>
       <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="24.0" prefWidth="720.0">
-        <items>
-          <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" text="Log Out" />
+         <items>
+            <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" text="Log Out" />
             <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" text="About" />
-        </items>
+         </items>
       </ToolBar>
       <Button layoutX="89.0" layoutY="96.0" mnemonicParsing="false" opacity="0.0" prefHeight="222.0" prefWidth="221.0" />
       <Button layoutX="411.0" layoutY="96.0" mnemonicParsing="false" opacity="0.0" prefHeight="222.0" prefWidth="215.0" />
