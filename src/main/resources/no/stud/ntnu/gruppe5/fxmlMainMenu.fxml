@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlLoginController">
+   <children>
+      <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="16.0" prefWidth="600.0">
+        <items>
+          <Button mnemonicParsing="false" prefHeight="13.0" prefWidth="52.0" text="Log Out">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Button>
+        </items>
+      </ToolBar>
+      <Text layoutX="97.0" layoutY="291.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Finance&amp;Me">
+         <font>
+            <Font name="JetBrains Mono Regular" size="22.0" />
+         </font>
+      </Text>
+       <Text layoutX="364.0" layoutY="291.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Commerce&amp;Me">
+           <font>
+               <Font name="JetBrains Mono Regular" size="22.0" />
+           </font>
+       </Text>
+      <Button layoutX="60.0" layoutY="104.0" mnemonicParsing="false" opacity="0.39" prefHeight="218.0" prefWidth="206.0" />
+      <Button layoutX="334.0" layoutY="104.0" mnemonicParsing="false" opacity="0.39" prefHeight="218.0" prefWidth="206.0" />
+      <Text fill="#5e5e5e" layoutX="180.0" layoutY="79.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome &quot;User&quot; !">
+         <font>
+            <Font name="JetBrains Mono Bold" size="25.0" />
+         </font>
+      </Text>
+   </children>
+</AnchorPane>
