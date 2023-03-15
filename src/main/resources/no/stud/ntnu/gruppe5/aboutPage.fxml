@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="titleScreen" prefHeight="405.0" prefWidth="720" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlMainMenuController">
+    <children>
+        <Text fill="#282828" layoutX="293.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1 2023" />
+      <ToolBar prefHeight="40.0" prefWidth="720.0">
+        <items>
+          <Button fx:id="back" mnemonicParsing="false" onAction="#userBack" text="Back" />
+        </items>
+      </ToolBar>
+      <Text layoutX="296.0" layoutY="185.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Created By Gruppe 5" />
+    </children>
+</AnchorPane>

@@ -1,0 +1,45 @@
+package no.stud.ntnu.gruppe5;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class TransactionListTest {
+
+    @Test
+    public void testIfItemIsAddedToArray() {
+        ArrayList<Transaction> transactionArrayList =  new ArrayList<Transaction>();
+        Transaction transaction = new Transaction("15.03.2023", "Groceries", 200, "Food",
+                "Adrian Johansen");
+        transactionArrayList.add(transaction);
+        assertEquals(1,transactionArrayList.size());
+    }
+
+    @Test
+    public void testGetTransactionList(){
+        TransactionList transactionList = new TransactionList();
+        Transaction transaction = new Transaction("15.03.2023", "Cool glasses", 200, "Dirty",
+                "Adrian Johansen");
+        Transaction transaction2 = new Transaction("16.03.2023", "Burger", 4000,
+                "Stinky", "Arne");
+        transactionList.addTransactions(transaction);
+        transactionList.addTransactions(transaction2);
+        System.out.println(transactionList.getAllTransactionList());
+    }
+
+    @Test
+    public void testGetTransactionByDate(){
+        TransactionList transactionList = new TransactionList();
+        Transaction transaction = new Transaction("15.03.2023", "Cool glasses", 200, "Dirty",
+                "Adrian Johansen");
+        Transaction transaction2 = new Transaction("15.03.2023", "Burger", 4000,
+                "Stinky", "Arne");
+        Transaction transaction3 = new Transaction("16.03.2023", "Burger", 4000,
+                "Stinky", "Arne");
+        transactionList.addTransactions(transaction);
+        transactionList.addTransactions(transaction2);
+        System.out.println(transactionList.getTransactionsByDate("15.03.2023"));
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="titleScreen" prefHeight="405.0" prefWidth="720" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlLoginController">
+    <children>
+        <ImageView fitHeight="416.0" fitWidth="728.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../../../Media/Econme.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="econTitle" fitHeight="358.0" fitWidth="637.0" layoutX="46.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../../../Media/title.png" />
+            </image>
+        </ImageView>
+        <PasswordField fx:id="password" layoutX="291.0" layoutY="287.0" promptText="Password" />
+        <TextField fx:id="username" layoutX="291.0" layoutY="255.0" promptText="Username" />
+        <Button fx:id="newUser" alignment="CENTER" contentDisplay="CENTER" layoutX="309.0" layoutY="327.0" mnemonicParsing="false" onAction="#setNewUser" prefHeight="19.0" prefWidth="113.0" style="-fx-background-color: #282828;" text="Create new user" textFill="WHITE">
+            <font>
+                <Font name="JetBrains Mono Regular" size="9.0" />
+            </font></Button>
+        <Text fill="#282828" layoutX="10.0" layoutY="394.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
+            <font>
+                <Font size="9.0" />
+            </font>
+        </Text>
+        <Label fx:id="wrongLogin" layoutX="291.0" layoutY="196.0" />
+      <Label layoutX="322.0" layoutY="196.0" text="Create new user" />
+      <TextField layoutX="291.0" layoutY="224.0" promptText="Full name" />
+    </children>
+</AnchorPane>
