@@ -1,3 +1,7 @@
-10-10-2020,Ting,300,Mat,Rema 1000
-12-12-2022,Tang,320,Clothes,Spar
-13-13-2022,Lol,420,Bok,Akademika
+01.01.2023,Item,251,Item,Item
+02.02.2023,Item,250,Item,Item
+03.02.2023,Item,250,Item,Item
+04.02.2023,Item,250,Item,Item
+05.02.2023,Item,250,Item,Item
+01.03.2023,Item,251,Item,Item
+04.02.2024,Item,251,Item,Item

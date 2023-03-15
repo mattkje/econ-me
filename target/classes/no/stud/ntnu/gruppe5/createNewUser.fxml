@@ -30,6 +30,6 @@
         </Text>
         <Label fx:id="wrongLogin" layoutX="291.0" layoutY="196.0" />
       <Label layoutX="322.0" layoutY="196.0" text="Create new user" />
-      <TextField layoutX="291.0" layoutY="224.0" promptText="Full name" />
+        <TextField fx:id="name" layoutX="291.0" layoutY="224.0" promptText="Full name" />
     </children>
 </AnchorPane>

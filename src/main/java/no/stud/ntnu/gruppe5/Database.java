@@ -122,6 +122,16 @@ public class Database {
         }
         return sum;
     }
+
+    public double sumAmountByCustomMonth(String startDate){
+        double sum = 0;
+        for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
+            if(i.getDate().substring(3,5).equals(startDate.substring(3,5)) && i.getDate().substring(8,10).equals(startDate.substring(8,10))){
+                sum = sum + i.getAmount();
+            }
+        }
+        return sum;
+    }
     /**
      *  Returns filename
      * @return filename as string

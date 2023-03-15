@@ -12,6 +12,9 @@ import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.util.Duration;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -55,21 +58,44 @@ public class FxmlLoginController implements Initializable {
     }
     private void checkLogin() throws IOException {
         Main m = new Main();
-        if(username.getText().toString().equals("admin") && password.getText().toString().equals("admin")) {
-            wrongLogin.setText("Success!");
 
-            m.changeScene("fxmlMainMenu.fxml");
+
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
+            String line = reader.readLine();
+            boolean userExist = false;
+
+            while (line != null) {
+                String[] fields = line.split(",");
+                if (fields[1].equals(username.getText())) {
+                    userExist = true;
+                    if (fields[2].equals(password.getText())) {
+                        m.changeScene("fxmlMainMenu.fxml");
+                        break;
+
+                    } else {
+                        //Wrong password
+                        wrongLogin.setText("Wrong password!");
+                    }
+                }
+                // Reads next line of text from an input source
+                line = reader.readLine();
+            }
+            reader.close();
+            if(!userExist){
+                // Informs the user that it is not an account
+                wrongLogin.setText("User does not exist");
+            }
+        } catch(
+                IOException e) {
+            e.printStackTrace();
+
         }
 
-        else if(username.getText().isEmpty() && password.getText().isEmpty()) {
-            wrongLogin.setText("Please enter user info.");
-        }
-
-
-        else {
-            wrongLogin.setText("Wrong username or password!");
-        }
     }
+
+
     public void createNewUser(ActionEvent event) throws IOException{
         Main m = new Main();
         m.changeScene("createNewUser.fxml");

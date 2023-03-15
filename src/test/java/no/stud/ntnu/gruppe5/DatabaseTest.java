@@ -23,4 +23,10 @@ public class DatabaseTest {
         Database database = new Database("testDatabase");
         System.out.println(database.sumAmountInDatabase());
     }
+
+    @Test
+    public void sumCustomMonthInDatabase(){
+        Database database = new Database("testDatabase");
+        System.out.println(database.sumAmountByCustomMonth("01.02.2023"));
+    }
 }
