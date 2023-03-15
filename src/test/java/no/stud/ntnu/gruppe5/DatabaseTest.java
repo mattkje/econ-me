@@ -10,4 +10,17 @@ public class DatabaseTest {
         Database database = new Database("testDatabase");
         assertEquals("testDatabase.txt",database.getFileName());
     }
+
+    @Test
+    public void convertFiletoArrayListOfTransactions(){
+        Database database = new Database("testDatabase");
+
+        System.out.println(database.convertFiletoArrayListOfTransactions().getAllTransactionList());
+    }
+
+    @Test
+    public void sumAllAmountsInDatabase(){
+        Database database = new Database("testDatabase");
+        System.out.println(database.sumAmountInDatabase());
+    }
 }

@@ -1,0 +1,3 @@
+10-10-2020,Ting,300,Mat,Rema 1000
+12-12-2022,Tang,320,Clothes,Spar
+13-13-2022,Lol,420,Bok,Akademika

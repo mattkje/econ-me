@@ -1,8 +1,8 @@
 package no.stud.ntnu.gruppe5;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import no.stud.ntnu.gruppe5.Transaction;
+
+import java.io.*;
 
 /**
  *  This class contains all necessary commands to read and write from text files
@@ -25,20 +25,103 @@ public class Database {
     }
 
     /**
-     * Allows for adding strings to the database file.
+     * Allows for adding object as string to the database file.
+     * Find the working directory and rewrites the file
      *
-     * @param text, text to be submitted
+     * @param transaction transaction as string to be added
      */
-    public void writeToFile(String text){
+
+    public void writeObjectToFile(Transaction transaction){
+        FileWriter fileWriter = null;
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(this.getFileName()));
-            writer.write(text);
-            writer.close();
+            // Sets file location
+            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            // Writes the object as a string using toDatabaseFormat()
+            fileWriter.write(transaction.toDatabaseFormat());
+            // Jumps to next line
+            fileWriter.write("\n");
         } catch (IOException e) {
+            System.out.println("An error occured");
             e.printStackTrace();;
+        }finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if(fileWriter != null){
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e){
+                e.printStackTrace();
+            }
         }
     }
-    
+
+    /**
+     * Takes each line from a database and converts to object of type Transaction
+     *
+     */
+    public TransactionList convertFiletoArrayListOfTransactions() {
+        TransactionList transactionList = new TransactionList();
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] fields = line.split(",");
+                Transaction tempTransaction = new Transaction(fields[0],fields[1],Integer.parseInt(fields[2]),fields[3],fields[4]);
+                transactionList.addTransactions(tempTransaction);
+                // Reads next line of text from an input source
+                line = reader.readLine();
+            }
+
+            reader.close();
+        } catch(
+                IOException e) {
+            e.printStackTrace();
+
+        }
+        return transactionList;
+    }
+
+    /**
+     * Stores the data of a new user when the correct data is inputted
+     */
+    public void createAccountAndStoreData(String username, String password){
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            // Writes the object as a string using toDatabaseFormat()
+            fileWriter.write(username + "," + password);
+            // Jumps to next line
+            fileWriter.write("\n");
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();;
+        }finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if(fileWriter != null){
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * Sums the value of the amount in any given Transaction database
+     */
+    public double sumAmountInDatabase(){
+        double sum = 0;
+        for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
+            sum = sum + i.getAmount();
+        }
+        return sum;
+    }
     /**
      *  Returns filename
      * @return filename as string
