@@ -16,17 +16,31 @@ public class FxmlMainMenuController{
     private Button about;
     private ImageView finance;
 
-
+    /**
+     * Logs out the user and redirects to the login page using a JavaFX ActionEvent.
+     * @param event "Log out" button
+     * @throws IOException
+     */
     public void userLogOut(ActionEvent event) throws IOException{
         Main m = new Main();
         m.changeScene("fxmlLogin2.fxml");
     }
 
+    /**
+     * Redirects to the about page using a JavaFX ActionEvent.
+     * @param event "About" button
+     * @throws IOException
+     */
     public void programInfo(ActionEvent event) throws IOException{
         Main m = new Main();
         m.changeScene("aboutPage.fxml");
     }
 
+    /**
+     * Redirects to the main menu page using a JavaFX ActionEvent.
+     * @param event "Back" button
+     * @throws IOException
+     */
     public void userBack(ActionEvent event) throws IOException{
         Main m = new Main();
         m.changeScene("fxmlMainMenu.fxml");

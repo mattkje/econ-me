@@ -59,6 +59,10 @@ public class FxmlLoginController implements Initializable {
         checkLogin();
     }
 
+    /**
+     * Checks if the user given exists in the database
+     * @throws IOException
+     */
     private void checkLogin() throws IOException {
         Main m = new Main();
 
@@ -98,7 +102,11 @@ public class FxmlLoginController implements Initializable {
 
     }
 
-
+    /**
+     * Creates a new user by changing the scene to "createNewUser.fxml".
+     * @param event
+     * @throws IOException
+     */
     public void createNewUser(ActionEvent event) throws IOException{
         Main m = new Main();
         m.changeScene("createNewUser.fxml");
@@ -151,6 +159,11 @@ public class FxmlLoginController implements Initializable {
         }
     }
 
+    /**
+     * Returns the full name from ActionEvent
+     * @param actionEvent
+     * @return the full name as String
+     */
     public String getFullName(ActionEvent actionEvent) {
         String nm = name.getText().toString();
         return nm;
