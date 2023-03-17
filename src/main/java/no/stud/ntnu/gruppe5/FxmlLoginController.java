@@ -19,6 +19,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class FxmlLoginController implements Initializable {
@@ -29,6 +30,8 @@ public class FxmlLoginController implements Initializable {
     private Button button;
     @FXML
     private Label wrongLogin;
+    @FXML
+    private Label wrongUser;
     @FXML
     private TextField username;
     @FXML
