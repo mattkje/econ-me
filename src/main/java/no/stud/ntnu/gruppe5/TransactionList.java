@@ -72,7 +72,7 @@ public class TransactionList {
      */
     public String toStringFr(Transaction transaction){
         return transaction.getDate() + ", " + transaction.getAmount() + ", " + transaction.getSender() + ", " +
-                    transaction.getDescription() + ", " + transaction.getCategory();
+                    transaction.getDescription() + ", " + transaction.getCategory() + ", " +transaction.getIsIncome();
     }
 
     public ArrayList<Transaction> getTransactionArrayList() {

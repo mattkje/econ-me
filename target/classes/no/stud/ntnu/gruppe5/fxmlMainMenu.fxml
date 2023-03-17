@@ -28,7 +28,7 @@
             <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" text="About" />
          </items>
       </ToolBar>
-      <Button layoutX="89.0" layoutY="96.0" mnemonicParsing="false" opacity="0.0" prefHeight="222.0" prefWidth="221.0" />
+      <Button layoutX="89.0" layoutY="96.0" mnemonicParsing="false" onAction="#financeMe" opacity="0.0" prefHeight="222.0" prefWidth="221.0" />
       <Button layoutX="411.0" layoutY="96.0" mnemonicParsing="false" opacity="0.0" prefHeight="222.0" prefWidth="215.0" />
       <Text fill="#282828" layoutX="10.0" layoutY="394.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
          <font>

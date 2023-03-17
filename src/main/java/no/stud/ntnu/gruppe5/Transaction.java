@@ -23,6 +23,8 @@ public class Transaction {
     private String category;
     // Name of sender - Company or person
     private String sender;
+    // Checks if the value is positive or negative for the account
+    private boolean isIncome;
 
     /**
      * Constructor for a single Transaction.
@@ -32,13 +34,14 @@ public class Transaction {
      * @param category Category of item as string
      * @param sender Name of sender as string
      */
-    public Transaction(String date, String description, double amount, String category, String sender) {
+    public Transaction(String date, String description, double amount, String category, String sender,boolean isIncome) {
         // TODO: Add exception handling
         this.date = date;
         this.description = description;
         this.amount = amount;
         this.category = category;
         this.sender = sender;
+        this.isIncome = isIncome;
     }
 
     /**
@@ -103,12 +106,22 @@ public class Transaction {
         return this.sender;
     }
 
+
+    /**
+     * Returns a boolean value indicating whether transactionen is a income or not.
+     * @return true if the transaction is an income, false otherwise
+     */
+    public boolean getIsIncome(){
+        return this.isIncome;
+    }
+
+
+
     /**
      * Converts the object to a string to be added to a database
      */
-
     public String toDatabaseFormat(){
         return this.getDate() + "," + this.getDescription() + "," + this.getAmount() +
-                "," + this.getCategory() + "," + this.getSender();
+                "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
     }
 }

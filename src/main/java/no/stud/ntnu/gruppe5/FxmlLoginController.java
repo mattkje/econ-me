@@ -11,10 +11,12 @@ import javafx.scene.image.ImageView;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -102,17 +104,57 @@ public class FxmlLoginController implements Initializable {
         m.changeScene("createNewUser.fxml");
     }
 
+    /**
+     * Sets a new user and checks if the entered username already exist in the database.
+     * Gives the user feedback if the user already exists. Creates and stores new user
+     * in database "accountsAndPasswords.txt" if successful
+     * @param actionEvent User clicks on "create user" button
+     */
+    public void setNewUser(ActionEvent actionEvent) {
+        Main m = new Main();
+        if (!username.getText().isEmpty() && !name.getText().isEmpty() && !password.getText().isEmpty()){
+            try {
+                BufferedReader reader = new BufferedReader(
+                        new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
+                String line = reader.readLine();
+                boolean userExist = false;
 
+                while(line != null){
+                    String[] fields = line.split(",");
+                    if(fields[1].equals(username.getText())){
+                        userExist = true;
+                    }
+                    line = reader.readLine();
+                }
+                if(!userExist){
+                    FileWriter fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt", true);
+                    // Jumps to next line
+                    fileWriter.write("\n");
+                    // Writes the object as a string using toDatabaseFormat()
+                    fileWriter.write(name.getText() + "," + username.getText() + "," + password.getText());
+                    fileWriter.flush();
+                    fileWriter.close();
+                    m.changeScene("fxmlLogin2.fxml");
+                    // TODO: Fix this shit please idfk
+                    // TODO: This message does not appear like it should
+                    wrongLogin.setText("Successfully added new user");
 
-    public String setNewUser(ActionEvent actionEvent) {
-        String nm = name.getText().toString();
-        String usr = username.getText().toString();
-        String pwd = password.getText().toString();
-        return nm+","+usr+","+pwd;
+                }else{
+                    wrongUser.setText("User already exists");
+                }
+            } catch(
+                    IOException e) {
+                e.printStackTrace();
+            }
+        }else {
+            wrongUser.setText("Please fill all fields!");
+        }
     }
 
     public String getFullName(ActionEvent actionEvent) {
         String nm = name.getText().toString();
         return nm;
     }
+
+
 }

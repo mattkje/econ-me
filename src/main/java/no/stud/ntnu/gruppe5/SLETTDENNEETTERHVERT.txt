@@ -35,11 +35,22 @@ Ting vi må kunne kalkulere:
 
  - Legg sammen alle summer - DONE
  - Legg sammen alle summer innen en gitt tidsperiode - DONE
- - Hent ut siste data
- - Hent ut spesifikk mengde av data (Siste data)
+ - Hent ut siste data (index[-1]) // Vi må ha enn funksjon som tar inn custom tall - DONE
+ - Hent ut spesifikk mengde av data (Siste data) (index[-1:-1]) Vi må ha en funksjon inn som tar custom tall - DONE
+
+ I GUI: Hvis bruker skriver / velger ingen start eller slutt --> Start = slutt / Slutt = start
+ - HentSisteData(Starttall,Slutttall){
+
+ }
 
  TODO:
 
  - Finn ut om javafx støtter en tabell som er så lang som den må
  - Fiks legg til bruker
 	- Den må ikke kunne adde en bruker som allerde eksisterer
+
+- Lag en funksjon for regning av alle databaser
+- Vi må også fikse GUI
+
+- I transactionsList
+    - En funksjon som henter ut en liste som er bare negativ og bare positiv

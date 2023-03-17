@@ -32,5 +32,10 @@ public class FxmlMainMenuController{
         m.changeScene("fxmlMainMenu.fxml");
     }
 
+    public void financeMe(ActionEvent event) throws IOException{
+        Main m = new Main();
+        m.changeWindow("financeMe.fxml");
+    }
+
 
 }

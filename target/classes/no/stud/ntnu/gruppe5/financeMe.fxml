@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlFinanceController">
+    <center>
+        <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Overview">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <Label fx:id="accountName1" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-border-color: #000000;" text="account1">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="17.0" />
+                                    </font></Label>
+                                <Label fx:id="accountName2" layoutX="82.0" layoutY="219.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-border-color: #000000;" text="account2">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="17.0" />
+                                    </font></Label>
+                                <Label fx:id="accountName3" layoutX="82.0" layoutY="293.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-border-color: #000000;" text="account3">
+                                    <font>
+                                        <Font size="17.0" />
+                                    </font></Label>
+                                <Label fx:id="accountName4" layoutX="82.0" layoutY="368.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-border-color: #000000;" text="account4">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="17.0" />
+                                    </font></Label>
+                                <Text layoutX="82.0" layoutY="114.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Accounts:">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="34.0" />
+                                    </font>
+                                </Text>
+                                <Label fx:id="account1" alignment="CENTER_RIGHT" layoutX="246.0" layoutY="162.0" prefHeight="35.0" prefWidth="239.0" text="Empty">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="24.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="account2" alignment="CENTER_RIGHT" layoutX="235.0" layoutY="236.0" prefHeight="35.0" prefWidth="251.0" text="Empty">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="24.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="account3" alignment="CENTER_RIGHT" layoutX="235.0" layoutY="310.0" prefHeight="35.0" prefWidth="251.0" text="Empty">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="24.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="account4" alignment="CENTER_RIGHT" layoutX="234.0" layoutY="385.0" prefHeight="35.0" prefWidth="252.0" text="Empty">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="24.0" />
+                                    </font>
+                                </Label>
+                            </children></AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Transactions">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <TableView fx:id="transaction" fixedCellSize="8.0" layoutX="42.0" layoutY="73.0" prefHeight="541.0" prefWidth="1186.0">
+                                    <columns>
+                                        <TableColumn fx:id="date" prefWidth="75.0" text="Date" />
+                                        <TableColumn fx:id="description" prefWidth="75.0" text="Description" />
+                                        <TableColumn fx:id="amount" prefWidth="75.0" text="Amount" />
+                                        <TableColumn fx:id="category" prefWidth="75.0" text="Category" />
+                                        <TableColumn fx:id="sender" prefWidth="75.0" text="Sender" />
+                                        <TableColumn prefWidth="75.0" text="Actions" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                                <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="1280.0">
+                                    <items>
+                                        <Button mnemonicParsing="false" text="Add expense" />
+                                        <Button mnemonicParsing="false" text="Add income" />
+                                    </items>
+                                </ToolBar>
+                            </children></AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Budget">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <Text layoutX="115.0" layoutY="176.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This months savings:">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="28.0" />
+                                    </font>
+                                </Text>
+                                <Text layoutX="115.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This years savings:">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="28.0" />
+                                    </font>
+                                </Text>
+                                <Label fx:id="savingsMonth" layoutX="115.0" layoutY="195.0" prefHeight="35.0" prefWidth="239.0" text="Empty" textFill="#469451">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="40.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="savingsYear" layoutX="115.0" layoutY="321.0" prefHeight="35.0" prefWidth="251.0" text="Empty" textFill="#469451">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="40.0" />
+                                    </font>
+                                </Label>
+                                <BarChart layoutX="640.0" layoutY="121.0">
+                                    <xAxis>
+                                        <CategoryAxis side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis side="LEFT" />
+                                    </yAxis>
+                                </BarChart>
+                                <Label layoutX="682.0" layoutY="81.0" text="This month">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="28.0" />
+                                    </font>
+                                </Label>
+                                <ToolBar layoutY="601.0" prefHeight="40.0" prefWidth="1280.0">
+                                    <items>
+                                        <Button mnemonicParsing="false" text="Edit budget" />
+                                        <Button mnemonicParsing="false" text="Add custom expence" />
+                                    </items>
+                                </ToolBar>
+
+                            </children></AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Financial help">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <top>
+        <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <items>
+                <Button mnemonicParsing="false" text="Log out" />
+                <Button mnemonicParsing="false" text="Settings" />
+                <Button alignment="TOP_LEFT" mnemonicParsing="false" text="Main Menu" />
+                <Label nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="1050.0" text="Finance &amp; Me">
+                    <font>
+                        <Font name="Segoe UI Light" size="28.0" />
+                    </font>
+                </Label>
+            </items>
+        </ToolBar>
+    </top>
+</BorderPane>

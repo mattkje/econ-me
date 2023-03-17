@@ -12,7 +12,7 @@ public class TransactionListTest {
     public void testIfItemIsAddedToArray() {
         ArrayList<Transaction> transactionArrayList =  new ArrayList<Transaction>();
         Transaction transaction = new Transaction("15.03.2023", "Groceries", 200, "Food",
-                "Adrian Johansen");
+                "Adrian Johansen",false);
         transactionArrayList.add(transaction);
         assertEquals(1,transactionArrayList.size());
     }
@@ -21,9 +21,9 @@ public class TransactionListTest {
     public void testGetTransactionList(){
         TransactionList transactionList = new TransactionList();
         Transaction transaction = new Transaction("15.03.2023", "Cool glasses", 200, "Dirty",
-                "Adrian Johansen");
+                "Adrian Johansen",false);
         Transaction transaction2 = new Transaction("16.03.2023", "Burger", 4000,
-                "Stinky", "Arne");
+                "Stinky", "Arne",false);
         transactionList.addTransactions(transaction);
         transactionList.addTransactions(transaction2);
         System.out.println(transactionList.getAllTransactionList());
@@ -33,11 +33,11 @@ public class TransactionListTest {
     public void testGetTransactionByDate(){
         TransactionList transactionList = new TransactionList();
         Transaction transaction = new Transaction("15.03.2023", "Cool glasses", 200, "Dirty",
-                "Adrian Johansen");
+                "Adrian Johansen",false);
         Transaction transaction2 = new Transaction("15.03.2023", "Burger", 4000,
-                "Stinky", "Arne");
+                "Stinky", "Arne",false);
         Transaction transaction3 = new Transaction("16.03.2023", "Burger", 4000,
-                "Stinky", "Arne");
+                "Stinky", "Arne",false);
         transactionList.addTransactions(transaction);
         transactionList.addTransactions(transaction2);
         System.out.println(transactionList.getTransactionsByDate("15.03.2023"));
