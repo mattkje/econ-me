@@ -42,4 +42,19 @@ public class TransactionListTest {
         transactionList.addTransactions(transaction2);
         System.out.println(transactionList.getTransactionsByDate("15.03.2023"));
     }
+
+    @Test
+    public void testGetTransactionBySpecifiedArea(){
+        TransactionList transactionList = new TransactionList();
+        Transaction transaction = new Transaction("15.03.2023", "Cool glasses", 200, "Dirty",
+                "Adrian Johansen",false);
+        Transaction transaction2 = new Transaction("15.03.2023", "Burger", 4000,
+                "Stinky", "Arne",false);
+        Transaction transaction3 = new Transaction("16.03.2023", "Burger", 4000,
+                "Stinky", "Arne",false);
+        transactionList.addTransactions(transaction);
+        transactionList.addTransactions(transaction2);
+        transactionList.addTransactions(transaction3);
+        assertEquals(transactionList.getTransactionArrayList(),transactionList.getTransactionsInSpecificArea(1,5));
+    }
 }

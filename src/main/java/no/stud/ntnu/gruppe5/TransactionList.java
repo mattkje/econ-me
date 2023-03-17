@@ -1,6 +1,7 @@
 package no.stud.ntnu.gruppe5;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * List containing all transactions. One list for each type of transaction (Invoice, Income and expenses).
@@ -66,6 +67,69 @@ public class TransactionList {
     }
 
     /**
+     * Has two int parameters that returns all the Transaction objects in the ArrayList of Transaction between those
+     * values. Checks if given values are matching what is required to prevent errors from happening. This returns an
+     * ArrayList of Transaction objects.
+     * @param startValue the starting value of the range
+     * @param endValue the ending value of the range
+     * @return an ArrayList of Transaction object that falls within
+     * the specified range, in reverse order
+     *
+     */
+    public ArrayList<Transaction> getTransactionsInSpecificArea(int startValue, int endValue){
+        ArrayList<Transaction> areaOfTransactions = new ArrayList<>();
+        int n = endValue - startValue;
+        if(n >= 0){
+            if(n >= transactionArrayList.size()){
+                n = transactionArrayList.size()-1;
+            }
+            for (int i = n;i >= 0; i--){
+                areaOfTransactions.add(transactionArrayList.get(i));
+            }
+        }
+        Collections.reverse(areaOfTransactions);
+        return areaOfTransactions;
+    }
+
+    /**
+     * checks if the Transaction objects inside transactionArrayList has a true isIncome field, then adds that
+     * Transaction to a list of Transactions that are income.
+     * @return returns the list of income
+     */
+    public ArrayList<Transaction> getTransactionsIncome(){
+        ArrayList<Transaction> income = new ArrayList<>();
+        for (Transaction transaction : transactionArrayList){
+            if(transaction.getIsIncome()){
+                income.add(transaction);
+            }
+        }
+        return income;
+    }
+
+    /**
+     * checks if the Transaction objects inside transactionArrayList has a false isIncome field, then adds that
+     * Transaction to a list of Transactions that are expenses.
+     * @return returns the list of expenses
+     */
+    public ArrayList<Transaction> getTransactionsExpenses(){
+        ArrayList<Transaction> expense = new ArrayList<>();
+        for (Transaction transaction : transactionArrayList){
+            if(!transaction.getIsIncome()){
+                expense.add(transaction);
+            }
+        }
+        return expense;
+    }
+
+    /**
+     * returns the newest Transaction object added to the ArrayList
+     * @return returns a Transaction
+     */
+    public Transaction getLatestTransaction(){
+        return this.getTransactionArrayList().get(-1);
+    }
+
+    /**
      * Makes a String of an object of Transaction so that it is readable
      * @param transaction object of Transaction to make into String
      * @return returns a String with info of a Transaction
@@ -75,6 +139,10 @@ public class TransactionList {
                     transaction.getDescription() + ", " + transaction.getCategory() + ", " +transaction.getIsIncome();
     }
 
+    /**
+     * returns the ArrayList of transactionArrayList
+     * @return the transactionArrayList
+     */
     public ArrayList<Transaction> getTransactionArrayList() {
         return transactionArrayList;
     }
