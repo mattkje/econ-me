@@ -31,7 +31,9 @@ public class Main extends Application {
     public void changeWindow(String fxml) throws IOException{
         Parent pane = FXMLLoader.load(getClass().getResource(fxml));
         stg.setHeight(720);
+        stg.setMinHeight(630);
         stg.setWidth(1280);
+        stg.setMinWidth(1000);
         stg.getScene().setRoot(pane);
         stg.setResizable(true);
     }
