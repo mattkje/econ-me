@@ -63,6 +63,14 @@ public class Transaction {
     }
 
     /**
+     * Returns a boolean value indicating whether transactionen is a income or not.
+     * @return true if the transaction is an income, false otherwise
+     */
+    public boolean getIsIncome(){
+        return this.isIncome;
+    }
+
+    /**
      * Getter method for amount.
      *
      * @return amount as int
@@ -105,17 +113,6 @@ public class Transaction {
     public String getSender(){
         return this.sender;
     }
-
-
-    /**
-     * Returns a boolean value indicating whether transactionen is a income or not.
-     * @return true if the transaction is an income, false otherwise
-     */
-    public boolean getIsIncome(){
-        return this.isIncome;
-    }
-
-
 
     /**
      * Converts the object to a string to be added to a database

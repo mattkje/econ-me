@@ -16,7 +16,7 @@ public class TransactionList {
      * Constructs an empty arrayList of type Transaction
      */
     public TransactionList(){
-        this.transactionArrayList =  new ArrayList<Transaction>();
+        this.transactionArrayList = new ArrayList<>();
     }
 
     /**
