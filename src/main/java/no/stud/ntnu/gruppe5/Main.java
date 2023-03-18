@@ -28,6 +28,18 @@ public class Main extends Application {
         stg.getScene().setRoot(pane);
     }
 
+    public void selectEdition(String fxml) throws IOException{
+        Parent pane = FXMLLoader.load(getClass().getResource(fxml));
+        stg.setHeight(720);
+        stg.setWidth(630);
+        stg.getScene().setRoot(pane);
+        stg.setResizable(false);
+    }
+
+    public void reset(){
+        stg.close();
+    }
+
     public void changeWindow(String fxml) throws IOException{
         Parent pane = FXMLLoader.load(getClass().getResource(fxml));
         stg.setHeight(720);

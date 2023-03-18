@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.fxml.FXML;
+import javafx.stage.Stage;
+
 import java.io.IOException;
 
 public class FxmlMainMenuController{
@@ -48,8 +50,12 @@ public class FxmlMainMenuController{
 
     public void financeMe(ActionEvent event) throws IOException{
         Main m = new Main();
-        m.changeWindow("financeMe.fxml");
+        m.reset();
     }
 
 
+    public void commerceMe(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.changeWindow("commerceMe.fxml");
+    }
 }

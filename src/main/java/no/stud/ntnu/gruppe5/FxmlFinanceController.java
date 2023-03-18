@@ -10,6 +10,7 @@ import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 import javax.xml.crypto.Data;
 import java.io.IOException;
@@ -20,7 +21,8 @@ public class FxmlFinanceController implements Initializable {
 
     public void logOut(ActionEvent event) throws IOException {
         Main m = new Main();
-        m.changeScene("fxmlLogin2.fxml");
+        m.reset();
+        m.start(new Stage());
     }
 
     @Override
