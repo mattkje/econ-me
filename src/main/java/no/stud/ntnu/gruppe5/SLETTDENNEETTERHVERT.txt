@@ -14,7 +14,7 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
 
 - Finance & Me:
     -Overview:
-        - Display atleast 1 account (do the rest later)
+        - Display at least 1 account (do the rest later)
         - See if we can put a calendar on the right side
 
     - Transactions:
