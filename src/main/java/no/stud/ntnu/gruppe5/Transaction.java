@@ -76,7 +76,9 @@ public class Transaction {
      * @return amount as int
      */
     public double getAmount(){
-        this.amount = Math.round(amount*100.0)/100.0;
+        if(!this.getIsIncome()){
+            this.amount = -this.amount;
+        }
         return this.amount;
     }
 

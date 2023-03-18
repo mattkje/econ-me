@@ -1,49 +1,54 @@
-Date	 // Description //  Amount // Category // Sender info
-20.02.23 // Food		// 320	   // Food	   // Rema 100
+Date	 // Description //  Amount // Category // Sender info // IsIncome
+20.02.23 // Food		// 320	   // Food	   // Rema 100    // false
 
-20.02.23,Food,320,Food,Rema 1000
+/////////////////////////////////////////////////////////////////////////
+///////////////////////////// TO-DO /////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////
 
-reader.split(",") --> For hver linje danner et object
+- Application:
+    - Universal default size
+    - Ability to change size if needed
 
-Transaction trans1 = new Transaction([0],[1].....)
+- Create new user:
+    - fix uppercase og lowercase slik at du ikke kan ha en konto med begge
 
-Object --> 20.02.23 + "," --> lesbart produkt
+- Finance & Me:
+    -Overview:
+        - Display atleast 1 account (do the rest later)
+        - See if we can put a calendar on the right side
 
-TransactionList --> Nok av transactions
+    - Transactions:
+        - Implementer denne: https://stackoverflow.com/questions/43851194/javafx-sort-tableview-column-by-date-dd-mm-yyyy-format
+        - Implement add income button and functionality
+        - Implement add expense button and functionality
+        - Implement a search function
+        - Implement an edit function (Not important for MVP)
 
+     - Budget:
+        - Implement a method that calculates income - expenses and puts in balance list based on date
+            - Use GetTransactionExpenses() and GetIncomeInvoice() functions in TransactionList class
+        - Filtering that list and showing per month
+        - Filtering that list and showing per year
+        - Implement graphing if possible
+        - Implement budget editing / budget control
+            - Budget concept:
+                - The user gives limits based on categories in the database
+                - We compare limit vs actual spending and show on graph
+     - Financial help
+        - NOT IMPORTANT FOR MVP
 
+/////////////////////////////////////////////////////////////////////////
+////////////////////////// Known bugs ///////////////////////////////////
+/////////////////////////////////////////////////////////////////////////
 
+- Finance & Me:
+    - Sorting by date not working
+    - Sorting by amount not working
+    - First item in list does not display negative value if negative
 
-Invoice object --> Date, Amount, Sender Inf, Description, Category
-
-invoice.getAmount() --> Regne sammen ting
-
-invoiceArrayList --> sum( For å regne gjennomsnitt)
-
-
-Da må vi ha:
-
-Et object for både expenses:
-
-	Date, Amount, Sender Inf, Description, Category
-
-Et
-
-
-
-Ting vi må kunne kalkulere:
-
- - Legg sammen alle summer - DONE
- - Legg sammen alle summer innen en gitt tidsperiode - DONE
- - Hent ut siste data (index[-1]) // Vi må ha enn funksjon som tar inn custom tall - DONE
- - Hent ut spesifikk mengde av data (Siste data) (index[-1:-1]) Vi må ha en funksjon inn som tar custom tall - DONE
-
- I GUI: Hvis bruker skriver / velger ingen start eller slutt --> Start = slutt / Slutt = start
- - HentSisteData(Starttall,Slutttall){
-
- }
-
- TODO:
+/////////////////////////////////////////////////////////////////////////
+//////////////////////////// DONE ///////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////
 
  - Finn ut om javafx støtter en tabell som er så lang som den må
  - Fiks legg til bruker
@@ -54,3 +59,16 @@ Ting vi må kunne kalkulere:
 
 - I transactionsList
     - En funksjon som henter ut en liste som er bare negativ og bare positiv
+
+ - Legg sammen alle summer - DONE
+ - Legg sammen alle summer innen en gitt tidsperiode - DONE
+ - Hent ut siste data (index[-1]) // Vi må ha enn funksjon som tar inn custom tall - DONE
+ - Hent ut spesifikk mengde av data (Siste data) (index[-1:-1]) Vi må ha en funksjon inn som tar custom tall - DONE
+
+ I GUI: Hvis bruker skriver / velger ingen start eller slutt --> Start = slutt / Slutt = start
+ - HentSisteData(Starttall,Slutttall){
+
+
+
+
+

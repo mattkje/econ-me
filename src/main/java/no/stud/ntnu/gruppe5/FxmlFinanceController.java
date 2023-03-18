@@ -25,9 +25,27 @@ public class FxmlFinanceController implements Initializable {
         m.start(new Stage());
     }
 
+    @FXML private TableView<Transaction> transaction;
+    @FXML private TableColumn<Transaction,String> date;
+    @FXML private TableColumn<Transaction,String> description;
+    @FXML private TableColumn<Transaction,Double> amount;
+    @FXML private TableColumn<Transaction,String>category;
+    @FXML private TableColumn<Transaction,String> sender;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
+        date.setCellValueFactory(new PropertyValueFactory<Transaction,String>("date"));
+        description.setCellValueFactory(new PropertyValueFactory<Transaction,String>("description"));
+        amount.setCellValueFactory(new PropertyValueFactory<Transaction,Double>("amount"));
+        category.setCellValueFactory(new PropertyValueFactory<Transaction,String>("category"));
+        sender.setCellValueFactory(new PropertyValueFactory<Transaction,String>("sender"));
 
+
+        Database database = new Database("personalTransactions");
+        ObservableList<Transaction> observableList = FXCollections.observableArrayList();
+        observableList.addAll(database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
+        System.out.println(observableList);
+        transaction.setItems(observableList);
     }
 
 }

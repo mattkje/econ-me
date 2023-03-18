@@ -72,7 +72,7 @@
                             </ToolBar>
                             </top>
                             <center>
-                                <TableView fx:id="transaction" fixedCellSize="8.0" layoutX="42.0" layoutY="73.0" prefHeight="541.0" prefWidth="1186.0">
+                                <TableView fx:id="transaction" fixedCellSize="20.0" layoutX="42.0" layoutY="73.0" prefHeight="541.0" prefWidth="1186.0">
                                     <columns>
                                         <TableColumn fx:id="date" prefWidth="75.0" text="Date" />
                                         <TableColumn fx:id="description" prefWidth="75.0" text="Description" />
