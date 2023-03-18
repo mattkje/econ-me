@@ -19,7 +19,7 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
 
     - Transactions:
         - Implementer denne: https://stackoverflow.com/questions/43851194/javafx-sort-tableview-column-by-date-dd-mm-yyyy-format
-        - Implement add income button and functionality
+        - Implement add income button and functionality - https://stackoverflow.com/questions/44147595/get-more-than-two-inputs-in-a-javafx-dialog
         - Implement add expense button and functionality
         - Implement a search function
         - Implement an edit function (Not important for MVP)
