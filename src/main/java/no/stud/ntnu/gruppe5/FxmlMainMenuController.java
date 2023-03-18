@@ -50,7 +50,7 @@ public class FxmlMainMenuController{
 
     public void financeMe(ActionEvent event) throws IOException{
         Main m = new Main();
-        m.reset();
+        m.changeWindow("financeMe.fxml");
     }
 
 

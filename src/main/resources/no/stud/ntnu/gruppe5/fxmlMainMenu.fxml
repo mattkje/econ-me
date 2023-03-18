@@ -34,7 +34,7 @@
                   </image>
                </ImageView>
             </graphic></Button>
-         <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #3252FC; -fx-border-color: #263CBD; -fx-border-radius: 40px; -fx-border-width: 10px;">
+         <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #00B3FF; -fx-border-color: #1D6EFF; -fx-border-radius: 40px; -fx-border-width: 10px;">
             <graphic>
                <ImageView fitHeight="150.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
                   <image>

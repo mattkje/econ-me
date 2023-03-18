@@ -5,33 +5,33 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="titleScreen" prefHeight="405.0" prefWidth="720" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlLoginController">
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlLoginController">
    <children>
-      <ImageView fitHeight="416.0" fitWidth="728.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../Media/Econme.png" />
+            <Image url="@../../../../Media/Econme3.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="econTitle" fitHeight="358.0" fitWidth="637.0" layoutX="46.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="econTitle" fitHeight="101.0" fitWidth="505.0" layoutX="126.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../Media/title.png" />
          </image>
       </ImageView>
-      <TextField fx:id="username" layoutX="291.0" layoutY="220.0" promptText="Username" />
-      <PasswordField fx:id="password" layoutX="291.0" layoutY="255.0" promptText="Password" />
-      <Button fx:id="button" layoutX="339.0" layoutY="294.0" mnemonicParsing="false" onAction="#userLogin"  style="-fx-background-color: #282828;" text="Login" textFill="WHITE">
+      <TextField fx:id="username" layoutX="213.0" layoutY="318.0" prefHeight="42.0" prefWidth="204.0" promptText="Username" style="-fx-background-radius: 40px;" />
+      <PasswordField fx:id="password" layoutX="213.0" layoutY="369.0" prefHeight="42.0" prefWidth="204.0" promptText="Password" style="-fx-background-radius: 40px;" />
+      <Button fx:id="button" layoutX="270.0" layoutY="436.0" mnemonicParsing="false" onAction="#userLogin" prefHeight="42.0" prefWidth="91.0" style="-fx-background-color: #282828; -fx-background-radius: 20px;" text="Login" textFill="WHITE">
          <font>
-            <Font name="JetBrains Mono Regular" size="12.0" />
+            <Font name="Segoe UI Bold" size="16.0" />
          </font></Button>
-      <Button fx:id="newUser" alignment="CENTER" contentDisplay="CENTER" layoutX="308.0" layoutY="331.0" mnemonicParsing="false" onAction="#createNewUser" prefHeight="19.0" prefWidth="113.0" style="-fx-background-color: #282828;" text="Create new user" textFill="WHITE">
+      <Button fx:id="newUser" alignment="CENTER" contentDisplay="CENTER" layoutX="248.0" layoutY="487.0" mnemonicParsing="false" onAction="#createNewUser" prefHeight="25.0" prefWidth="136.0" style="-fx-background-color: #282828; -fx-background-radius: 20px;" text="Create new user" textFill="WHITE">
          <font>
-            <Font name="JetBrains Mono Regular" size="9.0" />
+            <Font name="Segoe UI" size="13.0" />
          </font></Button>
-      <Text fill="#282828" layoutX="10.0" layoutY="394.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
+      <Text fill="#282828" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
          <font>
             <Font size="9.0" />
          </font>
       </Text>
-      <Label fx:id="wrongLogin" layoutX="291.0" layoutY="196.0" />
+      <Label fx:id="wrongLogin" layoutX="227.0" layoutY="284.0"  />
    </children>
 </AnchorPane>

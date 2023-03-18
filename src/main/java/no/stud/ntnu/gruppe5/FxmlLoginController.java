@@ -12,6 +12,7 @@ import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.BufferedReader;
@@ -60,6 +61,11 @@ public class FxmlLoginController implements Initializable {
 
     public void userLogin(ActionEvent event) throws IOException{
         checkLogin();
+    }
+
+    public void back(ActionEvent event) throws IOException{
+        Main m = new Main();
+        m.changeScene("fxmlLogin2.fxml");
     }
 
     /**
