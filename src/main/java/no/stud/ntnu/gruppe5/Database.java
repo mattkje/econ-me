@@ -3,6 +3,8 @@ package no.stud.ntnu.gruppe5;
 import no.stud.ntnu.gruppe5.Transaction;
 
 import java.io.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 /**
  *  This class contains all necessary commands to read and write from text files
@@ -69,7 +71,7 @@ public class Database {
 
             while (line != null) {
                 String[] fields = line.split(",");
-                Transaction tempTransaction = new Transaction(fields[0],fields[1],Integer.parseInt(fields[2]),fields[3],fields[4],Boolean.valueOf(fields[5]));
+                Transaction tempTransaction = new Transaction(LocalDate.parse(fields[0]),fields[1],Integer.parseInt(fields[2]),fields[3],fields[4],Boolean.valueOf(fields[5]));
                 transactionList.addTransactions(tempTransaction);
                 // Reads next line of text from an input source
                 line = reader.readLine();
@@ -123,15 +125,62 @@ public class Database {
         return sum;
     }
 
-    public double sumAmountByCustomMonth(String startDate){
+    public double sumAmountByCustomMonth(LocalDate localDate){
         double sum = 0;
         for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
-            if(i.getDate().substring(3,5).equals(startDate.substring(3,5)) && i.getDate().substring(8,10).equals(startDate.substring(8,10))){
+            if(i.getDate().getMonth() == localDate.getMonth() && i.getDate().getYear() == localDate.getYear()){
                 sum = sum + i.getAmount();
             }
         }
         return sum;
     }
+    public void writeBalanceObjectAsFile(Balance balance){
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            // Writes the object as a string using toDatabaseFormat()
+            fileWriter.write(balance.toDatabaseFormat());
+            // Jumps to next line
+            fileWriter.write("\n");
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();;
+        }finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if(fileWriter != null){
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e){
+                e.printStackTrace();
+            }
+    }}
+
+    public void convertDatabaseToArraylistOfBalance(){
+        ArrayList<Balance> balanceList = new ArrayList<Balance>();
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] fields = line.split(",");
+                Balance tempBalance  = new Balance(fields[0],Double.parseDouble(fields[1]));
+                balanceList.add(tempBalance);
+                // Reads next line of text from an input source
+                line = reader.readLine();
+            }
+
+            reader.close();
+        } catch(
+                IOException e) {
+            e.printStackTrace();
+
+        }
+    }
+
     /**
      *  Returns filename
      * @return filename as string

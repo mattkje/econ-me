@@ -1,5 +1,7 @@
 package no.stud.ntnu.gruppe5;
 
+import java.time.LocalDate;
+
 /**
  * Creates one transaction with the following information:
  * Date - Amount - Sender information - Description - Category
@@ -12,7 +14,7 @@ public class Transaction {
     // Date of transactionbu
     // TODO: Finn ut om denne kan byttes ut med noe mer interaktivt. De kan faktisk skrive dato feil.
     // TODO: Eventuelt løses dette i GUI --> Bruk date picker
-    private String date;
+    private LocalDate date;
     // Description of transaction
     private String description;
     // Amount in NOK - Does not need to be negative if negative
@@ -34,7 +36,7 @@ public class Transaction {
      * @param category Category of item as string
      * @param sender Name of sender as string
      */
-    public Transaction(String date, String description, double amount, String category, String sender,boolean isIncome) {
+    public Transaction(LocalDate date, String description, double amount, String category, String sender,boolean isIncome) {
         // TODO: Add exception handling
         this.date = date;
         this.description = description;
@@ -49,7 +51,7 @@ public class Transaction {
      *
      * @return date as String
      */
-    public String getDate(){
+    public LocalDate getDate(){
         return this.date;
     }
 

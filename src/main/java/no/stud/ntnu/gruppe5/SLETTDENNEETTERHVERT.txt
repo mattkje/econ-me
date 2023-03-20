@@ -45,6 +45,7 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
     - Sorting by date not working
     - Sorting by amount not working
     - First item in list does not display negative value if negative
+    - Add income does not work
 
 /////////////////////////////////////////////////////////////////////////
 //////////////////////////// DONE ///////////////////////////////////////

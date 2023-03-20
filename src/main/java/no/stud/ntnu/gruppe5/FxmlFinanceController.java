@@ -192,7 +192,7 @@ public class FxmlFinanceController implements Initializable {
     }
 
     @FXML private TableView<Transaction> transaction;
-    @FXML private TableColumn<Transaction,String> date;
+    @FXML private TableColumn<Transaction,LocalDate> date;
     @FXML private TableColumn<Transaction,String> description;
     @FXML private TableColumn<Transaction,Double> amount;
     @FXML private TableColumn<Transaction,String>category;
