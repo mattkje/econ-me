@@ -1,6 +1,6 @@
-13-09-2003,Sport,349,Proteinpulver,XXL, false
-09-04-1967,Mat,123,Innkjøp for uka,REMA 1000, false
-15-09-1497,Mat,30,Sjokoladeboller,SPAR, false
-31-02-2025,Helse,89,Nesespray,Apoteket, false
-04-07-1999,Lønn,654,Lønn for arbeid,Kiwi, true
-07-11-2011,elektronikk,1590,Keyboard,El-kjøp, false
+2001-09-11,Sport,349,Proteinpulver,XXL, false
+2008-10-10,Mat,123,Innkjøp for uka,REMA 1000, false
+2009-12-10,Mat,30,Sjokoladeboller,SPAR, false
+2010-07-12,Helse,89,Nesespray,Apoteket, false
+2011-07-13,Lønn,654,Lønn for arbeid,Kiwi, true
+1945-05-14,elektronikk,1590,Keyboard,El-kjøp, false

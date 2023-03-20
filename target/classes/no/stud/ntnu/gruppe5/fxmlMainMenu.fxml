@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="620" style="-fx-background-color: linear-gradient(from 25% 25% to 100% 100%, #8B8B8B, #6E6E6E);" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlMainMenuController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: linear-gradient(from 25% 25% to 100% 100%, #8B8B8B, #6E6E6E);" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlMainMenuController">
    <top>
 
       <BorderPane style="-fx-background-color: #525252;">
@@ -48,7 +48,7 @@
                </ToolBar>
               </top>
          <bottom>
-            <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Select edition" textAlignment="CENTER" wrappingWidth="630.0">
+            <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Select edition" textAlignment="CENTER" wrappingWidth="631.0">
             <font>
                <Font name="Roboto Light" size="27.0" />
             </font></Text>
@@ -59,7 +59,7 @@
       </BorderPane>
    </top>
    <left>
-      <VBox alignment="CENTER" prefHeight="685.0" prefWidth="296.0" style="-fx-spacing: 100;" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="638.0" prefWidth="291.0" style="-fx-spacing: 100;" BorderPane.alignment="CENTER">
             <Button mnemonicParsing="false" onAction="#financeMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #32FCCE; -fx-cursor: HAND;">
             <graphic>
                <ImageView fitHeight="117.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
@@ -85,8 +85,8 @@
       </VBox>
    </left>
    <right>
-      <VBox alignment="CENTER" prefHeight="685.0" prefWidth="296.0" style="-fx-spacing: 20;" BorderPane.alignment="CENTER">
-         <VBox VBox.vgrow="ALWAYS" />
+      <VBox alignment="CENTER" prefHeight="638.0" prefWidth="284.0" style="-fx-spacing: 20;" BorderPane.alignment="CENTER">
+         <VBox prefHeight="70.0" prefWidth="279.0" VBox.vgrow="ALWAYS" />
          <Label mnemonicParsing="false" prefHeight="39.0" prefWidth="146.0" style="-fx-background-radius: 40px;" text="Finance&amp;Me" textFill="WHITE">
             <font>
                <Font name="Segoe UI Bold" size="24.0" />

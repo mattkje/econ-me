@@ -6,15 +6,15 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.SelectionMode;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-
-import javax.xml.crypto.Data;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 
 public class FxmlFinanceController implements Initializable {
@@ -23,6 +23,172 @@ public class FxmlFinanceController implements Initializable {
         Main m = new Main();
         m.reset();
         m.start(new Stage());
+    }
+
+    public void addIncome(ActionEvent event) throws IOException{
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(300, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        gridPane.add(new Label("Date:"), 0, 0);
+        gridPane.add(datePicker, 1, 0);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 1);
+        gridPane.add(descriptionTextField, 1, 1);
+
+        // Add a TextField for amount
+        TextField amountTextField = new TextField();
+        amountTextField.setPromptText("Amount");
+        gridPane.add(new Label("Amount:"), 0, 2);
+        gridPane.add(amountTextField, 1, 2);
+
+        // Add a ChoiceBox for category
+        TextField categoryChoiceBox = new TextField();
+        categoryChoiceBox.setPromptText("Category");
+        gridPane.add(new Label("Category:"), 0, 3);
+        gridPane.add(categoryChoiceBox, 1, 3);
+
+        // Add a TextField for sender
+        TextField senderTextField = new TextField();
+        senderTextField.setPromptText("Sender");
+        gridPane.add(new Label("Sender:"), 0, 4);
+        gridPane.add(senderTextField, 1, 4);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            LocalDate date = datePicker.getValue();
+            String description = descriptionTextField.getText();
+            Double amount = Double.valueOf(amountTextField.getText());
+            String category = categoryChoiceBox.getText();
+            String sender = senderTextField.getText();
+
+            //Di skriv her :)
+            Transaction transaction1 = new Transaction(date,description,amount,category,sender,true);
+            Database database = new Database("personalTransactions");
+            database.writeObjectToFile(transaction1);
+
+
+
+            System.out.println(transaction1);
+            ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+        });
+
+        // Add an event handler to the button to print out the form data
+        submitButton.setOnAction(event2 -> {
+            System.out.println("Date: " + datePicker.getValue());
+            System.out.println("Description: " + descriptionTextField.getText());
+            System.out.println("Amount: " + amountTextField.getText());
+            System.out.println("Category: " + categoryChoiceBox.getText());
+            System.out.println("Sender: " + senderTextField.getText());
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 5);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Income");
+        popupStage.show();
+    }
+
+    public void addExpence(ActionEvent event) throws IOException{
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(300, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        gridPane.add(new Label("Date:"), 0, 0);
+        gridPane.add(datePicker, 1, 0);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 1);
+        gridPane.add(descriptionTextField, 1, 1);
+
+        // Add a TextField for amount
+        TextField amountTextField = new TextField();
+        amountTextField.setPromptText("Amount");
+        gridPane.add(new Label("Amount:"), 0, 2);
+        gridPane.add(amountTextField, 1, 2);
+
+        // Add a ChoiceBox for category
+        TextField categoryChoiceBox = new TextField();
+        categoryChoiceBox.setPromptText("Category");
+        gridPane.add(new Label("Category:"), 0, 3);
+        gridPane.add(categoryChoiceBox, 1, 3);
+
+        // Add a TextField for sender
+        TextField senderTextField = new TextField();
+        senderTextField.setPromptText("Sender");
+        gridPane.add(new Label("Sender:"), 0, 4);
+        gridPane.add(senderTextField, 1, 4);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            LocalDate date = datePicker.getValue();
+            String description = descriptionTextField.getText();
+            Double amount = Double.valueOf(amountTextField.getText());
+            String category = categoryChoiceBox.getText();
+            String sender = senderTextField.getText();
+
+            Transaction transaction1 = new Transaction(date,description, amount,category,sender,true);
+            Database database = new Database("personalBalance");
+            database.writeObjectToFile(transaction1);
+
+
+
+
+            ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+
+
+            ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+        });
+
+        // Add an event handler to the button to print out the form data
+        submitButton.setOnAction(event2 -> {
+            System.out.println("Date: " + datePicker.getValue());
+            System.out.println("Description: " + descriptionTextField.getText());
+            System.out.println("Amount: " + amountTextField.getText());
+            System.out.println("Category: " + categoryChoiceBox.getText());
+            System.out.println("Sender: " + senderTextField.getText());
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 5);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Expense");
+        popupStage.show();
     }
 
     @FXML private TableView<Transaction> transaction;
@@ -34,7 +200,7 @@ public class FxmlFinanceController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle){
-        date.setCellValueFactory(new PropertyValueFactory<Transaction,String>("date"));
+        date.setCellValueFactory(new PropertyValueFactory<Transaction,LocalDate>("date"));
         description.setCellValueFactory(new PropertyValueFactory<Transaction,String>("description"));
         amount.setCellValueFactory(new PropertyValueFactory<Transaction,Double>("amount"));
         category.setCellValueFactory(new PropertyValueFactory<Transaction,String>("category"));

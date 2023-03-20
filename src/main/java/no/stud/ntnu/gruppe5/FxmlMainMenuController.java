@@ -25,7 +25,8 @@ public class FxmlMainMenuController{
      */
     public void userLogOut(ActionEvent event) throws IOException{
         Main m = new Main();
-        m.changeScene("fxmlLogin2.fxml");
+        m.reset();
+        m.start(new Stage());
     }
 
     /**
@@ -50,12 +51,14 @@ public class FxmlMainMenuController{
 
     public void financeMe(ActionEvent event) throws IOException{
         Main m = new Main();
+        m.reset();
         m.changeWindow(new Stage());
     }
 
 
     public void commerceMe(ActionEvent event) throws IOException {
         Main m = new Main();
-        //m.changeWindow("commerceMe.fxml");
+        m.reset();
+        m.changeCommerce(new Stage());
     }
 }
