@@ -47,5 +47,4 @@ public class FxmlFinanceController implements Initializable {
         System.out.println(observableList);
         transaction.setItems(observableList);
     }
-
 }

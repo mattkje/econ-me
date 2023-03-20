@@ -9,7 +9,7 @@ package no.stud.ntnu.gruppe5;
  * an expense and an income object
  */
 public class Transaction {
-    // Date of transaction
+    // Date of transactionbu
     // TODO: Finn ut om denne kan byttes ut med noe mer interaktivt. De kan faktisk skrive dato feil.
     // TODO: Eventuelt løses dette i GUI --> Bruk date picker
     private String date;
