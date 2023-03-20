@@ -7,7 +7,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlFinanceController">
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <TabPane style="-fx-border-width: 5px; -fx-border-color: #464646;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
                 <Tab text="Overview">
                     <content>
@@ -94,37 +94,37 @@
                             <right>
                                 <VBox alignment="CENTER" prefWidth="100">
                                     <HBox prefHeight="27.0" HBox.hgrow="ALWAYS" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                     <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="40.0" />
-                                    <VBox  VBox.vgrow="ALWAYS" />
+                                    <VBox VBox.vgrow="ALWAYS" />
                                 </VBox>
                             </right>
                         </BorderPane>
@@ -190,13 +190,13 @@
         </TabPane>
     </center>
     <top>
-        <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #464646;" BorderPane.alignment="CENTER">
             <items>
                 <Button mnemonicParsing="false" onAction="#logOut" text="Log out" />
                 <Button mnemonicParsing="false" text="Settings" />
                 <Button alignment="TOP_LEFT" mnemonicParsing="false" text="Main Menu" />
-                <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
-                <Label text="Finance &amp; Me">
+                <HBox prefHeight="40.0" style="-fx-background-color: layoutX=&quot;14.0&quot; layoutY=&quot;703.0&quot; strokeType=&quot;OUTSIDE&quot; strokeWidth=&quot;0.0&quot; text=&quot;Version: Alpha 1&quot;&gt;;" HBox.hgrow="ALWAYS" />
+                <Label text="Finance &amp; Me" textFill="WHITE">
                     <font>
                         <Font name="Segoe UI Light" size="28.0" />
                     </font>
