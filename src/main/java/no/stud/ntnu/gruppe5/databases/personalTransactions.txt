@@ -16,3 +16,6 @@
 2023-03-24,1,-1.0,1,1,false
 2023-03-02,sd,12.0,sc,xc,false
 2023-03-17,sd,0.0,ds,sd,false
+2023-03-10,d,2.0,fd,ffd,false
+2023-03-09,1w,343.0,dgsd,asddasdadfadfadfaf,true
+2023-03-30,dwq,3222.0,dsasd,dq,true

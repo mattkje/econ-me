@@ -45,10 +45,10 @@ public class Main extends Application {
         stg.close();
         FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("financeMe.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
-        stage.setHeight(720);
-        stage.setMinHeight(630);
+        stage.setHeight(750);
+        stage.setMinHeight(750);
         stage.setWidth(1280);
-        stage.setMinWidth(1000);
+        stage.setMinWidth(1280);
         stage.setScene(scene);
         stage.setResizable(true);
         stage.show();
@@ -58,10 +58,10 @@ public class Main extends Application {
         stg.close();
         FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("commerceMe.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
-        stage.setHeight(720);
-        stage.setMinHeight(630);
+        stage.setHeight(750);
+        stage.setMinHeight(750);
         stage.setWidth(1280);
-        stage.setMinWidth(1000);
+        stage.setMinWidth(1280);
         stage.setScene(scene);
         stage.setResizable(true);
         stage.show();
