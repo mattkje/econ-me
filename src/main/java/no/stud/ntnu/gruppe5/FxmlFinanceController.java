@@ -136,6 +136,7 @@ public class FxmlFinanceController implements Initializable {
                 Transaction transaction1 = new Transaction(date,description,amount,category,sender,true);
                 Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
+                observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
