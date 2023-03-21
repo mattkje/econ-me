@@ -198,7 +198,7 @@
                 <Button mnemonicParsing="false" onAction="#logOut" text="Log out" />
                 <Button mnemonicParsing="false" text="Settings" />
                 <Button alignment="TOP_LEFT" mnemonicParsing="false" text="Main Menu" />
-                <HBox prefHeight="40.0" style="-fx-background-color: layoutX=&quot;14.0&quot; layoutY=&quot;703.0&quot; strokeType=&quot;OUTSIDE&quot; strokeWidth=&quot;0.0&quot; text=&quot;Version: Alpha 1&quot;&gt;;" HBox.hgrow="ALWAYS" />
+                <HBox prefHeight="40.0" HBox.hgrow="ALWAYS"/>
                 <Label text="Finance &amp; Me" textFill="WHITE">
                     <font>
                         <Font name="Segoe UI Light" size="28.0" />

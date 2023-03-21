@@ -1,11 +1,15 @@
 package no.stud.ntnu.gruppe5;
 
 import javafx.event.ActionEvent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.fxml.FXML;
-import javafx.stage.Stage;
+import javafx.stage.Modality;
+import javafx.stage.*;
 
 import java.io.IOException;
 
@@ -35,8 +39,51 @@ public class FxmlMainMenuController{
      * @throws IOException
      */
     public void programInfo(ActionEvent event) throws IOException{
-        Main m = new Main();
-        m.changeScene("aboutPage.fxml");
+        Label secondLabel = new Label("I'm a Label on new Window");
+
+        StackPane secondaryLayout = new StackPane();
+        secondaryLayout.getChildren().add(secondLabel);
+
+        Scene secondScene = new Scene(secondaryLayout, 230, 100);
+
+        // New window (Stage)
+        Stage newWindow = new Stage();
+        newWindow.setTitle("Second Stage");
+        newWindow.setScene(secondScene);
+
+        // Specifies the modality for new window.
+        newWindow.initModality(Modality.WINDOW_MODAL);
+
+        // Specifies the owner Window (parent) for new window
+        //newWindow.initOwner(event);
+
+        // Set position of second window, related to primary window.
+        //newWindow.setX(primaryStage.getX() + 200);
+        //newWindow.setY(primaryStage.getY() + 100);
+
+        newWindow.show();
+
+    }
+
+    public void programInfo2(ActionEvent event) throws IOException{
+        BorderPane borderPane = new BorderPane();
+        borderPane.setPrefSize(300, 300);
+        borderPane.setPadding(new Insets(10));
+
+        Text version = new Text();
+        version.setText("Version: Alpha 1 \n By: Gruppe 5");
+        borderPane.setCenter(version);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(borderPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("About");
+        popupStage.show();
     }
 
     /**

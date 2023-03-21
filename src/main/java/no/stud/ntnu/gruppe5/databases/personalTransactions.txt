@@ -4,3 +4,12 @@
 2010-07-12,Helse,89,Nesespray,Apoteket, false
 2011-07-13,Lønn,654,Lønn for arbeid,Kiwi, true
 1945-05-14,elektronikk,1590,Keyboard,El-kjøp, false
+2002-02-02,Ting,200.0,Tang,Ole,false
+2023-03-02,1we,1.0,sc,1ed,true
+2023-03-24,User,1.0,wdsa,gvva,true
+2023-02-28,dwerf,1.0,sda,sd,true
+2023-03-25,Håkon,69.0,Human,Jenny,true
+2023-03-15,1,2.0,1,1,true
+2023-03-15,1,1.0,q,q,true
+2023-03-24,Hei,100.9,VCar,Opel,true
+2023-03-31,Fisk,56.9,Mat,Kiwi,true
