@@ -77,11 +77,12 @@ public class Transaction {
     }
 
     /**
-     * Getter method for amount.
+     * Getter method for amount. Returns negative if isIncome is false
      *
      * @return amount as int
      */
     public double getAmount(){
+        if(!isIncome)this.amount = -this.amount;
         return this.amount;
     }
 
