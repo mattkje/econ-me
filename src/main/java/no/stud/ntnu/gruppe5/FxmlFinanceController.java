@@ -113,6 +113,7 @@ public class FxmlFinanceController implements Initializable {
         submitButton.setOnAction(event2 -> {
             Double amount = 0.0;
             LocalDate date = datePicker.getValue();
+            System.out.println(date);
             String description = descriptionTextField.getText();
             if (!amountTextField.getText().isEmpty()) {
                  amount = Double.valueOf(amountTextField.getText());
@@ -120,15 +121,14 @@ public class FxmlFinanceController implements Initializable {
             String category = categoryChoiceBox.getText();
             String sender = senderTextField.getText();
 
-            //Di skriv her :)
-            Transaction transaction1 = new Transaction(date,description,amount,category,sender,true);
-            Database database = new Database("personalTransactions");
-            database.writeObjectToFile(transaction1);
-
-
-
-            System.out.println(transaction1);
-            ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            if( date == null|| description.isEmpty()  || amount == 0.0 || category.isEmpty() || sender.isEmpty() ){
+                errorMessage.setText("All fields must be filled");
+            } else {
+                Transaction transaction1 = new Transaction(date,description,amount,category,sender,true);
+                Database database = new Database("personalTransactions");
+                database.writeObjectToFile(transaction1);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
         });
 
         // Add the button to the GridPane

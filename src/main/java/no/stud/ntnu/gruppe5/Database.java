@@ -71,7 +71,7 @@ public class Database {
 
             while (line != null) {
                 String[] fields = line.split(",");
-                Transaction tempTransaction = new Transaction(LocalDate.parse(fields[0]),fields[1],Integer.parseInt(fields[2]),fields[3],fields[4],Boolean.valueOf(fields[5]));
+                Transaction tempTransaction = new Transaction(LocalDate.parse(fields[0]),fields[1],Double.parseDouble(fields[2]),fields[3],fields[4],Boolean.parseBoolean(fields[5]));
                 transactionList.addTransactions(tempTransaction);
                 // Reads next line of text from an input source
                 line = reader.readLine();

@@ -55,6 +55,10 @@ public class Transaction {
         return this.date;
     }
 
+    public String getDateAsString(){
+        return this.date.toString();
+    }
+
     /**
      * Getter method for description.
      *
@@ -119,7 +123,7 @@ public class Transaction {
      * Converts the object to a string to be added to a database
      */
     public String toDatabaseFormat(){
-        return this.getDate() + "," + this.getDescription() + "," + this.getAmount() +
+        return this.getDateAsString() + "," + this.getDescription() + "," + this.getAmount() +
                 "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
     }
 }
