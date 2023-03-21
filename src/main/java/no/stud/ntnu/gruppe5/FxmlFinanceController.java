@@ -66,6 +66,7 @@ public class FxmlFinanceController implements Initializable {
         // Add a DatePicker
         DatePicker datePicker = new DatePicker();
         datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
         gridPane.add(new Label("Date:"), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
@@ -174,6 +175,7 @@ public class FxmlFinanceController implements Initializable {
         // Add a DatePicker
         DatePicker datePicker = new DatePicker();
         datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
         gridPane.add(new Label("Date:"), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
