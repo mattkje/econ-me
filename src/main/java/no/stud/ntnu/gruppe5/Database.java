@@ -141,8 +141,9 @@ public class Database {
     }
 
     /**
-     *
-     * @param balance
+     * Writes balance object to a file in the specified file location
+     * using fileWriter
+     * @param balance the balance object to be written to the file
      */
     public void writeBalanceObjectAsFile(Balance balance){
         FileWriter fileWriter = null;
@@ -169,7 +170,10 @@ public class Database {
     }}
 
     /**
+     * Reads a text file containing balance data in
+     * database format and converts it into an ArrayList of Balance objects.
      *
+     * @throws IOException if an I/O errors occurs while reading the file.
      */
     public void convertDatabaseToArraylistOfBalance(){
         ArrayList<Balance> balanceList = new ArrayList<Balance>();
