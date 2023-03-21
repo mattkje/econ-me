@@ -66,6 +66,15 @@ public class TransactionList {
         return matchingTransactions;
     }
 
+    public ArrayList<Transaction> getIncomeAndExpenses(){
+        ArrayList<Transaction> income = new ArrayList<>();
+        ArrayList<Transaction> expense = new ArrayList<>();
+        for(Transaction transaction : transactionArrayList)
+            if(transaction.getIsIncome()) income.add(transaction);
+            else expense.add(transaction);
+        return income;
+    }
+
     /**
      * Has two int parameters that returns all the Transaction objects in the ArrayList of Transaction between those
      * values. Checks if given values are matching what is required to prevent errors from happening. This returns an

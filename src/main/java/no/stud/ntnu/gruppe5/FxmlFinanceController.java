@@ -24,6 +24,7 @@ import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
 public class FxmlFinanceController implements Initializable {
+    private ObservableList<Transaction> observableList;
 
     public void logOut(ActionEvent event) throws IOException {
         Main m = new Main();
@@ -194,6 +195,7 @@ public class FxmlFinanceController implements Initializable {
 
             Transaction transaction1 = new Transaction(date,description, amount,category,sender,true);
             Database database = new Database("personalBalance");
+            observableList.add(transaction1);
             database.writeObjectToFile(transaction1);
 
 
@@ -246,7 +248,7 @@ public class FxmlFinanceController implements Initializable {
 
 
         Database database = new Database("personalTransactions");
-        ObservableList<Transaction> observableList = FXCollections.observableArrayList();
+        this.observableList = FXCollections.observableArrayList();
         observableList.addAll(database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         System.out.println(observableList);
         transaction.setItems(observableList);

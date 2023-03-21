@@ -44,7 +44,7 @@ public class Database {
             fileWriter.write("\n");
         } catch (IOException e) {
             System.out.println("An error occured");
-            e.printStackTrace();;
+            e.printStackTrace();
         }finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents
@@ -100,7 +100,7 @@ public class Database {
             fileWriter.write("\n");
         } catch (IOException e) {
             System.out.println("An error occured");
-            e.printStackTrace();;
+            e.printStackTrace();
         }finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents
@@ -145,7 +145,7 @@ public class Database {
             fileWriter.write("\n");
         } catch (IOException e) {
             System.out.println("An error occured");
-            e.printStackTrace();;
+            e.printStackTrace();
         }finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents

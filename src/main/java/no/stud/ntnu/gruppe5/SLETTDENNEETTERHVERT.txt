@@ -67,9 +67,4 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
  - Hent ut spesifikk mengde av data (Siste data) (index[-1:-1]) Vi må ha en funksjon inn som tar custom tall - DONE
 
  I GUI: Hvis bruker skriver / velger ingen start eller slutt --> Start = slutt / Slutt = start
- - HentSisteData(Starttall,Slutttall){
-
-
-
-
-
+ - HentSisteData(Starttall,Slutttall)
