@@ -29,9 +29,16 @@ import java.util.*;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+/**
+ *  Controller class for all  finance&me related tabs. Each section is under the same java file
+ *  This includes: Overview, Transactions, Budget and Financial Help
+ */
 public class FxmlFinanceController implements Initializable {
+    // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
+    //
     ZonedDateTime dateFocus;
+    //
     ZonedDateTime today;
 
     @FXML
@@ -43,16 +50,30 @@ public class FxmlFinanceController implements Initializable {
     @FXML
     private FlowPane calendar;
 
+    /**
+     *  Lets the user log out of the application.
+     * @param event clickable button
+     * @throws IOException
+     */
     public void logOut(ActionEvent event) throws IOException {
         Main m = new Main();
         m.reset();
         m.start(new Stage());
     }
 
+    /**
+     *  Allows the user to add income to the transactionList .
+     *  This represents both the popupwindow and the action that adds it to the txt database and list
+     * @param event clickable button
+     * @throws IOException
+     */
     public void addIncome(ActionEvent event) throws IOException{
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
+        // WIdth: 350 px Height: 300 px
         gridPane.setPrefSize(350, 300);
+        
+
         gridPane.setHgap(10);
         gridPane.setVgap(10);
         gridPane.setPadding(new Insets(10));
@@ -134,6 +155,9 @@ public class FxmlFinanceController implements Initializable {
             if( date == null|| description.isEmpty()  || amount == 0.0 || category.isEmpty() || sender.isEmpty() ){
                 errorMessage.setText("All fields must be filled");
             } else {
+                if (amount < 0){
+                    amount = -amount;
+                }
                 Transaction transaction1 = new Transaction(date,description,amount,category,sender,true);
                 Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
@@ -243,6 +267,9 @@ public class FxmlFinanceController implements Initializable {
             if( date == null|| description.isEmpty()  || amount == 0.0 || category.isEmpty() || sender.isEmpty() ){
                 errorMessage.setText("All fields must be filled");
             } else {
+                if (amount < 0){
+                    amount = -amount;
+                }
                 Transaction transaction1 = new Transaction(date,description,amount,category,sender,false);
                 Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);

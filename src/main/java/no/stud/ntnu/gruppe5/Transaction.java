@@ -86,6 +86,10 @@ public class Transaction {
         return this.amount;
     }
 
+    public double getAmountForDatabase(){
+        return this.amount;
+    }
+
     /**
      * Allows for amount to increase, addedAmount can only be positive
      * @param addedAmount amount to add
@@ -124,7 +128,7 @@ public class Transaction {
      * Converts the object to a string to be added to a database
      */
     public String toDatabaseFormat(){
-        return this.getDateAsString() + "," + this.getDescription() + "," + this.getAmount() +
+        return this.getDateAsString() + "," + this.getDescription() + "," + this.getAmountForDatabase() +
                 "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
     }
 }

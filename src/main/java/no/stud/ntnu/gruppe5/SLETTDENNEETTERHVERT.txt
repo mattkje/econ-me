@@ -9,9 +9,6 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
     - Universal default size
     - Ability to change size if needed
 
-- Create new user:
-    - fix uppercase og lowercase slik at du ikke kan ha en konto med begge
-
 - Finance & Me:
     -Overview:
         - Display at least 1 account (do the rest later)
@@ -68,3 +65,6 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
 
  I GUI: Hvis bruker skriver / velger ingen start eller slutt --> Start = slutt / Slutt = start
  - HentSisteData(Starttall,Slutttall)
+
+ - Create new user:
+     - fix uppercase og lowercase slik at du ikke kan ha en konto med begge
