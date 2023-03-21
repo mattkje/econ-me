@@ -125,6 +125,11 @@ public class Database {
         return sum;
     }
 
+    /**
+     *  Sum the value of the amount in a given month
+     * @param localDate
+     * @return sum of amount of a month
+     */
     public double sumAmountByCustomMonth(LocalDate localDate){
         double sum = 0;
         for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
@@ -134,6 +139,11 @@ public class Database {
         }
         return sum;
     }
+
+    /**
+     *
+     * @param balance
+     */
     public void writeBalanceObjectAsFile(Balance balance){
         FileWriter fileWriter = null;
         try {
@@ -158,6 +168,9 @@ public class Database {
             }
     }}
 
+    /**
+     *
+     */
     public void convertDatabaseToArraylistOfBalance(){
         ArrayList<Balance> balanceList = new ArrayList<Balance>();
         try {
