@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #262626;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
+   <top>
+
+      <BorderPane style="-fx-background-color: #525252;">
+         <top>
+            <ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="46.0" prefWidth="618.0" style="-fx-background-color: #464646;">
+               <items>
+                  <ImageView fitHeight="31.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Media/title.png" />
+                     </image>
+                     <effect>
+                        <ColorAdjust brightness="1.0" contrast="0.81" hue="0.26" />
+                     </effect>
+                  </ImageView>
+                  <HBox HBox.hgrow="ALWAYS" />
+                  <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-radius: 14px; -fx-background-color: #FFFFFF;" text=" ? ">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <font>
+                        <Font name="Segoe UI Semibold" size="11.0" />
+                     </font></Button>
+                  <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-color: #FFFFFF; -fx-background-radius: 7px;" text="Settings">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <font>
+                        <Font name="Segoe UI Semibold" size="11.0" />
+                     </font></Button>
+                  <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" style="-fx-background-color: #FFFFFF; -fx-background-radius: 7px;" text="Log Out">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <font>
+                        <Font name="Segoe UI Semibold" size="11.0" />
+                     </font></Button>
+               </items>
+               <effect>
+                  <DropShadow />
+               </effect>
+               </ToolBar>
+              </top>
+         <bottom>
+            <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Select edition" textAlignment="CENTER" wrappingWidth="631.0">
+            <font>
+               <Font name="Segoe UI Semibold" size="27.0" />
+            </font></Text>
+         </bottom>
+         <effect>
+            <DropShadow />
+         </effect>
+      </BorderPane>
+   </top>
+   <left>
+      <VBox alignment="CENTER" prefHeight="638.0" prefWidth="291.0" style="-fx-spacing: 100;" BorderPane.alignment="CENTER">
+            <Button mnemonicParsing="false" onAction="#financeMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #03fc96; -fx-cursor: HAND;">
+            <graphic>
+               <ImageView fitHeight="117.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/wallet.png" />
+                  </image>
+               </ImageView>
+            </graphic>
+            <effect>
+               <DropShadow height="0.0" offsetY="5.0" radius="0.0" width="0.0">
+                  <color>
+                     <Color red="0.28947368264198303" green="0.6315789222717285" blue="0.4776315689086914" />
+                  </color></DropShadow>
+            </effect></Button>
+         <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #03b8fc; -fx-border-width: 10px; -fx-cursor: HAND;">
+            <graphic>
+               <ImageView fitHeight="150.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/skyscrapers.png" />
+                  </image>
+               </ImageView>
+            </graphic>
+            <effect>
+               <DropShadow height="0.0" offsetY="5.0" radius="0.0" width="0.0">
+                  <color>
+                     <Color red="0.15076754987239838" green="0.3640807867050171" blue="0.5921052694320679" />
+                  </color></DropShadow>
+            </effect></Button>
+      </VBox>
+   </left>
+   <right>
+      <VBox alignment="CENTER" prefHeight="638.0" prefWidth="284.0" style="-fx-spacing: 20;" BorderPane.alignment="CENTER">
+         <VBox prefHeight="30.0" prefWidth="284.0" VBox.vgrow="ALWAYS" />
+         <ImageView fitHeight="26.0" fitWidth="199.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../Media/FinanceMe.png" />
+            </image>
+         </ImageView>
+         <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dtetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam a" wrappingWidth="235.330078125">
+            <font>
+               <Font name="Segoe UI Bold" size="12.0" />
+            </font>
+            <effect>
+               <DropShadow height="0.0" offsetY="1.0" radius="0.0" width="0.0" />
+            </effect></Text>
+         <VBox VBox.vgrow="ALWAYS" />
+         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../Media/CommerceMe.png" />
+            </image>
+         </ImageView>
+         <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam s eu dui venenatis" wrappingWidth="243.099609375">
+            <font>
+               <Font name="Segoe UI Bold" size="12.0" />
+            </font>
+            <effect>
+               <DropShadow height="0.0" offsetY="1.0" radius="0.0" width="0.0" />
+            </effect></Text>
+         <VBox prefHeight="48.0" prefWidth="284.0" VBox.vgrow="ALWAYS" />
+      </VBox>
+   </right>
+   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1" />
+</BorderPane>
