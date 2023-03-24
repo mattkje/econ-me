@@ -85,7 +85,7 @@ public class FxmlLoginController implements Initializable {
 
             while (line != null) {
                 String[] fields = line.split(",");
-                if (fields[1].equals(username.getText())) {
+                if (fields[1].equals(username.getText().trim())) {
                     userExist = true;
                     if (fields[2].equals(password.getText())) {
                         m.changeScene("fxmlMainMenu.fxml");
