@@ -3,15 +3,14 @@ package no.stud.ntnu.gruppe5.logic;
 import java.time.LocalDate;
 
 /**
- * Creates one transaction with the following information:
+ * Creates one transaction with the following information.
  * Date - Amount - Sender information - Description - Category
  * All fields are required to be filled
- *
  * This is a multi-purpose transaction meant to be used as
  * an expense and an income object
  */
 public class Transaction {
-    // Date of transactionbu
+    // Date of transaction
     // TODO: Finn ut om denne kan byttes ut med noe mer interaktivt. De kan faktisk skrive dato feil.
     // TODO: Eventuelt løses dette i GUI --> Bruk date picker
     private LocalDate date;
@@ -30,13 +29,15 @@ public class Transaction {
 
     /**
      * Constructor for a single Transaction.
-     * @param date Date as string
+     *
+     * @param date        Date as string
      * @param description Description as string
-     * @param amount Amount as whole number
-     * @param category Category of item as string
-     * @param sender Name of sender as string
+     * @param amount      Amount as whole number
+     * @param category    Category of item as string
+     * @param sender      Name of sender as string
      */
-    public Transaction(LocalDate date, String description, double amount, String category, String sender,boolean isIncome) {
+    public Transaction(LocalDate date, String description, double amount, String category,
+                       String sender, boolean isIncome) {
         // TODO: Add exception handling
         this.date = date;
         this.description = description;
@@ -51,11 +52,11 @@ public class Transaction {
      *
      * @return date as String
      */
-    public LocalDate getDate(){
+    public LocalDate getDate() {
         return this.date;
     }
 
-    public String getDateAsString(){
+    public String getDateAsString() {
         return this.date.toString();
     }
 
@@ -64,15 +65,16 @@ public class Transaction {
      *
      * @return description as String
      */
-    public String getDescription(){
+    public String getDescription() {
         return this.description;
     }
 
     /**
      * Returns a boolean value indicating whether transactionen is a income or not.
+     *
      * @return true if the transaction is an income, false otherwise
      */
-    public boolean getIsIncome(){
+    public boolean getIsIncome() {
         return this.isIncome;
     }
 
@@ -81,29 +83,37 @@ public class Transaction {
      *
      * @return amount as int
      */
-    public double getAmount(){
-        if(!isIncome)this.amount = -this.amount;
+    public double getAmount() {
+        if (!isIncome) {
+            this.amount = -this.amount;
+        }
         return this.amount;
     }
 
-    public double getAmountForDatabase(){
+    public double getAmountForDatabase() {
         return this.amount;
     }
 
     /**
-     * Allows for amount to increase, addedAmount can only be positive
+     * Allows for amount to increase, addedAmount can only be positive.
+     *
      * @param addedAmount amount to add
      */
-    public void addAmount(double addedAmount){
-        if(addedAmount >= 0) this.amount += addedAmount;
+    public void addAmount(double addedAmount) {
+        if (addedAmount >= 0) {
+            this.amount += addedAmount;
+        }
     }
 
     /**
-     * Allows for amount to decrease, reducedAmount can only be positive
+     * Allows for amount to decrease, reducedAmount can only be positive.
+     *
      * @param reducedAmount amount to decrease
      */
-    public void reduceAmount(double reducedAmount){
-        if(reducedAmount >= 0) this.amount -= reducedAmount;
+    public void reduceAmount(double reducedAmount) {
+        if (reducedAmount >= 0) {
+            this.amount -= reducedAmount;
+        }
     }
 
     /**
@@ -111,7 +121,7 @@ public class Transaction {
      *
      * @return category as String
      */
-    public String getCategory(){
+    public String getCategory() {
         return this.category;
     }
 
@@ -120,15 +130,16 @@ public class Transaction {
      *
      * @return sender as String
      */
-    public String getSender(){
+    public String getSender() {
         return this.sender;
     }
 
     /**
-     * Converts the object to a string to be added to a database
+     * Converts the object to a string to be added to a database.
      */
-    public String toDatabaseFormat(){
-        return this.getDateAsString() + "," + this.getDescription() + "," + this.getAmountForDatabase() +
-                "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
+    public String toDatabaseFormat() {
+        return this.getDateAsString() + "," + this.getDescription() + ","
+            + this.getAmountForDatabase()
+            + "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
     }
 }

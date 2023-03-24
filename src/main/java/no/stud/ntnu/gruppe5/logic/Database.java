@@ -1,15 +1,17 @@
 package no.stud.ntnu.gruppe5.logic;
 
-import java.io.*;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Objects;
 
 /**
- *  This class contains all necessary commands to read and write from text files
- *  The user saves data on these text files and these methods make it easier for the rest of the code to function
- *
- *
+ * This class contains all necessary commands to read and write from text files.
+ * The user saves data on these text files
+ * and these methods make it easier for the rest of the code to function
  */
 public class Database {
 
@@ -17,11 +19,11 @@ public class Database {
     private String fileName;
 
     /**
-     *  Constructor of an instance of a Database.
+     * Constructor of an instance of a Database.
      *
      * @param fileName contains filename + txt to ensure the file is correct
      */
-    public  Database(String fileName){
+    public Database(String fileName) {
         this.fileName = fileName + ".txt";
     }
 
@@ -32,11 +34,13 @@ public class Database {
      * @param transaction transaction as string to be added
      */
 
-    public void writeObjectToFile(Transaction transaction){
+    public void writeObjectToFile(Transaction transaction) {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter =
+                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(transaction.toDatabaseFormat());
             // Jumps to next line
@@ -44,41 +48,43 @@ public class Database {
         } catch (IOException e) {
             System.out.println("An error occured");
             e.printStackTrace();
-        }finally {
+        } finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents
-                if(fileWriter != null){
+                if (fileWriter != null) {
                     fileWriter.flush();
                     fileWriter.close();
                 }
-            } catch (IOException e){
+            } catch (IOException e) {
                 e.printStackTrace();
             }
         }
     }
 
     /**
-     * Takes each line from a database and converts to object of type Transaction
-     *
+     * Takes each line from a database and converts to object of type Transaction.
      */
     public TransactionList convertFiletoArrayListOfTransactions() {
         TransactionList transactionList = new TransactionList();
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                new FileReader(
+                    "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
             String line = reader.readLine();
 
             while (line != null) {
                 String[] fields = line.split(",");
-                Transaction tempTransaction = new Transaction(LocalDate.parse(fields[0]),fields[1],Double.parseDouble(fields[2]),fields[3],fields[4],Boolean.parseBoolean(fields[5]));
+                Transaction tempTransaction =
+                    new Transaction(LocalDate.parse(fields[0]), fields[1], Double.parseDouble(fields[2]),
+                        fields[3], fields[4], Boolean.parseBoolean(fields[5]));
                 transactionList.addTransactions(tempTransaction);
                 // Reads next line of text from an input source
                 line = reader.readLine();
             }
 
             reader.close();
-        } catch(
-                IOException e) {
+        } catch (
+            IOException e) {
             e.printStackTrace();
 
         }
@@ -86,13 +92,15 @@ public class Database {
     }
 
     /**
-     * Stores the data of a new user when the correct data is inputted
+     * Stores the data of a new user when the correct data is inputted.
      */
-    public void createAccountAndStoreData(String username, String password){
+    public void createAccountAndStoreData(String username, String password) {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter =
+                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(username + "," + password);
             // Jumps to next line
@@ -100,39 +108,41 @@ public class Database {
         } catch (IOException e) {
             System.out.println("An error occured");
             e.printStackTrace();
-        }finally {
+        } finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents
-                if(fileWriter != null){
+                if (fileWriter != null) {
                     fileWriter.flush();
                     fileWriter.close();
                 }
-            } catch (IOException e){
+            } catch (IOException e) {
                 e.printStackTrace();
             }
         }
     }
 
     /**
-     * Sums the value of the amount in any given Transaction database
+     * Sums the value of the amount in any given Transaction database.
      */
-    public double sumAmountInDatabase(){
+    public double sumAmountInDatabase() {
         double sum = 0;
-        for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
+        for (Transaction i : this.convertFiletoArrayListOfTransactions().getTransactionArrayList()) {
             sum = sum + i.getAmount();
         }
         return sum;
     }
 
     /**
-     *  Sum the value of the amount in a given month
-     * @param localDate
+     * Sum the value of the amount in a given month.
+     *
+     * @param localDate date of month
      * @return sum of amount of a month
      */
-    public double sumAmountByCustomMonth(LocalDate localDate){
+    public double sumAmountByCustomMonth(LocalDate localDate) {
         double sum = 0;
-        for(Transaction i :this.convertFiletoArrayListOfTransactions().getTransactionArrayList()){
-            if(i.getDate().getMonth() == localDate.getMonth() && i.getDate().getYear() == localDate.getYear()){
+        for (Transaction i : this.convertFiletoArrayListOfTransactions().getTransactionArrayList()) {
+            if (i.getDate().getMonth() == localDate.getMonth()
+                && i.getDate().getYear() == localDate.getYear()) {
                 sum = sum + i.getAmount();
             }
         }
@@ -140,15 +150,18 @@ public class Database {
     }
 
     /**
-     * Writes balance object to a file in the specified file location
+     * Writes balance object to a file in the specified file location.
      * using fileWriter
+     *
      * @param balance the balance object to be written to the file
      */
-    public void writeBalanceObjectAsFile(Balance balance){
+    public void writeBalanceObjectAsFile(Balance balance) {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter =
+                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(balance.toDatabaseFormat());
             // Jumps to next line
@@ -156,17 +169,18 @@ public class Database {
         } catch (IOException e) {
             System.out.println("An error occured");
             e.printStackTrace();
-        }finally {
+        } finally {
             try {
                 // Checks if the writes is empty and if not it removes it contents
-                if(fileWriter != null){
+                if (fileWriter != null) {
                     fileWriter.flush();
                     fileWriter.close();
                 }
-            } catch (IOException e){
+            } catch (IOException e) {
                 e.printStackTrace();
             }
-    }}
+        }
+    }
 
     /**
      * Reads a text file containing balance data in
@@ -174,35 +188,38 @@ public class Database {
      *
      * @throws IOException if an I/O errors occurs while reading the file.
      */
-    public void convertDatabaseToArraylistOfBalance(){
+    public void convertDatabaseToArraylistOfBalance() {
         ArrayList<Balance> balanceList = new ArrayList<Balance>();
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                new FileReader(
+                    "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
             //
             String line = reader.readLine();
 
             while (line != null) {
                 String[] fields = line.split(",");
-                Balance tempBalance  = new Balance(LocalDate.parse(fields[0]),Double.parseDouble(fields[1]));
+                Balance tempBalance =
+                    new Balance(LocalDate.parse(fields[0]), Double.parseDouble(fields[1]));
                 balanceList.add(tempBalance);
                 // Reads next line of text from an input source
                 line = reader.readLine();
             }
 
             reader.close();
-        } catch(
-                IOException e) {
+        } catch (
+            IOException e) {
             e.printStackTrace();
 
         }
     }
 
     /**
-     *  Returns filename
-     * @return filename as string
+     * Returns filename.
+     *
+     * @return filename as string.
      */
-    public String getFileName(){
+    public String getFileName() {
         return this.fileName;
     }
 

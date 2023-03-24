@@ -2,11 +2,22 @@ package no.stud.ntnu.gruppe5.logic;
 
 import java.time.ZonedDateTime;
 
+/**
+ *  Represents a calendar activity to be placed in a calendar.
+ */
 public class CalendarActivity {
     private ZonedDateTime date;
     private String clientName;
     private Integer serviceNo;
 
+    // TODO: Fiks parameterene så de passer vår kode
+    /**
+     *  Constructor for a single calendarActivity .
+     *
+     * @param date Time of activity
+     * @param clientName Name of activity
+     * @param serviceNo Unknown
+     */
     public CalendarActivity(ZonedDateTime date, String clientName, Integer serviceNo) {
         this.date = date;
         this.clientName = clientName;
@@ -39,10 +50,10 @@ public class CalendarActivity {
 
     @Override
     public String toString() {
-        return "CalenderActivity{" +
-                "date=" + date +
-                ", clientName='" + clientName + '\'' +
-                ", serviceNo=" + serviceNo +
-                '}';
+        return "CalenderActivity{"
+            + "date=" + date
+            + ", clientName='" + clientName + '\''
+            + ", serviceNo=" + serviceNo
+            + '}';
     }
 }
