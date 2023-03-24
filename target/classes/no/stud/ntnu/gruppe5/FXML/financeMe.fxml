@@ -7,7 +7,6 @@
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
@@ -87,19 +86,12 @@
                                     <Label text="Transactions">
                                  <font>
                                     <Font name="Segoe UI Semibold" size="25.0" />
-                                 </font>
-                                 <effect>
-                                    <DropShadow height="0.0" offsetY="2.0" radius="0.0" width="0.0">
-                                       <color>
-                                          <Color red="0.7894737124443054" green="0.7894737124443054" blue="0.7894737124443054" />
-                                       </color>
-                                    </DropShadow>
-                                 </effect></Label>
+                                 </font></Label>
                                     <HBox prefHeight="40.0" HBox.hgrow="ALWAYS">
                                  </HBox>
                                     <TextField fx:id="searchParameter" promptText="Search">
                                     </TextField>
-                                    <Button mnemonicParsing="false" onAction="#searchTransactions" style="-fx-background-color: #D6D6D6; -fx-background-radius: 10px;" text="Button">
+                                    <Button mnemonicParsing="false" onAction="#searchTransactions" text="Search">
                                  <font>
                                     <Font name="Segoe UI Semibold" size="11.0" />
                                  </font>
@@ -125,11 +117,11 @@
                             </center>
                             <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="1280.0">
                                 <items>
-                                    <Button mnemonicParsing="false" onAction="#addExpense" style="-fx-background-radius: 10px;" text="Add expense">
+                                    <Button mnemonicParsing="false" onAction="#addExpense" text="Add expense">
                                  <cursor>
                                     <Cursor fx:constant="HAND" />
                                  </cursor></Button>
-                                    <Button mnemonicParsing="false" onAction="#addIncome" style="-fx-background-radius: 10px;" text="Add income">
+                                    <Button mnemonicParsing="false" onAction="#addIncome" text="Add income">
                                  <cursor>
                                     <Cursor fx:constant="HAND" />
                                  </cursor></Button>
@@ -141,19 +133,35 @@
                 <Tab text="Budget">
                     <content>
                         <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <top>
+                                <ToolBar prefHeight="46.0" prefWidth="1000.0" style="-fx-background-color: #FFFFFF;">
+                           <items>
+                              <Label text="Budget">
+                                 <font>
+                                    <Font name="Segoe UI Semibold" size="25.0" />
+                                 </font>
+                              </Label>
+                               <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
+                              <ChoiceBox prefWidth="150.0" />
+                           </items>
+                           <effect>
+                              <DropShadow />
+                           </effect></ToolBar>
+                            </top>
                             <center>
-                                <VBox style="-fx-padding: 50;">
+                                <FlowPane alignment="CENTER"> <VBox alignment="CENTER_LEFT" prefHeight="381.0" prefWidth="395.0" style="-fx-spacing: 10; -fx-padding: 20;">
                                     <VBox VBox.vgrow="ALWAYS">
 
                                     </VBox>
-                                    <Text layoutX="115.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This years savings:">
+                                    <HBox HBox.hgrow="ALWAYS" />
+                                    <Text layoutX="115.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This years savings:    ">
                                         <font>
-                                            <Font name="Segoe UI Semilight" size="28.0" />
+                                            <Font name="Segoe UI Semibold" size="28.0" />
                                         </font>
                                     </Text>
-                                    <Label fx:id="savingsMonth" layoutX="115.0" layoutY="195.0" prefHeight="35.0" prefWidth="239.0" text="Empty" textFill="#469451">
+                                    <Label fx:id="savingsMonth" layoutX="115.0" layoutY="195.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 40px; -fx-padding: 20;" text="17130,68 NOK" textFill="#008b0c">
                                         <font>
-                                            <Font name="Segoe UI Semilight" size="40.0" />
+                                            <Font name="Segoe UI Bold" size="40.0" />
                                         </font>
                                     </Label>
                                     <VBox prefWidth="610.0" VBox.vgrow="ALWAYS">
@@ -161,36 +169,27 @@
                                     </VBox>
                                     <Text layoutX="115.0" layoutY="176.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This months savings:">
                                         <font>
-                                            <Font name="Segoe UI Semilight" size="28.0" />
+                                            <Font name="Segoe UI Semibold" size="28.0" />
                                         </font>
                                     </Text>
-                                    <Label fx:id="savingsYear" layoutX="115.0" layoutY="321.0" prefHeight="35.0" prefWidth="251.0" text="Empty" textFill="#469451">
+                                    <Label fx:id="savingsYear" layoutX="115.0" layoutY="321.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 40px; -fx-padding: 20;" text="1313.02 NOK" textFill="#008b0c">
                                         <font>
-                                            <Font name="Segoe UI Semilight" size="40.0" />
+                                            <Font name="Segoe UI Bold" size="40.0" />
                                         </font>
                                     </Label>
-                                    <VBox VBox.vgrow="ALWAYS">
-
-                                    </VBox>
                                 </VBox>
+                                    <AnchorPane>
+                                        <BarChart layoutX="-14.0" layoutY="36.0">
+                                            <xAxis>
+                                                <CategoryAxis side="BOTTOM" />
+                                            </xAxis>
+                                            <yAxis>
+                                                <NumberAxis side="LEFT" />
+                                            </yAxis>
+                                        </BarChart>
+                                    </AnchorPane>
+                                    <HBox HBox.hgrow="ALWAYS" /></FlowPane>
                             </center>
-                            <right>
-                                <AnchorPane>
-                                    <BarChart layoutX="25.0" layoutY="87.0">
-                                        <xAxis>
-                                            <CategoryAxis side="BOTTOM" />
-                                        </xAxis>
-                                        <yAxis>
-                                            <NumberAxis side="LEFT" />
-                                        </yAxis>
-                                    </BarChart>
-                                    <Label layoutX="113.0" layoutY="47.0" text="This month">
-                                        <font>
-                                            <Font name="Segoe UI Semilight" size="28.0" />
-                                        </font>
-                                    </Label>
-                                </AnchorPane>
-                            </right>
                             <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" BorderPane.alignment="CENTER">
                                 <items>
                                     <HBox prefHeight="40.0" prefWidth="60" />
@@ -205,7 +204,43 @@
                 </Tab>
                 <Tab text="Financial help">
                     <content>
-                        <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                        <BorderPane>
+                     <center>
+                        <TabPane prefHeight="200.0" prefWidth="200.0" side="LEFT" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+                          <tabs>
+                            <Tab text="Front page">
+                              <content>
+                                <BorderPane style="-fx-padding: 30;">
+                                       <left>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt elit a lectus faucibus, ac maximus risus malesuada. Etiam id velit vel dolor consequat luctus. Donec at ipsum lacinia, laoreet massa sed, tristique nunc. Pellentesque vestibulum risus sapien, at malesuada augue volutpat in. Nullam maximus ornare nulla, a dictum magna auctor sit amet. Aenean euismod justo nec est ultricies hendrerit. Nunc sed erat libero.Pellentesque sagittis libero vel arcu placerat, eget sodales sapien sollicitudin. Morbi vulputate, nisi non blandit gravida, nibh nibh vehicula orci, vel consectetur nisl magna nec mauris. Aenean id fringilla mauris. Ut vestibulum urna mauris, a luctus ipsum molestie vel. Integer quis leo magna. Quisque aliquam risus ac tristique malesuada. Nam lobortis nisi id nibh vestibulum, vel lobortis neque accumsan. Donec gravida dolor vel urna aliquam, sed faucibus arcu porttitor.Nam varius consequat odio at sagittis. In hac habitasse platea dictumst. Nam dapibus libero ut tortor rhoncus eleifend. Integer et velit at ante luctus dignissim vel eu odio. Duis dignissim urna enim, id dignissim elit finibus ut. Phasellus sed lectus id nulla bibendum maximus. Nullam a magna ac eros interdum posuere ut ac tellus. Nullam gravida eros eu ante venenatis rhoncus. Sed bibendum aliquam felis a tincidunt. In hac habitasse platea dictumst. Sed porttitor augue justo, nec sagittis sapien volutpat quis. Quisque ac nisl turpis. In volutpat risus vitae tincidunt congue. Aenean id consequat augue, ac tincidunt orci." wrappingWidth="451.3957032809698" BorderPane.alignment="CENTER">
+                                             <font>
+                                                <Font name="Segoe UI Bold" size="13.0" />
+                                             </font></Text>
+                                       </left>
+                                       <top>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome to financial help!" BorderPane.alignment="CENTER">
+                                             <font>
+                                                <Font name="Segoe UI Semilight" size="35.0" />
+                                             </font>
+                                          </Text>
+                                       </top>
+                                       <right>
+                                          <ImageView fitHeight="332.0" fitWidth="480.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                                             <image>
+                                                <Image url="@../Media/skyscrapers.png" />
+                                             </image>
+                                          </ImageView>
+                                       </right></BorderPane>
+                              </content>
+                            </Tab>
+                            <Tab text="Saving money">
+                              <content>
+                                <BorderPane />
+                              </content>
+                            </Tab>
+                          </tabs>
+                        </TabPane>
+                     </center></BorderPane>
                     </content>
                 </Tab>
             </tabs>
@@ -214,7 +249,7 @@
     <top>
         <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #03fc96;" BorderPane.alignment="CENTER">
             <items>
-                <Button mnemonicParsing="false" onAction="#logOut" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Log out">
+                <Button mnemonicParsing="false" onAction="#logOut" text="Log out">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
@@ -224,7 +259,7 @@
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
                </font></Button>
-                <Button mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Settings">
+                <Button mnemonicParsing="false" text="Settings">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
@@ -234,7 +269,7 @@
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
                </font></Button>
-                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Main Menu">
+                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" text="Main Menu">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

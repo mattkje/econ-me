@@ -42,24 +42,24 @@
 
 .button {
     -fx-display: inline-block;
-    -fx-padding: 15px 25px;
-    -fx-font-size: 24px;
+    -fx-padding: 5px 5px;
+    -fx-font-size: 14px;
     -fx-cursor: hand;
     -fx-text-align: center;
     -fx-text-decoration: none;
-    -fx-text-fill: #fff;
-    -fx-background-color: #4CAF50;
+    -fx-text-fill: #000000;
+    -fx-background-color: #ffffff;
     -fx-border-color: transparent;
-    -fx-border-radius: 15px;
+    -fx-border-radius: 25px;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 5, 0, 1);
 }
 
 .button:hover {
-    -fx-background-color: #3e8e41;
+    -fx-background-color: #b7b7b7;
 }
 
 .button:pressed {
-    -fx-background-color: #3e8e41;
+    -fx-background-color: #696969;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
     -fx-translate-y: 2px;
 }
@@ -67,6 +67,6 @@
 
 /* Optional: Set a default font for the entire application */
 .root {
-    -fx-font-family: Arial;
+    -fx-font-family: Rajdhani;
 }
 

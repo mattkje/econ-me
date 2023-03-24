@@ -9,16 +9,8 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
     - Universal default size
     - Ability to change size if needed
 
-- Finance & Me:
-    -Overview:
-        - Display at least 1 account (do the rest later)
-        - See if we can put a calendar on the right side
 
     - Transactions:
-        - Implementer denne: https://stackoverflow.com/questions/43851194/javafx-sort-tableview-column-by-date-dd-mm-yyyy-format
-        - Implement add income button and functionality - https://stackoverflow.com/questions/44147595/get-more-than-two-inputs-in-a-javafx-dialog
-        - Implement add expense button and functionality
-        - Implement a search function
         - Implement an edit function (Not important for MVP)
 
      - Budget:
@@ -39,10 +31,8 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
 /////////////////////////////////////////////////////////////////////////
 
 - Finance & Me:
-    - Sorting by date not working
     - Sorting by amount not working
     - First item in list does not display negative value if negative
-    - Add income does not work
 
 /////////////////////////////////////////////////////////////////////////
 //////////////////////////// DONE ///////////////////////////////////////
@@ -68,3 +58,13 @@ Date	 // Description //  Amount // Category // Sender info // IsIncome
 
  - Create new user:
      - fix uppercase og lowercase slik at du ikke kan ha en konto med begge
+
+     - Finance & Me:
+         -Overview:
+             - Display at least 1 account (do the rest later)
+             - See if we can put a calendar on the right side
+    - Transactions
+        - Implementer denne: https://stackoverflow.com/questions/43851194/javafx-sort-tableview-column-by-date-dd-mm-yyyy-format
+            - Implement add income button and functionality - https://stackoverflow.com/questions/44147595/get-more-than-two-inputs-in-a-javafx-dialog
+            - Implement add expense button and functionality
+            - Implement a search function
