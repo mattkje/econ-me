@@ -1,5 +1,7 @@
 package no.stud.ntnu.gruppe5.logic;
 
+import java.time.LocalDate;
+
 /**
  * Class representing account balance for a random given account
  * Contains date of balance and balance as double
@@ -7,7 +9,7 @@ package no.stud.ntnu.gruppe5.logic;
 
 public class Balance {
     // DD - MM - YYYY
-    private String date;
+    private LocalDate date;
     // Balance as double
     private double balance;
 
@@ -16,12 +18,12 @@ public class Balance {
      * @param date - DD - MM - YYYY
      * @param balance as double
      */
-    public Balance(String date, double balance){
+    public Balance(LocalDate date, double balance){
         this.date = date;
         this.balance = balance;
     }
 
-    public String getDate(){
+    public LocalDate getDate(){
         return this.date;
     }
     public double getBalance(){
@@ -35,5 +37,19 @@ public class Balance {
      */
     public String toDatabaseFormat(){
         return this.getDate() + "," + this.getBalance();
+    }
+
+    public double getSumOfBalance(TransactionList transactionList){
+        for(int i = 0; i < transactionList.getTransactionsIncome().size(); i++){
+            balance += transactionList.getTransactionsIncome().get(i).getAmount();
+        }
+        for(int i = 0; i < transactionList.getTransactionsExpenses().size(); i++){
+            balance += transactionList.getTransactionsExpenses().get(i).getAmount();
+        }
+        return balance;
+    }
+
+    public LocalDate getNewestDateInTransactionList(TransactionList transactionList){
+        return transactionList.getLatestTransaction().getDate();
     }
 }
