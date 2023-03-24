@@ -3,6 +3,7 @@ package no.stud.ntnu.gruppe5.logic;
 import java.io.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  *  This class contains all necessary commands to read and write from text files
@@ -35,7 +36,7 @@ public class Database {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(transaction.toDatabaseFormat());
             // Jumps to next line
@@ -64,7 +65,7 @@ public class Database {
         TransactionList transactionList = new TransactionList();
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                    new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
             String line = reader.readLine();
 
             while (line != null) {
@@ -91,7 +92,7 @@ public class Database {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(username + "," + password);
             // Jumps to next line
@@ -147,7 +148,7 @@ public class Database {
         FileWriter fileWriter = null;
         try {
             // Sets file location
-            fileWriter = new FileWriter("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+            fileWriter = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(balance.toDatabaseFormat());
             // Jumps to next line
@@ -177,12 +178,13 @@ public class Database {
         ArrayList<Balance> balanceList = new ArrayList<Balance>();
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                    new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            //
             String line = reader.readLine();
 
             while (line != null) {
                 String[] fields = line.split(",");
-                Balance tempBalance  = new Balance(fields[0],Double.parseDouble(fields[1]));
+                Balance tempBalance  = new Balance(LocalDate.parse(fields[0]),Double.parseDouble(fields[1]));
                 balanceList.add(tempBalance);
                 // Reads next line of text from an input source
                 line = reader.readLine();
@@ -203,6 +205,5 @@ public class Database {
     public String getFileName(){
         return this.fileName;
     }
-
 
 }
