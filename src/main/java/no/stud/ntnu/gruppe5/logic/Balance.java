@@ -1,4 +1,4 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.logic;
 
 /**
  * Class representing account balance for a random given account

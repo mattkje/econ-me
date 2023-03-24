@@ -1,4 +1,5 @@
 package no.stud.ntnu.gruppe5;
+import no.stud.ntnu.gruppe5.logic.Database;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

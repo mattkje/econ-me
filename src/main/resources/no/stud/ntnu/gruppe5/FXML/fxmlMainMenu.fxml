@@ -8,7 +8,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #262626;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlMainMenuController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #262626;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
    <top>
 
       <BorderPane style="-fx-background-color: #525252;">
@@ -17,7 +17,7 @@
                <items>
                   <ImageView fitHeight="31.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../Media/title.png" />
+                        <Image url="@../Media/title.png" />
                      </image>
                      <effect>
                         <ColorAdjust brightness="1.0" contrast="0.81" hue="0.26" />
@@ -68,7 +68,7 @@
             <graphic>
                <ImageView fitHeight="117.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../../../../Media/wallet.png" />
+                     <Image url="@../Media/wallet.png" />
                   </image>
                </ImageView>
             </graphic>
@@ -82,7 +82,7 @@
             <graphic>
                <ImageView fitHeight="150.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../../../../Media/skyscrapers.png" />
+                     <Image url="@../Media/skyscrapers.png" />
                   </image>
                </ImageView>
             </graphic>
@@ -99,7 +99,7 @@
          <VBox prefHeight="30.0" prefWidth="284.0" VBox.vgrow="ALWAYS" />
          <ImageView fitHeight="26.0" fitWidth="199.0" pickOnBounds="true" preserveRatio="true">
             <image>
-               <Image url="@../../../../Media/FinanceMe.png" />
+               <Image url="@../Media/FinanceMe.png" />
             </image>
          </ImageView>
          <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dtetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam a" wrappingWidth="235.330078125">
@@ -112,7 +112,7 @@
          <VBox VBox.vgrow="ALWAYS" />
          <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
             <image>
-               <Image url="@../../../../Media/CommerceMe.png" />
+               <Image url="@../Media/CommerceMe.png" />
             </image>
          </ImageView>
          <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam s eu dui venenatis" wrappingWidth="243.099609375">

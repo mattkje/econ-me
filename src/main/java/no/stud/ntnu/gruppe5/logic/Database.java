@@ -1,6 +1,4 @@
-package no.stud.ntnu.gruppe5;
-
-import no.stud.ntnu.gruppe5.Transaction;
+package no.stud.ntnu.gruppe5.logic;
 
 import java.io.*;
 import java.time.LocalDate;

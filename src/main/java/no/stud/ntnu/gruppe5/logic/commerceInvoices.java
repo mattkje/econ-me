@@ -1,6 +1,4 @@
-package no.stud.ntnu.gruppe5;
-
-import java.util.ArrayList;
+package no.stud.ntnu.gruppe5.logic;
 
 /**
  * Represents all calculations for invoices in Commerce&Me

@@ -1,5 +1,8 @@
 package no.stud.ntnu.gruppe5;
 
+import no.stud.ntnu.gruppe5.logic.Database;
+import no.stud.ntnu.gruppe5.logic.Transaction;
+
 import java.time.LocalDate;
 
 public class Main2 {

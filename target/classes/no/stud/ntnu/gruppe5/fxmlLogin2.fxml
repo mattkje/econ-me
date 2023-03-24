@@ -5,16 +5,16 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlLoginController">
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlLoginController">
    <children>
       <ImageView pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../Media/Econme3.png" />
+            <Image url="@Media/Econme3.png" />
          </image>
       </ImageView>
       <ImageView fx:id="econTitle" fitHeight="101.0" fitWidth="505.0" layoutX="126.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../Media/title.png" />
+            <Image url="@Media/title.png" />
          </image>
       </ImageView>
       <TextField fx:id="username" layoutX="213.0" layoutY="318.0" prefHeight="42.0" prefWidth="204.0" promptText="Username" style="-fx-background-radius: 40px;" />

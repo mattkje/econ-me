@@ -1,7 +1,6 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.ui;
 
 
-import com.sun.javafx.scene.control.DoubleField;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -11,15 +10,17 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+import no.stud.ntnu.gruppe5.logic.CalendarActivity;
+import no.stud.ntnu.gruppe5.logic.Database;
+import no.stud.ntnu.gruppe5.Main;
+import no.stud.ntnu.gruppe5.logic.Transaction;
 
 import java.io.IOException;
 import java.net.URL;
@@ -391,6 +392,7 @@ public class FxmlFinanceController implements Initializable {
             }
         }
     }
+
 
     private void createCalendarActivity(List<CalendarActivity> calendarActivities, double rectangleHeight, double rectangleWidth, StackPane stackPane) {
         VBox calendarActivityBox = new VBox();

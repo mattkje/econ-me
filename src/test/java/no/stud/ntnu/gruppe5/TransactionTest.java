@@ -1,5 +1,6 @@
 package no.stud.ntnu.gruppe5;
 
+import no.stud.ntnu.gruppe5.logic.Transaction;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

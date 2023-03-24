@@ -1,4 +1,4 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.logic;
 
 import java.time.ZonedDateTime;
 

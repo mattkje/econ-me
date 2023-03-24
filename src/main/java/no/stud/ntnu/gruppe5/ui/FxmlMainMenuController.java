@@ -1,4 +1,4 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.ui;
 
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
@@ -10,6 +10,7 @@ import javafx.scene.image.ImageView;
 import javafx.fxml.FXML;
 import javafx.stage.Modality;
 import javafx.stage.*;
+import no.stud.ntnu.gruppe5.Main;
 
 import java.io.IOException;
 

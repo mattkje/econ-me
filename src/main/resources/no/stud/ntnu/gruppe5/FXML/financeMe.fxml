@@ -10,7 +10,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.FxmlFinanceController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
     <center>
         <TabPane style="-fx-border-width: 5px; -fx-border-color: #03fc96; -fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
@@ -120,7 +120,7 @@
                                  </effect></Label>
                                     <HBox prefHeight="40.0" HBox.hgrow="ALWAYS">
                                  </HBox>
-                                    <TextField promptText="Search">
+                                    <TextField fx:id="searchTransactions" promptText="Search">
                                     </TextField>
                                     <Button mnemonicParsing="false" style="-fx-background-color: #D6D6D6; -fx-background-radius: 10px;" text="Button">
                                  <font>
@@ -257,7 +257,7 @@
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
                </font></Button>
-                <Button alignment="TOP_LEFT" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Main Menu">
+                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Main Menu">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
@@ -270,7 +270,7 @@
                 <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
             <ImageView fitHeight="34.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../Media/FinanceMe.png" />
+                  <Image url="@../Media/FinanceMe.png" />
                </image>
             </ImageView>
 

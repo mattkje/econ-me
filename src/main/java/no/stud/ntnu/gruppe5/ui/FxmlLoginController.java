@@ -1,4 +1,4 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.ui;
 
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
@@ -14,6 +14,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import no.stud.ntnu.gruppe5.Main;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
