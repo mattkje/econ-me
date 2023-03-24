@@ -43,7 +43,6 @@ public class FxmlFinanceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
 
-    private DoubleProperty balance;
     //
     ZonedDateTime dateFocus;
     //
@@ -324,8 +323,9 @@ public class FxmlFinanceController implements Initializable {
         today = ZonedDateTime.now();
         drawCalendar();
 
-
         Database database = new Database("personalTransactions");
+        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
+
         this.observableList = FXCollections.observableArrayList();
         observableList.addAll(database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         System.out.println(observableList);
