@@ -17,6 +17,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+import no.stud.ntnu.gruppe5.logic.Balance;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
 import no.stud.ntnu.gruppe5.Main;
@@ -37,6 +38,8 @@ import java.util.regex.Pattern;
 public class FxmlFinanceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
+
+    private DoubleProperty balance;
     //
     ZonedDateTime dateFocus;
     //
