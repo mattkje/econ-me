@@ -51,6 +51,7 @@ public class Main extends Application {
         stage.setMinWidth(1280);
         stage.setScene(scene);
         stage.setResizable(true);
+        scene.getStylesheets().add(this.getClass().getResource("/no/stud/ntnu/gruppe5/finance.css").toExternalForm());
         stage.show();
     }
 
@@ -64,6 +65,7 @@ public class Main extends Application {
         stage.setMinWidth(1280);
         stage.setScene(scene);
         stage.setResizable(true);
+        scene.getStylesheets().add(this.getClass().getResource("/no/stud/ntnu/gruppe5/commerce.css").toExternalForm());
         stage.show();
     }
 
