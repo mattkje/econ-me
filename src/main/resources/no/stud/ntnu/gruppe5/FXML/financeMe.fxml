@@ -97,9 +97,9 @@
                                  </effect></Label>
                                     <HBox prefHeight="40.0" HBox.hgrow="ALWAYS">
                                  </HBox>
-                                    <TextField fx:id="searchTransactions" promptText="Search">
+                                    <TextField fx:id="searchParameter" promptText="Search">
                                     </TextField>
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #D6D6D6; -fx-background-radius: 10px;" text="Button">
+                                    <Button mnemonicParsing="false" onAction="#searchTransactions" style="-fx-background-color: #D6D6D6; -fx-background-radius: 10px;" text="Button">
                                  <font>
                                     <Font name="Segoe UI Semibold" size="11.0" />
                                  </font>

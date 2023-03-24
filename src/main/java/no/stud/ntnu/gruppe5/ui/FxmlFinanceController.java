@@ -1,8 +1,12 @@
 package no.stud.ntnu.gruppe5.ui;
 
 
+import java.util.function.Predicate;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -53,6 +57,9 @@ public class FxmlFinanceController implements Initializable {
 
     @FXML
     private FlowPane calendar;
+
+    @FXML
+    private TextField searchParameter;
 
     /**
      *  Lets the user log out of the application.
@@ -323,6 +330,13 @@ public class FxmlFinanceController implements Initializable {
         observableList.addAll(database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         System.out.println(observableList);
         transaction.setItems(observableList);
+    }
+
+    public void searchTransactions(ActionEvent event) throws IOException {
+        FilteredList<Transaction> filteredList = new FilteredList<>(observableList);
+        Predicate<Transaction> containsSearch = transaction -> transaction.getDescription().toLowerCase().contains(searchParameter.getText().toLowerCase());
+        filteredList.setPredicate(containsSearch);
+        transaction.setItems(filteredList);
     }
 
     @FXML
