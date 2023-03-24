@@ -1,20 +1,24 @@
 package no.stud.ntnu.gruppe5.ui;
 
+import java.io.IOException;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.text.Text;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import javafx.fxml.FXML;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
-import javafx.stage.*;
+import javafx.stage.Stage;
 import no.stud.ntnu.gruppe5.Main;
 
-import java.io.IOException;
-
-public class FxmlMainMenuController{
+/**
+ *  Controller class for Main Menu.
+ */
+public class FxmlMainMenuController {
 
 
     @FXML
@@ -25,48 +29,23 @@ public class FxmlMainMenuController{
 
     /**
      * Logs out the user and redirects to the login page using a JavaFX ActionEvent.
+     *
      * @param event "Log out" button
-     * @throws IOException
+     * @throws IOException Exception
      */
-    public void userLogOut(ActionEvent event) throws IOException{
+    public void userLogOut(ActionEvent event) throws IOException {
         Main m = new Main();
         m.reset();
         m.start(new Stage());
     }
 
     /**
-     * Redirects to the about page using a JavaFX ActionEvent.
-     * @param event "About" button
-     * @throws IOException
+     *  Displays about us page on new window.
+     *
+     * @param event clickable button
+     * @throws IOException Expection
      */
-    public void programInfo(ActionEvent event) throws IOException{
-        Label secondLabel = new Label("I'm a Label on new Window");
-
-        StackPane secondaryLayout = new StackPane();
-        secondaryLayout.getChildren().add(secondLabel);
-
-        Scene secondScene = new Scene(secondaryLayout, 230, 100);
-
-        // New window (Stage)
-        Stage newWindow = new Stage();
-        newWindow.setTitle("Second Stage");
-        newWindow.setScene(secondScene);
-
-        // Specifies the modality for new window.
-        newWindow.initModality(Modality.WINDOW_MODAL);
-
-        // Specifies the owner Window (parent) for new window
-        //newWindow.initOwner(event);
-
-        // Set position of second window, related to primary window.
-        //newWindow.setX(primaryStage.getX() + 200);
-        //newWindow.setY(primaryStage.getY() + 100);
-
-        newWindow.show();
-
-    }
-
-    public void programInfo2(ActionEvent event) throws IOException{
+    public void programInfo(ActionEvent event) throws IOException {
         BorderPane borderPane = new BorderPane();
         borderPane.setPrefSize(300, 300);
         borderPane.setPadding(new Insets(10));
@@ -89,21 +68,33 @@ public class FxmlMainMenuController{
 
     /**
      * Redirects to the main menu page using a JavaFX ActionEvent.
+     *
      * @param event "Back" button
-     * @throws IOException
+     * @throws IOException Exception
      */
-    public void userBack(ActionEvent event) throws IOException{
+    public void userBack(ActionEvent event) throws IOException {
         Main m = new Main();
         m.changeScene("fxmlMainMenu.fxml");
     }
 
-    public void financeMe(ActionEvent event) throws IOException{
+    /**
+     * Takes the user to Finance & Me.
+     *
+     * @param event clickable button
+     * @throws IOException Exception
+     */
+    public void financeMe(ActionEvent event) throws IOException {
         Main m = new Main();
         m.reset();
         m.changeWindow(new Stage());
     }
 
-
+    /**
+     *  Takes the user to Commercce & me.
+     *
+     * @param event Clickable button
+     * @throws IOException Exception
+     */
     public void commerceMe(ActionEvent event) throws IOException {
         Main m = new Main();
         m.reset();

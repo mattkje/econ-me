@@ -66,4 +66,5 @@ public class Balance {
     public LocalDate getNewestDateInTransactionList(TransactionList transactionList) {
         return transactionList.getLatestTransaction().getDate();
     }
+
 }
