@@ -18,6 +18,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -83,6 +84,8 @@ public class FxmlFinanceController implements Initializable {
         m.reset();
         m.start(new Stage());
     }
+
+
 
     /**
      * Allows the user to add income to the transactionList .
@@ -346,6 +349,8 @@ public class FxmlFinanceController implements Initializable {
     }
 
 
+
+
     @FXML
     private TableView<Transaction> transaction;
     @FXML
@@ -487,6 +492,7 @@ public class FxmlFinanceController implements Initializable {
             }
         }
     }
+
 
 
     private void createCalendarActivity(List<CalendarActivity> calendarActivities,

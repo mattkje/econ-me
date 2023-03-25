@@ -17,6 +17,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 import no.stud.ntnu.gruppe5.Main;
 
@@ -58,6 +59,14 @@ public class FxmlLoginController implements Initializable {
         fade.setFromValue(0);
         fade.setToValue(1);
         fade.play();
+        button.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER){
+                button.fire();
+            }});
+        password.setOnKeyPressed(textEvent -> {
+            if (textEvent.getCode() == KeyCode.ENTER) {
+                button.fire();
+            }});
 
     }
 
