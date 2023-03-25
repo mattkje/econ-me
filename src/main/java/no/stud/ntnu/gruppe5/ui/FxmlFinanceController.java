@@ -4,11 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
@@ -21,6 +17,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -30,12 +27,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -70,6 +66,11 @@ public class FxmlFinanceController implements Initializable {
 
     @FXML
     private TextField searchParameter;
+
+    private static final String LIGHT_THEME = "light-theme.css";
+    private static final String DARK_THEME = "dark-theme.css";
+
+    private boolean isDarkTheme = false;
 
     /**
      * Lets the user log out of the application.
@@ -208,6 +209,7 @@ public class FxmlFinanceController implements Initializable {
         popupStage.show();
     }
 
+
     /**
      *  Allows the user to add an expense to their transactions.
      *  Adds it to the observable list and the database.
@@ -330,6 +332,19 @@ public class FxmlFinanceController implements Initializable {
         popupStage.show();
     }
 
+    @FXML
+    private Button darkModeButton;
+
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        Scene scene = darkModeButton.getScene();
+        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/financeDark.css")) {
+            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/financeDark.css");
+        } else {
+            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/financeDark.css");
+        }
+    }
+
 
     @FXML
     private TableView<Transaction> transaction;
@@ -423,6 +438,9 @@ public class FxmlFinanceController implements Initializable {
                 Rectangle rectangle = new Rectangle();
                 rectangle.setFill(Color.TRANSPARENT);
                 rectangle.setStroke(Color.BLACK);
+                double cornerRadius = 10;
+                rectangle.setArcWidth(cornerRadius);
+                rectangle.setArcHeight(cornerRadius);
                 rectangle.setStrokeWidth(strokeWidth);
                 double rectangleWidth = (calendarWidth / 7) - strokeWidth - spacingH;
                 rectangle.setWidth(rectangleWidth);
@@ -431,14 +449,28 @@ public class FxmlFinanceController implements Initializable {
                 StackPane stackPane = new StackPane();
                 stackPane.getChildren().add(rectangle);
 
+
+
                 int calculatedDate = (j + 1) + (7 * i);
                 if (calculatedDate > dateOffset) {
                     int currentDate = calculatedDate - dateOffset;
                     if (currentDate <= monthMaxDate) {
                         Text date = new Text(String.valueOf(currentDate));
-                        double textTranslationY = -(rectangleHeight / 2) * 0.75;
-                        date.setTranslateY(textTranslationY);
-                        stackPane.getChildren().add(date);
+                        date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+                        //double textTranslationY = -(rectangleHeight / 2) * 0.75;
+                      //  date.setTranslateY(textTranslationY);
+                        //stackPane.getChildren().add(date);
+
+                        HBox dateBox = new HBox();
+                        dateBox.setAlignment(Pos.BOTTOM_RIGHT);
+                        dateBox.setPadding(new Insets(10));
+                        //double textTranslationX = (rectangleWidth / 2) * 0.75;
+                        //dateBox.setTranslateX(textTranslationX);
+                        //dateBox.setTranslateY(textTranslationY);
+
+                        dateBox.getChildren().add(date);
+                        stackPane.getChildren().add(dateBox);
+
 
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
                         if (calendarActivities != null) {
