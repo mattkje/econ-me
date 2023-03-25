@@ -94,36 +94,6 @@ public class Database {
     }
 
     /**
-     * Stores the data of a new user when the correct data is inputted.
-     */
-    public void createAccountAndStoreData(String username, String password) {
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
-                    true);
-            // Writes the object as a string using toDatabaseFormat()
-            fileWriter.write(username + "," + password);
-            // Jumps to next line
-            fileWriter.write("\n");
-        } catch (IOException e) {
-            System.out.println("An error occured");
-            e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    /**
      * Sums the value of the amount in any given Transaction database.
      */
     public double sumAmountInDatabase() {
@@ -152,71 +122,6 @@ public class Database {
     }
 
     /**
-     * Writes balance object to a file in the specified file location.
-     * using fileWriter
-     *
-     * @param balance the balance object to be written to the file
-     */
-    public void writeBalanceObjectAsFile(Balance balance) {
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
-                    true);
-            // Writes the object as a string using toDatabaseFormat()
-            fileWriter.write(balance.toDatabaseFormat());
-            // Jumps to next line
-            fileWriter.write("\n");
-        } catch (IOException e) {
-            System.out.println("An error occured");
-            e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    /**
-     * Reads a text file containing balance data in
-     * database format and converts it into an ArrayList of Balance objects.
-     *
-     * @throws IOException if an I/O errors occurs while reading the file.
-     */
-    public void convertDatabaseToArraylistOfBalance() {
-        ArrayList<Balance> balanceList = new ArrayList<Balance>();
-        try {
-            BufferedReader reader = new BufferedReader(
-                new FileReader(
-                    "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
-            //
-            String line = reader.readLine();
-
-            while (line != null) {
-                String[] fields = line.split(",");
-                Balance tempBalance =
-                    new Balance(LocalDate.parse(fields[0]), Double.parseDouble(fields[1]));
-                balanceList.add(tempBalance);
-                // Reads next line of text from an input source
-                line = reader.readLine();
-            }
-
-            reader.close();
-        } catch (
-            IOException e) {
-            e.printStackTrace();
-
-        }
-    }
-
-    /**
      * Returns filename.
      *
      * @return filename as string.
@@ -235,5 +140,54 @@ public class Database {
         }
 
         return Double.parseDouble(String.format(Locale.US, "%.2f", bulk));
+    }
+
+    public ArrayList<String> WriteBudgetDatabaseToArrayListString(){
+        ArrayList<String> budgetList = new ArrayList<String>();
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader(
+                            "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            String line = reader.readLine();
+            String[] fields = line.split(",");
+            for (String f: fields) {
+                budgetList.add(f);
+            }
+            reader.close();
+        } catch (
+                IOException e) {
+            e.printStackTrace();
+        }
+        return budgetList;
+    }
+
+    public void WriteBudgetToDatabase(ArrayList<String> budgetList ){
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter =
+                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                            false);
+            // Writes the object as a string using toDatabaseFormat()
+            for (String s : budgetList){
+                fileWriter.write(s);
+            }
+            // Jumps to next line
+            fileWriter.write("\n");
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        } finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if (fileWriter != null) {
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
     }
 }

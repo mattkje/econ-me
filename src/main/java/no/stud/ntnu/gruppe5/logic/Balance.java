@@ -44,21 +44,6 @@ public class Balance {
     }
 
     /**
-     * Gets all transactions from TransactionList, adds income and decreases with expenses.
-     * @param transactionList List of Transaction objects.
-     * @return returns bulk after doing the math of adding incomes and expenses.
-     */
-    public double getSumOfBalance(TransactionList transactionList) {
-        for (int i = 0; i < transactionList.getTransactionsIncome().size(); i++) {
-            bulk += transactionList.getTransactionsIncome().get(i).getAmount();
-        }
-        for (int i = 0; i < transactionList.getTransactionsExpenses().size(); i++) {
-            bulk += transactionList.getTransactionsExpenses().get(i).getAmount();
-        }
-        return bulk;
-    }
-
-    /**
      * Gets the latest date of the latest transaction.
      * @param transactionList List of Transaction objets.
      * @return returns a LocalDate of the newest transaction date.
