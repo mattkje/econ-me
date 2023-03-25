@@ -226,13 +226,14 @@ public class Database {
     }
 
     public double getSumOfBalance(TransactionList transactionList) {
-        double bulk = 0.0;
+        double bulk = 0.00;
         for (int i = 0; i < transactionList.getTransactionsIncome().size(); i++) {
             bulk += transactionList.getTransactionsIncome().get(i).getAmount();
         }
         for (int i = 0; i < transactionList.getTransactionsExpenses().size(); i++) {
             bulk += transactionList.getTransactionsExpenses().get(i).getAmount();
         }
+
         return Double.parseDouble(String.format(Locale.US, "%.2f", bulk));
     }
 }
