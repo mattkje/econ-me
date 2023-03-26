@@ -390,6 +390,32 @@ public class FxmlFinanceController implements Initializable {
     private DoubleField savings;
     @FXML
     private DoubleField other;
+    @FXML
+    private TextField lastRent;
+    @FXML
+    private TextField lastUtilities;
+    @FXML
+    private TextField lastFood;
+    @FXML
+    private TextField lastInsurance;
+    @FXML
+    private TextField lastKindergarten;
+    @FXML
+    private TextField lastPersonal;
+    @FXML
+    private TextField lastSubscriptions;
+    @FXML
+    private TextField lastLuxury;
+    @FXML
+    private TextField lastSavings;
+    @FXML
+    private TextField lastOther;
+    @FXML
+    private TextField work;
+    @FXML
+    private TextField investments;
+    @FXML
+    private TextField gifts;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -408,8 +434,8 @@ public class FxmlFinanceController implements Initializable {
         this.observableList = FXCollections.observableArrayList();
         observableList.addAll(
                 database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
-        System.out.println(observableList);
         transaction.setItems(observableList);
+        transaction.getSortOrder().add(date);
 
         // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
 
@@ -421,6 +447,22 @@ public class FxmlFinanceController implements Initializable {
         int index = 0;
         for (DoubleField d : fieldList) {
             d.setText(budgetList.get(index));
+            index++;
+        }
+        List<TextField> textFieldList = Arrays.asList(lastRent,lastUtilities,lastFood,lastInsurance
+                , lastKindergarten, lastPersonal,lastSubscriptions
+                ,lastLuxury,lastSavings,lastOther);
+
+        index = 0;
+        for(TextField t: textFieldList) {
+            t.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getExpensesByCategory().get(index)));
+            t.setDisable(true);
+            index++;
+        }
+        List<TextField> incomeList = Arrays.asList(work,investments,gifts);
+        index = 0;
+        for (TextField f : incomeList) {
+            f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
             index++;
         }
     }

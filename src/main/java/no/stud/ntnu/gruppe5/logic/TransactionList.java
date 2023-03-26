@@ -206,53 +206,47 @@ public class TransactionList {
         ArrayList<Double> expensesByCategory = new ArrayList<>();
         for (Transaction transaction : getLastMonthExpensesAndIncome()) {
             if (transaction.getCategory().equalsIgnoreCase("rent") && !transaction.getIsIncome()) {
-                rent += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("utilities") &&
+                rent = transaction.getAmount();
+            }else if (transaction.getCategory().equalsIgnoreCase("utilities") &&
                     !transaction.getIsIncome()) {
                 utilities += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("food") && !transaction.getIsIncome()) {
-                food += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("insurance") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("food") && !transaction.getIsIncome()) {
+                food = transaction.getAmount();
+            }else if (transaction.getCategory().equalsIgnoreCase("insurance") &&
                     !transaction.getIsIncome()) {
                 insurance += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("kindergarden") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("kindergarden") &&
                     !transaction.getIsIncome()) {
                 kindergarden += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("personal care") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("personal care") &&
                     !transaction.getIsIncome()) {
                 personalCare += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("subscriptions") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("subscriptions") &&
                     !transaction.getIsIncome()) {
                 subscriptions += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("luxuries") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("luxuries") &&
                     !transaction.getIsIncome()) {
                 luxuries += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("savings") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("savings") &&
                     !transaction.getIsIncome()) {
                 savings += transaction.getAmount();
-            } else if (!transaction.getIsIncome()) {
-                other += transaction.getAmount();
+            } else {
+                if (!transaction.getIsIncome()) {
+                    other += transaction.getAmount();
+                }
             }
 
         }
-        expensesByCategory.add(rent);
-        expensesByCategory.add(utilities);
-        expensesByCategory.add(food);
-        expensesByCategory.add(insurance);
-        expensesByCategory.add(kindergarden);
-        expensesByCategory.add(personalCare);
-        expensesByCategory.add(subscriptions);
-        expensesByCategory.add(luxuries);
-        expensesByCategory.add(savings);
-        expensesByCategory.add(other);
+        expensesByCategory.add(-rent);
+        expensesByCategory.add(-utilities);
+        expensesByCategory.add(-food);
+        expensesByCategory.add(-insurance);
+        expensesByCategory.add(-kindergarden);
+        expensesByCategory.add(-personalCare);
+        expensesByCategory.add(-subscriptions);
+        expensesByCategory.add(-luxuries);
+        expensesByCategory.add(-savings);
+        expensesByCategory.add(-other);
         return expensesByCategory;
     }
 
@@ -270,14 +264,15 @@ public class TransactionList {
         double investments = 0;
         double other = 0;
         for (Transaction transaction : getLastMonthExpensesAndIncome()) {
-            if (transaction.getCategory().equalsIgnoreCase("salary") && transaction.getIsIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("work") && transaction.getIsIncome()) {
                 salary += transaction.getAmount();
-            }
-            if (transaction.getCategory().equalsIgnoreCase("investments") &&
+            } else if (transaction.getCategory().equalsIgnoreCase("investments") &&
                     transaction.getIsIncome()) {
                 investments += transaction.getAmount();
-            } else if (transaction.getIsIncome()) {
-                other += transaction.getAmount();
+            } else {
+                if (transaction.getIsIncome()) {
+                    other += transaction.getAmount();
+                }
             }
         }
         incomeByCategory.add(salary);
