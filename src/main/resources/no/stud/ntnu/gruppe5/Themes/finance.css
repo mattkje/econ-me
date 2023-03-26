@@ -10,6 +10,7 @@
 
 .label{
     -fx-text-fill: #000000;
+    -fx-font-size: 3vw;
 }
 #menuBar{
     -fx-background-color: #03fc96;
@@ -79,6 +80,16 @@
 }
 
 #labelRow .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+#labelRow2 .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+#labelRow3 .label {
     -fx-background-color: #D6D6D6;
     -fx-background-radius: 40px;
     -fx-padding: 6;

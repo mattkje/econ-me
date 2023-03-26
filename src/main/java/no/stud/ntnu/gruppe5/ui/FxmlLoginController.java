@@ -32,7 +32,7 @@ public class FxmlLoginController implements Initializable {
     @FXML
     private ImageView econTitle;
     @FXML
-    private Button button;
+    private Button loginButton;
     @FXML
     private Label wrongLogin;
     @FXML
@@ -60,8 +60,14 @@ public class FxmlLoginController implements Initializable {
         fade.setFromValue(0);
         fade.setToValue(1);
         fade.play();
-
-
+        loginButton.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER){
+                loginButton.fire();
+            }});
+        password.setOnKeyPressed(textEvent -> {
+            if (textEvent.getCode() == KeyCode.ENTER) {
+                loginButton.fire();
+            }});
     }
 
     public void userLogin(ActionEvent event) throws IOException {
@@ -166,7 +172,7 @@ public class FxmlLoginController implements Initializable {
                     m.changeScene("fxmlLogin.fxml");
                     // TODO: Fix this shit please idfk
                     // TODO: This message does not appear like it should
-                    wrongLogin.setText("Successfully added new user");
+                    wrongUser.setText("Successfully added new user");
 
                 } else {
                     wrongUser.setText("User already exists");

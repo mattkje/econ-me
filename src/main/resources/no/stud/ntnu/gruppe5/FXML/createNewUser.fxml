@@ -22,7 +22,7 @@
       <TextField fx:id="name" layoutX="158.0" layoutY="425.0" prefHeight="42.0" prefWidth="314.0" promptText="Full name" style="-fx-background-color: #e7e7e7; -fx-background-radius: 7px;" />
       <TextField fx:id="username" layoutX="158.0" layoutY="502.0" prefHeight="42.0" prefWidth="314.0" promptText="Username" style="-fx-background-color: #e7e7e7; -fx-background-radius: 7px;" />
       <PasswordField fx:id="password" layoutX="158.0" layoutY="582.0" prefHeight="42.0" prefWidth="314.0" promptText="Password" style="-fx-background-radius: 7px; -fx-background-color: #e7e7e7;" />
-      <Button fx:id="newUser" layoutX="241.0" layoutY="640.0" mnemonicParsing="false" onAction="#setNewUser" prefHeight="42.0" prefWidth="151.0" style="-fx-background-radius: 30px;" text="Create user" textFill="#eeeeee">
+      <Button fx:id="loginButton" layoutX="241.0" layoutY="640.0" mnemonicParsing="false" onAction="#setNewUser" prefHeight="42.0" prefWidth="151.0" style="-fx-background-radius: 30px;" text="Create user" textFill="#eeeeee">
          <font>
             <Font name="Microsoft JhengHei" size="16.0" />
          </font>

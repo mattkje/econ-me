@@ -113,6 +113,16 @@
     -fx-background-radius: 40px;
     -fx-padding: 6;
 }
+#labelRow2 .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+#labelRow3 .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
 
 /* Optional: Set a default font for the entire application */
 .root {
