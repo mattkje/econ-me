@@ -674,4 +674,54 @@ public class FxmlFinanceController implements Initializable {
         budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
 
+    public void addActivity(ActionEvent event) throws IOException {
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(350, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
+        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(datePicker, 1, 1);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 2);
+        gridPane.add(descriptionTextField, 1, 2);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(monkey -> {
+            // Code for adding a new event
+        });
+        // put code here gaydrian!!!
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 6);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Income");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
+
 }
