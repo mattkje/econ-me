@@ -142,7 +142,7 @@ public class Database {
         return Double.parseDouble(String.format(Locale.US, "%.2f", bulk));
     }
 
-    public ArrayList<String> WriteBudgetDatabaseToArrayListString(){
+    public ArrayList<String> writeBudgetDatabaseToArrayListString(){
         ArrayList<String> budgetList = new ArrayList<String>();
         try {
             BufferedReader reader = new BufferedReader(
@@ -161,7 +161,7 @@ public class Database {
         return budgetList;
     }
 
-    public void WriteBudgetToDatabase(ArrayList<String> budgetList ){
+    public void writeBudgetToDatabase(ArrayList<String> budgetList ){
         FileWriter fileWriter = null;
         try {
             // Sets file location

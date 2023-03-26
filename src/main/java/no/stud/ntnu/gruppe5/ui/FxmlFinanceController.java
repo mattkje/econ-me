@@ -37,6 +37,7 @@ import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
+import no.stud.ntnu.gruppe5.logic.DoubleField;
 import no.stud.ntnu.gruppe5.logic.Transaction;
 
 
@@ -369,6 +370,26 @@ public class FxmlFinanceController implements Initializable {
     private TableColumn<Transaction, String> sender;
     @FXML
     private Label account;
+    @FXML
+    private DoubleField rent;
+    @FXML
+    private DoubleField utilities;
+    @FXML
+    private DoubleField food;
+    @FXML
+    private DoubleField insurance;
+    @FXML
+    private DoubleField kindergarten;
+    @FXML
+    private DoubleField personal;
+    @FXML
+    private DoubleField subscriptions;
+    @FXML
+    private DoubleField luxury;
+    @FXML
+    private DoubleField savings;
+    @FXML
+    private DoubleField other;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -389,6 +410,19 @@ public class FxmlFinanceController implements Initializable {
                 database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         System.out.println(observableList);
         transaction.setItems(observableList);
+
+        // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
+
+        Database budgetDatabase = new Database("budget");
+        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
+        List<DoubleField> fieldList =
+                Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
+                        luxury, savings, other);
+        int index = 0;
+        for (DoubleField d : fieldList) {
+            d.setText(budgetList.get(index));
+            index++;
+        }
     }
 
     /**
@@ -553,6 +587,18 @@ public class FxmlFinanceController implements Initializable {
         int month = dateFocus.getMonth().getValue();
 
         return createCalendarMap(calendarActivities);
+    }
+
+    public void setBudget(ActionEvent actionEvent) {
+        Database budgetDatabase = new Database("budget");
+        List<DoubleField> fieldList = Arrays.asList(rent,utilities,food,insurance,kindergarten,personal,subscriptions,luxury,savings,other);
+        int index = 0;
+        ArrayList<String> stringArrayList = new ArrayList<String>();
+
+        for (DoubleField d : fieldList) {
+            stringArrayList.add(d.getText() + ",");
+        }
+        budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
 
 }
