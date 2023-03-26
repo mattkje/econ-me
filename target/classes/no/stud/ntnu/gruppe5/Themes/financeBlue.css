@@ -124,6 +124,44 @@
     -fx-accent: -fx-primary-color;
 }
 
+#calendarRectangle {
+    -fx-stroke: transparent;
+    -fx-fill: #D6D6D6;
+    -fx-background-radius: 20px;
+}
+
+#calendarText {
+    -fx-fill: BLACK;
+}
+#year{
+    -fx-fill: BLACK;
+}
+#month {
+    -fx-fill: BLACK;
+}
+
+#su {
+    -fx-fill: BLACK;
+}
+#mo {
+    -fx-fill: BLACK;
+}
+#tu {
+    -fx-fill: BLACK;
+}
+#we {
+    -fx-fill: BLACK;
+}
+#th {
+    -fx-fill: BLACK;
+}
+#fr {
+    -fx-fill: BLACK;
+}
+#sa {
+    -fx-fill: BLACK;
+}
+
 /* Optional: Set a default font for the entire application */
 .root {
     -fx-font-family: Rajdhani;

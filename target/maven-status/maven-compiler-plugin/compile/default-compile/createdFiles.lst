@@ -1,5 +1,6 @@
 no\stud\ntnu\gruppe5\ui\FxmlFinanceController.class
 no\stud\ntnu\gruppe5\ui\FxmlCommerceController.class
+no\stud\ntnu\gruppe5\ui\FxmlCommerceController$1.class
 no\stud\ntnu\gruppe5\ui\MainGraphTest.class
 no\stud\ntnu\gruppe5\logic\Database.class
 no\stud\ntnu\gruppe5\logic\commerceInvoices.class
@@ -11,6 +12,7 @@ no\stud\ntnu\gruppe5\ui\FxmlFinanceController$1.class
 no\stud\ntnu\gruppe5\Main.class
 no\stud\ntnu\gruppe5\ui\FxmlSettingsController.class
 no\stud\ntnu\gruppe5\ui\FxmlMainMenuController.class
+no\stud\ntnu\gruppe5\ui\FxmlCommerceController$2.class
 no\stud\ntnu\gruppe5\logic\TransactionList.class
 no\stud\ntnu\gruppe5\ui\FxmlFinanceController$2.class
 no\stud\ntnu\gruppe5\logic\Balance.class
