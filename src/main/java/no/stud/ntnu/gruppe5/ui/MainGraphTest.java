@@ -59,7 +59,7 @@ public class MainGraphTest extends Application {
 
     }
 
-    //public static void Main(String[] args) {
-        //launch(args);
-    //}
+    public static void Main(String[] args) {
+        launch(args);
+    }
 }

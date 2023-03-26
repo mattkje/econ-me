@@ -39,6 +39,9 @@ import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
 import no.stud.ntnu.gruppe5.logic.DoubleField;
 import no.stud.ntnu.gruppe5.logic.Transaction;
+import no.stud.ntnu.gruppe5.logic.TransactionList;
+import javafx.scene.chart.StackedBarChart;
+import javafx.scene.chart.XYChart;
 
 
 /**
@@ -65,6 +68,10 @@ public class FxmlFinanceController implements Initializable {
 
     @FXML
     private TextField searchParameter;
+
+    @FXML
+    private StackedBarChart<String, Double> editBudgetGraph;
+
 
     private boolean isDarkTheme = false;
 
@@ -427,6 +434,7 @@ public class FxmlFinanceController implements Initializable {
         dateFocus = ZonedDateTime.now();
         today = ZonedDateTime.now();
         drawCalendar();
+        populateEditBudgetGraph();
 
         Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
@@ -465,6 +473,26 @@ public class FxmlFinanceController implements Initializable {
             f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
             index++;
         }
+    }
+
+    public void populateEditBudgetGraph() {
+        Database database = new Database("personalTransactions");
+        TransactionList tl = database.convertFiletoArrayListOfTransactions();
+        ArrayList<Double> expenses = tl.getExpensesByCategory();
+        ArrayList<Double> income = tl.getIncomesByCategory();
+        Double totalExpenses = expenses.stream().mapToDouble(Double::doubleValue).sum();
+        Double totalIncome = income.stream().mapToDouble(Double::doubleValue).sum();
+        editBudgetGraph.getData().clear();
+        String expensesCategory = "Expenses";
+        String incomeCategory = "Income";
+        XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
+        expensesSeries.setName(expensesCategory);
+        expensesSeries.getData().add(new XYChart.Data<>(expensesCategory, totalExpenses));
+
+        XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
+        incomeSeries.setName(incomeCategory);
+        incomeSeries.getData().add(new XYChart.Data<>(incomeCategory, totalIncome));
+        editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
     }
 
     /**
@@ -574,6 +602,7 @@ public class FxmlFinanceController implements Initializable {
             }
         }
     }
+
 
 
 
