@@ -1,0 +1,91 @@
+#loginButton {
+    -fx-display: inline-block;
+    -fx-padding: 5px 5px;
+    -fx-cursor: hand;
+    -fx-text-align: center;
+    -fx-text-decoration: none;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #3edd9c;
+    -fx-border-color: transparent;
+}
+
+#loginButton:hover {
+    -fx-background-color: #40a27a;
+}
+
+#loginButton:pressed {
+    -fx-background-color: #335d4b;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
+    -fx-translate-y: 2px;
+
+}
+
+#newUser {
+    -fx-display: inline-block;
+    -fx-padding: 5px 5px;
+    -fx-cursor: hand;
+    -fx-text-align: center;
+    -fx-text-decoration: none;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #3edd9c;
+    -fx-border-color: transparent;
+}
+
+#newUser:hover {
+    -fx-background-color: #40a27a;
+}
+
+#newUser:pressed {
+    -fx-background-color: #335d4b;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
+    -fx-translate-y: 2px;
+
+}
+
+
+#newUserButton {
+    -fx-display: inline-block;
+    -fx-padding: 5px 5px;
+    -fx-cursor: hand;
+    -fx-text-align: center;
+    -fx-text-decoration: none;
+    -fx-border-color: #a4a4a4;
+}
+
+#newUserButton:hover {
+    -fx-border-color: #6e6e6e;
+}
+
+#newUserButton:pressed {
+    -fx-border-color: #3d3d3d;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
+    -fx-translate-y: 2px;
+
+}
+
+#backToLogin {
+    -fx-display: inline-block;
+    -fx-padding: 5px 5px;
+    -fx-cursor: hand;
+    -fx-text-align: center;
+    -fx-text-decoration: none;
+    -fx-border-color: #a4a4a4;
+}
+
+#backToLogin:hover {
+    -fx-border-color: #6e6e6e;
+}
+
+#backToLogin:pressed {
+    -fx-border-color: #3d3d3d;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
+    -fx-translate-y: 2px;
+
+}
+
+.text-field:focused{
+    -fx-border-color: #3edd9c;
+    -fx-border-radius: 7px;
+    -fx-border-width: 2px;
+}
+

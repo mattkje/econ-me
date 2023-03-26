@@ -10,7 +10,7 @@
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
@@ -193,7 +193,7 @@
                                                     <Font name="Segoe UI Semibold" size="25.0" />
                                                 </font></Label>
                                             <HBox HBox.hgrow="ALWAYS" />
-                                            <ProgressBar prefHeight="31.0" prefWidth="385.0" progress="0.33" style="-fx-background-color: white; -fx-background-radius: 20px;" />
+                                            <ProgressBar prefHeight="31.0" prefWidth="385.0" progress="0.4" />
                                         </ToolBar>
                                     </top>
                                     <center>
@@ -256,7 +256,7 @@
                                                 </Label>
                                     <Button mnemonicParsing="false" text="Set Budget" GridPane.columnIndex="1" GridPane.rowIndex="12" />
                                             </GridPane>
-                                            <GridPane hgap="10" style="-fx-padding: 20;" vgap="10">
+                                            <GridPane fx:id="labelRow" hgap="10" style="-fx-padding: 20;" vgap="10">
                                                 <columnConstraints>
                                                     <ColumnConstraints />
                                                     <ColumnConstraints />
@@ -277,34 +277,34 @@
                                                     <RowConstraints />
                                                 </rowConstraints>
                                                 <Label text="Rent:" GridPane.rowIndex="1" />
-                                                <Label fx:id="rent" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label fx:id="rent" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                                                 <Label text="Utilities:" GridPane.rowIndex="2" />
-                                                <Label fx:id="utilities" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <Label fx:id="utilities" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                                 <Label text="Food:" GridPane.rowIndex="3" />
-                                                <Label fx:id="food" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <Label fx:id="food" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Insurance:" GridPane.rowIndex="4" />
-                                                <Label fx:id="insurance" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                <Label fx:id="insurance" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
                                                 <Label text="Kindergarten:" GridPane.rowIndex="5" />
-                                                <Label fx:id="kindergarten" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                <Label fx:id="kindergarten" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
                                                 <Label text="Personal:" GridPane.rowIndex="6" />
-                                                <Label fx:id="personal" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                                <Label fx:id="personal" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                                                 <Label text="Subscriptions:" GridPane.rowIndex="7" />
-                                                <Label fx:id="subscriptions" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                                <Label fx:id="subscriptions" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="7" />
                                                 <Label text="Luxury:" GridPane.rowIndex="8" />
-                                                <Label fx:id="luxury" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                                <Label fx:id="luxury" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="8" />
                                                 <Label text="Savings:" GridPane.rowIndex="9" />
-                                                <Label fx:id="savings" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                                <Label fx:id="savings" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="9" />
                                                 <Label text="Other:" GridPane.rowIndex="10" />
-                                                <Label fx:id="other" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                                <Label fx:id="other" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="10" />
                                                 <Label text="Last month expenses" GridPane.columnIndex="1">
                                                     <font>
@@ -325,13 +325,13 @@
                                                     <RowConstraints />
                                                 </rowConstraints>
                                                 <Label text="Work:" GridPane.rowIndex="1" />
-                                                <Label fx:id="work" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label fx:id="work" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                                                 <Label text="Food:" GridPane.rowIndex="2" />
-                                                <Label fx:id="food" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <Label fx:id="food" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                                 <Label text="Clothes:" GridPane.rowIndex="3" />
-                                                <Label fx:id="clothes" style="-fx-background-radius: 40px; -fx-background-color: #D6D6D6; -fx-padding: 6" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <Label fx:id="clothes" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Last months incomes" GridPane.columnIndex="1">
                                                     <font>
@@ -431,7 +431,7 @@
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
                </font></Button>
-                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" text="Main Menu">
+                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#mainMenu" text="Main Menu">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

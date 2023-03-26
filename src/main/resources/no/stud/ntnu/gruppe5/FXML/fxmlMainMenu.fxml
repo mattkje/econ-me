@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-image: url('/no/stud/ntnu/gruppe5/Media/mainMenu.png');" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
    <top>
 
       <BorderPane>
@@ -48,9 +48,9 @@
                </ToolBar>
               </top>
          <bottom>
-            <Label alignment="CENTER" prefHeight="74.0" prefWidth="200.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 40px; -fx-padding: 20;" text="Select Edition:" textAlignment="CENTER" BorderPane.alignment="CENTER">
+            <Label alignment="CENTER" prefHeight="74.0" prefWidth="213.0" style="-fx-padding: 20;" text="Select Edition:" textAlignment="CENTER" BorderPane.alignment="CENTER">
                <font>
-                  <Font name="Segoe UI Semibold" size="23.0" />
+                  <Font name="Corbel Bold" size="26.0" />
                </font>
             </Label>
          </bottom>
@@ -92,7 +92,7 @@
          </ImageView>
          <Text style="-fx-background-radius: 40px;" text="A personal finance app which helps you manage your finances effectively. It offers features such as budget tracking, expense categorization, bill reminders, investment tracking, and goal setting. Users can easily monitor their spending, save money, and make informed financial decisions using the app." wrappingWidth="235.330078125">
             <font>
-               <Font name="Segoe UI Bold" size="12.0" />
+               <Font name="Corbel Light" size="15.0" />
             </font></Text>
          <VBox VBox.vgrow="ALWAYS" />
          <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
@@ -105,7 +105,7 @@
          </ImageView>
          <Text style="-fx-background-radius: 40px;" text="A finance app helps your business manage your finances effectively, with features such as accounts payable and receivable management, cash flow tracking, financial planning, and reporting. The app enables you to make informed financial decisions and monitor your financial health efficiently." wrappingWidth="243.099609375">
             <font>
-               <Font name="Segoe UI Bold" size="12.0" />
+               <Font name="Corbel Light" size="15.0" />
             </font></Text>
          <VBox prefHeight="48.0" prefWidth="284.0" VBox.vgrow="ALWAYS" />
       </VBox>

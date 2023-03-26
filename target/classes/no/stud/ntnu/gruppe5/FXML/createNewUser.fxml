@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlLoginController">
+   <children>
+      <ImageView fitHeight="441.0" fitWidth="630.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Media/login.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="econTitle" fitHeight="85.0" fitWidth="257.0" layoutX="359.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Media/title.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="name" layoutX="158.0" layoutY="425.0" prefHeight="42.0" prefWidth="314.0" promptText="Full name" style="-fx-background-color: #e7e7e7; -fx-background-radius: 7px;" />
+      <TextField fx:id="username" layoutX="158.0" layoutY="502.0" prefHeight="42.0" prefWidth="314.0" promptText="Username" style="-fx-background-color: #e7e7e7; -fx-background-radius: 7px;" />
+      <PasswordField fx:id="password" layoutX="158.0" layoutY="582.0" prefHeight="42.0" prefWidth="314.0" promptText="Password" style="-fx-background-radius: 7px; -fx-background-color: #e7e7e7;" />
+      <Button fx:id="newUser" layoutX="241.0" layoutY="640.0" mnemonicParsing="false" onAction="#setNewUser" prefHeight="42.0" prefWidth="151.0" style="-fx-background-radius: 30px;" text="Create user" textFill="#eeeeee">
+         <font>
+            <Font name="Microsoft JhengHei" size="16.0" />
+         </font>
+         <effect>
+            <DropShadow blurType="ONE_PASS_BOX" height="100.15" offsetY="10.0" radius="24.5375" width="0.0">
+               <color>
+                  <Color red="0.29919999837875366" green="0.6800000071525574" blue="0.5213333368301392" opacity="0.11688311398029327" />
+               </color>
+            </DropShadow>
+         </effect></Button>
+      <Button fx:id="backToLogin" alignment="CENTER" contentDisplay="CENTER" layoutX="481.0" layoutY="24.0" mnemonicParsing="false" onAction="#back" prefHeight="34.0" prefWidth="135.0" style="-fx-background-color: transparent; -fx-border-radius: 20;" text="Log in" textFill="#5b5b5b">
+         <font>
+            <Font name="Inter Semi Bold" size="13.0" />
+         </font></Button>
+      <Text fill="#282828" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Text>
+      <Label fx:id="wrongUser" ellipsisString="" layoutX="259.0" layoutY="690.0" textAlignment="CENTER" textFill="RED" />
+      <Label layoutX="158.0" layoutY="550.0" text="Password" textFill="#030303">
+         <font>
+            <Font name="Corbel" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="158.0" layoutY="474.0" text="Username" textFill="#030303">
+         <font>
+            <Font name="Corbel" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="325.0" layoutY="32.0" text="Already have an account?" />
+      <Label layoutX="159.0" layoutY="360.0" prefHeight="34.0" prefWidth="314.0" text="Create new user" textFill="#030303">
+         <font>
+            <Font name="Corbel" size="23.0" />
+         </font>
+      </Label>
+      <Label layoutX="158.0" layoutY="403.0" text="Full Name" textFill="#030303">
+         <font>
+            <Font name="Corbel" size="18.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

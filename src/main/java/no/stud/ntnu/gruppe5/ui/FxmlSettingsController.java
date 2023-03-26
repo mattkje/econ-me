@@ -1,5 +1,6 @@
 package no.stud.ntnu.gruppe5.ui;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -56,5 +57,6 @@ public class FxmlSettingsController implements Initializable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Platform.exit();
     }
 }

@@ -1,0 +1,7 @@
+01.01.2023,Item,251,Item,Item, true
+02.02.2023,Item,250,Item,Item, true
+03.02.2023,Item,250,Item,Item, false
+04.02.2023,Item,250,Item,Item, true
+05.02.2023,Item,250,Item,Item, true
+01.03.2023,Item,251,Item,Item, true
+04.02.2024,Item,251,Item,Item, true

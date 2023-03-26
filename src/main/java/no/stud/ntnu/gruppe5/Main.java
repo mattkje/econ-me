@@ -6,7 +6,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import no.stud.ntnu.gruppe5.ui.FxmlSettingsController;
 
 import java.io.*;
 import java.net.URL;
@@ -29,13 +28,13 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         stg = stage;
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/fxmlLogin2.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/fxmlLogin.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 630, 720);
         stage.setTitle("Econ&Me");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.getIcons().add(new Image("/no/stud/ntnu/gruppe5/Media/icon.png"));
-        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/mainMenu.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/login.css")).toExternalForm());
         stage.show();
     }
 
@@ -44,12 +43,16 @@ public class Main extends Application {
         stg.getScene().setRoot(pane);
     }
 
-    public void selectEdition(String fxml) throws IOException{
-        Parent pane = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/no/stud/ntnu/gruppe5/FXML/" + fxml)));
-        stg.setHeight(720);
-        stg.setWidth(630);
-        stg.getScene().setRoot(pane);
+    public void selectEdition(Stage stage) throws IOException{
+        stg.close();
+        stage = stg;
+        FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/FxmlMainMenu.fxml"));
+        Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
+        stg.setScene(scene);
         stg.setResizable(false);
+        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/mainMenu.css")).toExternalForm());
+        stg.getIcons().add(new Image("/no/stud/ntnu/gruppe5/Media/icon.png"));
+        stg.show();
     }
 
 
@@ -112,10 +115,6 @@ public class Main extends Application {
         launch();
     }
 
-    public void initialize() {
-        // Read the saved CSS file path from the text file, if it exists
-
-    }
 
 
 }

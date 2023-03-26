@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-image: url('/no/stud/ntnu/gruppe5/Media/mainMenu.png');" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlSettingsController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlSettingsController">
 <Text layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1" />
    <center>
       <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
@@ -16,7 +16,7 @@
                         <TextField layoutX="38.0" layoutY="288.0" promptText="Old password" />
                         <TextField layoutX="38.0" layoutY="319.0" promptText="New password" />
                         <TextField layoutX="38.0" layoutY="352.0" promptText="Repeat new password" />
-                        <Label layoutX="40.0" layoutY="254.0" text="Change password">
+                        <Label layoutX="40.0" layoutY="254.0" style="-fx-background-color: transparent;" text="Change password">
                            <font>
                               <Font name="Segoe UI Semibold" size="18.0" />
                            </font>
@@ -26,7 +26,7 @@
                               <Font name="Segoe UI Semibold" size="18.0" />
                            </font>
                         </Button>
-                        <Label layoutX="40.0" layoutY="24.0" text="Account">
+                        <Label layoutX="40.0" layoutY="24.0" style="-fx-background-color: transparent;" text="Account">
                            <font>
                               <Font name="Segoe UI Semibold" size="28.0" />
                            </font>
@@ -50,7 +50,6 @@
                           </content>
                         </TitledPane>
                         <Button layoutX="524.0" layoutY="572.0" mnemonicParsing="false" text="Delete user" />
-                      <Button layoutX="40.0" layoutY="572.0" mnemonicParsing="false" onAction="#back" text="Back" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -58,37 +57,37 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                         <Label layoutX="40.0" layoutY="24.0" text="Appearance">
+                         <Label layoutX="40.0" layoutY="24.0" style="-fx-background-color: transparent;" text="Appearance">
                              <font>
                                  <Font name="Segoe UI Semibold" size="28.0" />
                              </font>
                          </Label>
-                        <Label layoutX="40.0" layoutY="107.0" text="Select Settings color theme:">
+                        <Label layoutX="38.0" layoutY="97.0" prefHeight="45.0" prefWidth="280.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 30px; -fx-padding: 10;" text="Select Settings color theme:">
                            <font>
-                              <Font name="Segoe UI Semibold" size="18.0" />
+                              <Font name="Segoe UI Semibold" size="16.0" />
                            </font>
                         </Label>
-                        <Label layoutX="40.0" layoutY="160.0" text="Select Commerce&amp;Me color theme:">
+                        <Label layoutX="38.0" layoutY="152.0" prefHeight="45.0" prefWidth="280.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 30px; -fx-padding: 10;" text="Select Commerce&amp;Me color theme:">
                            <font>
-                              <Font name="Segoe UI Semibold" size="18.0" />
+                              <Font name="Segoe UI Semibold" size="16.0" />
                            </font>
                         </Label>
-                        <ChoiceBox fx:id="cssChoiceBox" disable="true" layoutX="385.0" layoutY="100.0" prefHeight="41.0" prefWidth="149.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px;">
+                        <ChoiceBox fx:id="cssChoiceBox" disable="true" layoutX="353.0" layoutY="100.0" prefHeight="41.0" prefWidth="140.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px;">
                             <items>
 
                             </items>
                         </ChoiceBox>
-                        <Label layoutX="40.0" layoutY="215.0" text="Select Finance&amp;Me color theme:">
+                        <Label layoutX="40.0" layoutY="206.0" prefHeight="45.0" prefWidth="280.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 30px; -fx-padding: 10;" text="Select Finance&amp;Me color theme:">
                            <font>
-                              <Font name="Segoe UI Semibold" size="18.0" />
+                              <Font name="Segoe UI Semibold" size="16.0" />
                            </font>
                         </Label>
-                         <ChoiceBox fx:id="commerce" disable="true" layoutX="385.0" layoutY="153.0" prefHeight="41.0" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px" />
-                         <ComboBox fx:id="themeComboBox" layoutX="385.0" layoutY="207.0" prefHeight="41.0" prefWidth="150.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px" />
-                        <Button layoutX="546.0" layoutY="208.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="40.0" style="-fx-background-radius: 40px;" text="Set" />
-                        <Button disable="true" layoutX="546.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="40.0" style="-fx-background-radius: 40px;" text="Set" />
-                         <Button disable="true" layoutX="546.0" layoutY="100.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="40.0" style="-fx-background-radius: 40px;" text="Set" />
-                         <Label layoutX="385.0" layoutY="261.0" text="Restart app for changes to take effect" />
+                         <ChoiceBox fx:id="commerce" disable="true" layoutX="353.0" layoutY="153.0" prefHeight="41.0" prefWidth="140.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px" />
+                         <ComboBox fx:id="themeComboBox" layoutX="352.0" layoutY="207.0" prefHeight="41.0" prefWidth="140.0" style="-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: black; -fx-border-radius: 20px" />
+                        <Button layoutX="526.0" layoutY="208.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="96.0" style="-fx-background-radius: 40px;" text="Set and exit" />
+                        <Button disable="true" layoutX="526.0" layoutY="154.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="96.0" style="-fx-background-radius: 40px;" text="Set and Exit" />
+                         <Button disable="true" layoutX="526.0" layoutY="101.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="40.0" prefWidth="96.0" style="-fx-background-radius: 40px;" text="Set and exit" />
+                         <Label layoutX="368.0" layoutY="261.0" text="The app must restart for changes to take effect" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -98,6 +97,7 @@
    <top>
       <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <items>
+          <Button mnemonicParsing="false" onAction="#back" text="Back" />
             <Label text="Settings">
                <font>
                   <Font name="Segoe UI Semibold" size="20.0" />

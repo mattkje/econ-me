@@ -65,9 +65,6 @@ public class FxmlFinanceController implements Initializable {
     @FXML
     private TextField searchParameter;
 
-    private static final String LIGHT_THEME = "light-theme.css";
-    private static final String DARK_THEME = "dark-theme.css";
-
     private boolean isDarkTheme = false;
 
     /**
@@ -85,6 +82,13 @@ public class FxmlFinanceController implements Initializable {
     public void settings(ActionEvent event) throws IOException {
         Main m = new Main();
         m.openSettings(new Stage());
+    }
+
+    public void mainMenu(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.reset();
+        m.start(new Stage());
+        m.changeScene("fxmlMainMenu.fxml");
     }
 
     /**

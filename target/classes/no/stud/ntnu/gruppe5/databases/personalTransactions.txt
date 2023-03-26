@@ -1,0 +1,21 @@
+2001-09-11,Sport,349.00,Proteinpulver,XXL, false
+2008-10-10,Mat,123.00,Innkjøp for uka,REMA 1000, false
+2009-12-10,Mat,30.09,Sjokoladeboller,SPAR, false
+2010-07-12,Helse,89.03,Nesespray,Apoteket, false
+2011-07-13,Lønn,654.00,Lønn for arbeid,Kiwi, true
+1945-05-14,elektronikk,1590,Keyboard,El-kjøp, false
+2002-02-02,Ting,200.00,Tang,Ole,false
+2023-03-02,1we,1.00,sc,1ed,true
+2023-03-24,User,1.03,wdsa,gvva,true
+2023-02-28,dwerf,1.00,sda,sd,true
+2023-03-25,Håkon,69.00,Human,Jenny,true
+2023-03-15,1,2.09,1,1,true
+2023-03-15,1,1.03,q,q,true
+2023-03-24,Hei,100.93,VCar,Opel,true
+2023-03-31,Fisk,56.96,Mat,Kiwi,true
+2023-03-24,1,-1.07,1,1,false
+2023-03-02,sd,12.04,sc,xc,false
+2023-03-17,sd,0.013,ds,sd,false
+2023-03-10,d,2.0,fd,ffd,false
+2023-03-09,1w,343.08,dgsd,asddasdadfadfadfaf,true
+2023-03-30,dwq,3222.03,dsasd,dq,true

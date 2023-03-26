@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlCommerceController">
+    <center>
+        <TabPane rotateGraphic="true" style="-fx-border-color: #03b8fc; -fx-border-width: 5px;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Overview">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-background-radius: 40px;" text="account">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="17.0" />
+                                    </font></Label>
+                                <Label layoutX="82.0" layoutY="219.0" prefHeight="245.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-color: #D6D6D6; -fx-background-radius: 40px;">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="17.0" />
+                                    </font></Label>
+                                <Text layoutX="82.0" layoutY="114.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Account:">
+                                    <font>
+                                        <Font name="Segoe UI Semibold" size="34.0" />
+                                    </font>
+                                </Text>
+                                <Label fx:id="account" alignment="CENTER_RIGHT" layoutX="246.0" layoutY="162.0" prefHeight="35.0" prefWidth="239.0" text="Empty">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="24.0" />
+                                    </font>
+                                </Label>
+                            </children></AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Invoices">
+                </Tab>
+                <Tab text="Expenses">
+                    <content>
+                        <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="1280.0">
+                                <items>
+                                    <Button mnemonicParsing="false" text="New expense" />
+                                </items>
+                            </ToolBar></bottom>
+                     <right>
+                                <VBox alignment="CENTER" prefHeight="481.0" prefWidth="343.0" style="-fx-border-color: #000000;" BorderPane.alignment="CENTER">
+                                    <HBox prefHeight="27.0" HBox.hgrow="ALWAYS" />
+                                    
+                                </VBox>
+                     </right>
+                        </BorderPane>
+                    </content>
+                </Tab>
+                <Tab text="Budget">
+                    <content>
+                        <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <center>
+                                <AnchorPane>
+                                    <Text layoutX="115.0" layoutY="176.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This months savings:">
+                                    <font>
+                                        <Font name="Segoe UI Semilight" size="28.0" />
+                                    </font>
+                                </Text>
+                                    <Text layoutX="115.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This years savings:">
+                                        <font>
+                                            <Font name="Segoe UI Semilight" size="28.0" />
+                                        </font>
+                                    </Text>
+                                    <Label fx:id="savingsMonth" layoutX="115.0" layoutY="195.0" prefHeight="35.0" prefWidth="239.0" text="Empty" textFill="#469451">
+                                        <font>
+                                            <Font name="Segoe UI Semilight" size="40.0" />
+                                        </font>
+                                    </Label>
+                                    <Label fx:id="savingsYear" layoutX="115.0" layoutY="321.0" prefHeight="35.0" prefWidth="251.0" text="Empty" textFill="#469451">
+                                        <font>
+                                            <Font name="Segoe UI Semilight" size="40.0" />
+                                        </font>
+                                    </Label>
+                                    <BarChart layoutX="640.0" layoutY="121.0">
+                                        <xAxis>
+                                            <CategoryAxis side="BOTTOM" />
+                                        </xAxis>
+                                        <yAxis>
+                                            <NumberAxis side="LEFT" />
+                                        </yAxis>
+                                    </BarChart>
+                                    <Label layoutX="682.0" layoutY="81.0" text="This month">
+                                        <font>
+                                            <Font name="Segoe UI Semilight" size="28.0" />
+                                        </font>
+                                    </Label></AnchorPane>
+                            </center>
+                            <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" BorderPane.alignment="CENTER">
+                                <items>
+                                    <HBox prefHeight="40.0" prefWidth="60" />
+                                    <Button mnemonicParsing="false" text="Edit budget" />
+                                    <Button mnemonicParsing="false" text="Add custom expence" />
+                                    <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
+                                </items>
+                            </ToolBar>
+                            </bottom>
+                            </BorderPane>
+                    </content>
+                </Tab>
+                <Tab text="Financial Health">
+                </Tab>
+                <Tab text="Taxes">
+                </Tab>
+                <Tab text="Improvement">
+                    <content>
+                        <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <top>
+        <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #03b8fc;" BorderPane.alignment="CENTER">
+            <items>
+                <Button mnemonicParsing="false" onAction="#logOut" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Log out">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <effect>
+                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" width="0.0" />
+               </effect></Button>
+                <Button mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Settings">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <effect>
+                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" width="0.0" />
+               </effect></Button>
+                <Button alignment="TOP_LEFT" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 10px;" text="Main Menu">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <effect>
+                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" spread="1.0" width="0.0" />
+               </effect></Button>
+                <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
+            <ImageView fitHeight="30.0" fitWidth="211.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Media/CommerceMe.png" />
+               </image>
+            </ImageView>
+            <HBox prefHeight="0.0" prefWidth="31.0" />
+
+            </items>
+        </ToolBar>
+    </top>
+</BorderPane>
