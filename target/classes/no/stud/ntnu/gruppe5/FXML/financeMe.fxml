@@ -62,18 +62,19 @@
                                     </HBox>
                                     <HBox alignment="CENTER" layoutX="14.0" layoutY="85.0" prefHeight="44.0" prefWidth="716.0" spacing="88.75">
                                         <children>
-                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Su" textAlignment="CENTER" />
-                                            <Text layoutX="213.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mo" textAlignment="CENTER" />
-                                            <Text layoutX="222.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tu" textAlignment="CENTER" />
-                                            <Text layoutX="232.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="We" textAlignment="CENTER" />
-                                            <Text layoutX="241.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Th" textAlignment="CENTER" />
-                                            <Text layoutX="251.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fr" textAlignment="CENTER" />
-                                            <Text layoutX="266.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sa" textAlignment="CENTER" />
+                                            <Text fx:id="su" strokeType="OUTSIDE" strokeWidth="0.0" text="Su" textAlignment="CENTER" />
+                                            <Text fx:id="mo" layoutX="213.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mo" textAlignment="CENTER" />
+                                            <Text fx:id="tu" layoutX="222.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tu" textAlignment="CENTER" />
+                                            <Text fx:id="we" layoutX="232.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="We" textAlignment="CENTER" />
+                                            <Text fx:id="th" layoutX="241.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Th" textAlignment="CENTER" />
+                                            <Text fx:id="fr" layoutX="251.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fr" textAlignment="CENTER" />
+                                            <Text fx:id="sa" layoutX="266.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sa" textAlignment="CENTER" />
                                         </children>
                                         <padding>
                                             <Insets right="9.0" />
                                         </padding>
                                     </HBox>
+                                    <Button layoutX="557.0" layoutY="26.0" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
                                 </AnchorPane>
                             </right>
                         </BorderPane>
@@ -278,34 +279,34 @@
                                                     <RowConstraints />
                                                 </rowConstraints>
                                                 <Label prefHeight="17.0" prefWidth="79.0" text="Rent:" GridPane.rowIndex="1" />
-                                                <TextField fx:id="lastTent" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <TextField fx:id="lastRent" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                                                 <Label prefHeight="17.0" prefWidth="78.0" text="Utilities:" GridPane.rowIndex="2" />
-                                                <TextField fx:id="lastUtilities" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <TextField fx:id="lastUtilities" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                                 <Label prefHeight="17.0" prefWidth="81.0" text="Food:" GridPane.rowIndex="3" />
-                                                <TextField fx:id="lastFood" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <TextField fx:id="lastFood" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label prefHeight="17.0" prefWidth="79.0" text="Insurance:" GridPane.rowIndex="4" />
-                                                <TextField fx:id="lastInsurance" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                <TextField fx:id="lastInsurance" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
                                                 <Label prefHeight="17.0" prefWidth="82.0" text="Kindergarten:" GridPane.rowIndex="5" />
-                                                <TextField fx:id="lastKindergarten" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                <TextField fx:id="lastKindergarten" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
                                                 <Label prefHeight="17.0" prefWidth="78.0" text="Personal:" GridPane.rowIndex="6" />
-                                                <TextField fx:id="LastPersonal" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                                <TextField fx:id="lastPersonal" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                                                 <Label prefHeight="17.0" prefWidth="89.0" text="Subscriptions:" GridPane.rowIndex="7" />
-                                                <TextField fx:id="lastSubscriptions" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                                <TextField fx:id="lastSubscriptions" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="7" />
                                                 <Label prefHeight="17.0" prefWidth="80.0" text="Luxury:" GridPane.rowIndex="8" />
-                                                <TextField fx:id="lastLuxury" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                                <TextField fx:id="lastLuxury" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="8" />
                                                 <Label prefHeight="17.0" prefWidth="80.0" text="Savings:" GridPane.rowIndex="9" />
-                                                <TextField fx:id="lastSavings" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                                <TextField fx:id="lastSavings" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="9" />
                                                 <Label prefHeight="17.0" prefWidth="83.0" text="Other:" GridPane.rowIndex="10" />
-                                                <TextField fx:id="lastOther" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                                <TextField fx:id="lastOther" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="10" />
                                                 <Label text="Last month expenses" GridPane.columnIndex="1">
                                                     <font>
@@ -346,9 +347,9 @@
                                                         <Font name="Segoe UI Semibold" size="15.0" />
                                                     </font>
                                                 </Label>
-                                                <StackedBarChart prefHeight="286.0" prefWidth="295.0">
+                                                <StackedBarChart fx:id="editBudgetGraph" prefHeight="288.0" prefWidth="264.0">
                                                     <xAxis>
-                                                        <CategoryAxis side="BOTTOM" />
+                                                        <CategoryAxis prefWidth="350.0" side="BOTTOM" />
                                                     </xAxis>
                                                     <yAxis>
                                                         <NumberAxis side="LEFT" />
@@ -359,8 +360,58 @@
                                     </center>
                                 </BorderPane>
                             </Tab>
-                            <Tab text="Add custom expence">
-
+                            <Tab text="Test Overview">
+                                <BorderPane>
+                                    <top>
+                                        <ToolBar>
+                                            <items>
+                                                <Label styleClass="toolbar-label" text="Budget">
+                                                    <font>
+                                                        <Font name="Segoe UI Semibold" size="25.0" />
+                                                    </font>
+                                                </Label>
+                                                <HBox prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox prefWidth="150.0" />
+                                            </items>
+                                        </ToolBar>
+                                    </top>
+                                    <bottom>
+                                        <ToolBar prefHeight="40.0" BorderPane.alignment="CENTER">
+                                            <items>
+                                                <Button text="Save" />
+                                                <Button text="Cancel" />
+                                            </items>
+                                        </ToolBar>
+                                    </bottom>
+                                    <left>
+                                        <AnchorPane prefWidth="200.0" BorderPane.alignment="CENTER">
+                                            <VBox spacing="10.0">
+                                                <Label styleClass="title-label" text="This months savings:">
+                                                    <font>
+                                                        <Font name="Segoe UI Semibold" size="28.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="savingsMonth" styleClass="amount-label" text="17130,68 NOK" textFill="#008b0c">
+                                                    <font>
+                                                        <Font name="Segoe UI Bold" size="40.0" />
+                                                    </font>
+                                                </Label>
+                                                <HBox HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="title-label" text="This years savings:">
+                                                    <font>
+                                                        <Font name="Segoe UI Semibold" size="28.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="savingsYear" styleClass="amount-label" text="1313.02 NOK" textFill="#008b0c">
+                                                    <font>
+                                                        <Font name="Segoe UI Bold" size="40.0" />
+                                                    </font>
+                                                </Label>
+                                                <VBox VBox.vgrow="ALWAYS" />
+                                            </VBox>
+                                        </AnchorPane>
+                                    </left>
+                                </BorderPane>
                             </Tab>
                         </TabPane>
                     </content>
@@ -406,36 +457,48 @@
         <ToolBar fx:id="menuBar" nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
             <items>
 
-                <Button mnemonicParsing="false" onAction="#logOut" text="Log out">
+                <Button mnemonicParsing="false" onAction="#logOut" prefHeight="18.0" prefWidth="11.0" style="-fx-background-color: transparent;">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <effect>
-                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" width="0.0" />
-               </effect>
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
-               </font></Button>
-                <Button mnemonicParsing="false" onAction="#settings" text="Settings">
+               </font>
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="19.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Media/logoutDark.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+                <Button mnemonicParsing="false" onAction="#settings" style="-fx-background-color: transparent;">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <effect>
-                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" width="0.0" />
-               </effect>
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
-               </font></Button>
-                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#mainMenu" text="Main Menu">
+               </font>
+               <graphic>
+                  <ImageView fitHeight="18.0" fitWidth="23.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Media/settingDark.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+                <Button fx:id="menuButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#mainMenu" style="-fx-background-color: transparent;">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <effect>
-                  <DropShadow height="0.0" offsetY="3.0" radius="0.0" width="0.0" />
-               </effect>
                <font>
                   <Font name="Segoe UI Semibold" size="11.0" />
-               </font></Button>
+               </font>
+               <graphic>
+                  <ImageView fitHeight="22.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Media/homeDark.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
                 <Button fx:id="darkModeButton" onAction="#toggleDarkMode" style="-fx-background-color: transparent;" styleClass="dark-mode-button">
                <graphic>
                   <ImageView fx:id="darkModeButtonImage" fitHeight="21.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true" />

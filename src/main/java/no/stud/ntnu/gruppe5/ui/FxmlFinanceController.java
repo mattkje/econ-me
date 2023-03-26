@@ -481,6 +481,7 @@ public class FxmlFinanceController implements Initializable {
                 Rectangle rectangle = new Rectangle();
                 rectangle.setFill(Color.TRANSPARENT);
                 rectangle.setStroke(Color.BLACK);
+                rectangle.setId("calendarRectangle");
                 double cornerRadius = 10;
                 rectangle.setArcWidth(cornerRadius);
                 rectangle.setArcHeight(cornerRadius);
@@ -500,6 +501,7 @@ public class FxmlFinanceController implements Initializable {
                     if (currentDate <= monthMaxDate) {
                         Text date = new Text(String.valueOf(currentDate));
                         date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+                        date.setId("calendarText");
                         //double textTranslationY = -(rectangleHeight / 2) * 0.75;
                       //  date.setTranslateY(textTranslationY);
                         //stackPane.getChildren().add(date);

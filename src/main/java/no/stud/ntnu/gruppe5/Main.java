@@ -18,6 +18,9 @@ public class Main extends Application {
     private static Scene mainScene;
     String cssFilePath = "/no/stud/ntnu/gruppe5/Themes/finance.css";
 
+    String cssCommerce = "/no/stud/ntnu/gruppe5/Themes/finance.css";
+
+
     public static void setStyleSheet(String cssPath) {
         if (mainScene != null) {
             mainScene.getStylesheets().clear();
@@ -91,7 +94,15 @@ public class Main extends Application {
         stg.setMinWidth(1280);
         stg.setScene(scene);
         stg.setResizable(true);
-        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/commerce.css")).toExternalForm());
+        URL url = getClass().getClassLoader().getResource("no/stud/ntnu/gruppe5/Themes/commerceTheme.txt");
+        if (url != null) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
+                cssCommerce = reader.readLine();
+                scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource(cssCommerce)).toExternalForm());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
         stg.getIcons().add(new Image("/no/stud/ntnu/gruppe5/Media/icon.png"));
         stg.show();
     }

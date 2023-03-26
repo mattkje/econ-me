@@ -1,8 +1,43 @@
 * {
-    -fx-primary-color: #5dd3ff;
-    -fx-secondary-color: #51bbe2;
+    -fx-primary-color: #0998ce;
+    -fx-secondary-color: #57d3ec;
+    -fx-custom-color: financeColorString;
 
     -fx-focus-color: -fx-secondary-color;
+}
+
+
+
+.label{
+    -fx-text-fill: #000000;
+}
+
+#menuBar{
+    -fx-background-color: #0998ce;
+}
+
+#accountName{
+    -fx-background-color: #D6D6D6;
+}
+
+#accountInfo{
+    -fx-background-color: #D6D6D6;
+}
+#savingsMonth{
+    -fx-background-color: #D6D6D6;
+}
+
+#savingsYear{
+    -fx-background-color: #D6D6D6;
+}
+
+#darkModeButtonImage {
+    -fx-image: url('/no/stud/ntnu/gruppe5/Media/moon.png');
+}
+
+.text-field{
+    -fx-background-radius: 20px;
+    -fx-background-color: white;
 }
 
 .tab-header-area .tab-header-background {
@@ -40,6 +75,26 @@
     -fx-border-radius: 0;
 }
 
+.tool-bar{
+    -fx-background-color: #eeeaea;
+}
+
+#labelRow .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+#labelRow2 .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+#labelRow3 .label {
+    -fx-background-color: #D6D6D6;
+    -fx-background-radius: 40px;
+    -fx-padding: 6;
+}
+
 .button {
     -fx-display: inline-block;
     -fx-padding: 5px 5px;
@@ -62,11 +117,119 @@
     -fx-background-color: #696969;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
     -fx-translate-y: 2px;
+
 }
 
+.progress-bar {
+    -fx-accent: -fx-primary-color;
+}
+
+#calendarRectangle {
+    -fx-stroke: transparent;
+    -fx-fill: #D6D6D6;
+    -fx-background-radius: 20px;
+}
+
+#calendarText {
+    -fx-fill: BLACK;
+}
+#year{
+    -fx-fill: BLACK;
+}
+#month {
+    -fx-fill: BLACK;
+}
+
+#su {
+    -fx-fill: BLACK;
+}
+#mo {
+    -fx-fill: BLACK;
+}
+#tu {
+    -fx-fill: BLACK;
+}
+#we {
+    -fx-fill: BLACK;
+}
+#th {
+    -fx-fill: BLACK;
+}
+#fr {
+    -fx-fill: BLACK;
+}
+#sa {
+    -fx-fill: BLACK;
+}
 
 /* Optional: Set a default font for the entire application */
 .root {
     -fx-font-family: Rajdhani;
 }
 
+/* TABLE */
+.table-view{
+    -fx-background-color: transparent;
+}
+
+.table-view:focused{
+    -fx-background-color: transparent;
+}
+
+
+.table-view .column-header-background{
+    -fx-background-color: #f1f1f1;
+}
+
+.table-view .column-header-background .label{
+    -fx-background-color: rgba(255, 255, 255, 0);
+    -fx-text-fill: #000000;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-cell{
+    -fx-text-fill: #000000;
+    -fx-font-family: "Segoe UI";
+}
+
+.table-row-cell{
+    -fx-background-color: -fx-table-cell-border-color, #eeeeee;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-border-color: #d0d0d0;
+    -fx-padding: 0.0em; /* 0 */
+}
+
+.table-cell{
+    -fx-border-color: #ffffff;
+}
+
+.table-row-cell:odd{
+    -fx-background-color: -fx-table-cell-border-color, #ffffff;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em; /* 0 */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #cecece;
+    -fx-background-insets: 0;
+    -fx-background-radius: 1;
+}
+
+.table-view > .virtual-flow > .scroll-bar:vertical,
+.table-view > .virtual-flow > .scroll-bar:vertical > .track,
+.table-view > .virtual-flow > .scroll-bar:vertical > .track-background,
+.table-view > .virtual-flow > .scroll-bar:horizontal,
+.table-view > .virtual-flow > .scroll-bar:horizontal > .track,
+.table-view > .virtual-flow > .scroll-bar:horizontal > .track-background {
+    -fx-background-color: transparent;
+}
+
+
+
+.table-view > .virtual-flow > .scroll-bar > .increment-button,
+.table-view > .virtual-flow > .scroll-bar > .decrement-button {
+    -fx-opacity: 0;
+}

@@ -2,38 +2,658 @@ package no.stud.ntnu.gruppe5.ui;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ResourceBundle;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
+import java.util.regex.Pattern;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
+import no.stud.ntnu.gruppe5.logic.CalendarActivity;
+import no.stud.ntnu.gruppe5.logic.Database;
+import no.stud.ntnu.gruppe5.logic.DoubleField;
+import no.stud.ntnu.gruppe5.logic.Transaction;
+
 
 /**
- *  Controller clas for fxmlCommerceMe.
+ * Controller class for all  finance&me related tabs. Each section is under the same java file
+ * This includes: Overview, Transactions, Budget and Financial Help
  */
 public class FxmlCommerceController implements Initializable {
+    // ObservableList to populate table in transactions tab
+    private ObservableList<Transaction> observableList;
 
-  /**
-   * Allows for logging out of the application.
-   *
-   * @param event event
-   * @throws IOException expection
-   */
-  public void logOut(ActionEvent event) throws IOException {
-    Main m = new Main();
-    m.reset();
-    m.start(new Stage());
-  }
+    //
+    ZonedDateTime dateFocus;
+    //
+    ZonedDateTime today;
 
-  /**
-   * Initializes controller.
-   *
-   * @param url ulrl
-   * @param resourceBundle resourceBundle
-   */
-  @Override
-  public void initialize(URL url, ResourceBundle resourceBundle) {
+    @FXML
+    private Text year;
 
-  }
+    @FXML
+    private Text month;
+
+    @FXML
+    private FlowPane calendar;
+
+    @FXML
+    private TextField searchParameter;
+
+    @FXML
+
+
+    private boolean isDarkTheme = false;
+
+    /**
+     * Lets the user log out of the application.
+     *
+     * @param event clickable button
+     * @throws IOException Expection
+     */
+    public void logOut(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.reset();
+        m.start(new Stage());
+    }
+
+    public void settings(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.openSettings(new Stage());
+    }
+
+    public void mainMenu(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.reset();
+        m.start(new Stage());
+        m.selectEdition(new Stage());
+    }
+
+    /**
+     * Allows the user to add income to the transactionList .
+     * This represents both the popupwindow and the action that adds it to the txt database and list
+     *
+     * @param event clickable button
+     * @throws IOException Exception
+     */
+    public void addIncome(ActionEvent event) throws IOException {
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        // Width: 350 px Height: 300 px
+        gridPane.setPrefSize(350, 300);
+
+
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
+        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(datePicker, 1, 1);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 2);
+        gridPane.add(descriptionTextField, 1, 2);
+
+
+        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
+        UnaryOperator<TextFormatter.Change> filter = c -> {
+            String text = c.getControlNewText();
+            if (validEditingState.matcher(text).matches()) {
+                return c;
+            } else {
+                return null;
+            }
+        };
+        StringConverter<Double> converter = new StringConverter<Double>() {
+            @Override
+            public Double fromString(String s) {
+                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
+                    return 0.0;
+                } else {
+                    return Double.valueOf(s);
+                }
+            }
+
+            @Override
+            public String toString(Double d) {
+                return d.toString();
+            }
+        };
+        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
+        TextField amountTextField = new TextField();
+        amountTextField.setTextFormatter(textFormatter);
+        gridPane.add(new Label("Amount:"), 0, 3);
+        gridPane.add(amountTextField, 1, 3);
+
+        // Add a ChoiceBox for category
+        TextField categoryChoiceBox = new TextField();
+        categoryChoiceBox.setPromptText("Category");
+        gridPane.add(new Label("Category:"), 0, 4);
+        gridPane.add(categoryChoiceBox, 1, 4);
+
+        // Add a TextField for sender
+        TextField senderTextField = new TextField();
+        senderTextField.setPromptText("Sender");
+        gridPane.add(new Label("Sender:"), 0, 5);
+        gridPane.add(senderTextField, 1, 5);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            Double amount = 0.0;
+            LocalDate date = datePicker.getValue();
+            System.out.println(date);
+            String description = descriptionTextField.getText();
+            if (!amountTextField.getText().isEmpty()) {
+                amount = Double.valueOf(amountTextField.getText());
+            }
+            String category = categoryChoiceBox.getText();
+            String sender = senderTextField.getText();
+
+            if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
+                    || sender.isEmpty()) {
+                errorMessage.setText("All fields must be filled");
+            } else {
+                if (amount < 0) {
+                    amount = -amount;
+                }
+                Transaction transaction1 =
+                        new Transaction(date, description, amount, category, sender, true);
+                Database database = new Database("personalTransactions");
+                database.writeObjectToFile(transaction1);
+                observableList.add(transaction1);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 6);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Income");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
+
+
+    /**
+     *  Allows the user to add an expense to their transactions.
+     *  Adds it to the observable list and the database.
+     *
+     * @param event Clickable button
+     * @throws IOException Excpetion
+     */
+    public void addExpense(ActionEvent event) throws IOException {
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(350, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
+        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(datePicker, 1, 1);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 2);
+        gridPane.add(descriptionTextField, 1, 2);
+
+
+        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
+        UnaryOperator<TextFormatter.Change> filter = c -> {
+            String text = c.getControlNewText();
+            if (validEditingState.matcher(text).matches()) {
+                return c;
+            } else {
+                return null;
+            }
+        };
+        StringConverter<Double> converter = new StringConverter<Double>() {
+            @Override
+            public Double fromString(String s) {
+                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
+                    return 0.0;
+                } else {
+                    return Double.valueOf(s);
+                }
+            }
+
+            @Override
+            public String toString(Double d) {
+                return d.toString();
+            }
+        };
+        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
+        TextField amountTextField = new TextField();
+        amountTextField.setTextFormatter(textFormatter);
+        gridPane.add(new Label("Amount:"), 0, 3);
+        gridPane.add(amountTextField, 1, 3);
+
+        // Add a ChoiceBox for category
+        TextField categoryChoiceBox = new TextField();
+        categoryChoiceBox.setPromptText("Category");
+        gridPane.add(new Label("Category:"), 0, 4);
+        gridPane.add(categoryChoiceBox, 1, 4);
+
+        // Add a TextField for sender
+        TextField senderTextField = new TextField();
+        senderTextField.setPromptText("Sender");
+        gridPane.add(new Label("Sender:"), 0, 5);
+        gridPane.add(senderTextField, 1, 5);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            Double amount = 0.0;
+            LocalDate date = datePicker.getValue();
+            System.out.println(date);
+            String description = descriptionTextField.getText();
+            if (!amountTextField.getText().isEmpty()) {
+                amount = Double.valueOf(amountTextField.getText());
+            }
+            String category = categoryChoiceBox.getText();
+            String sender = senderTextField.getText();
+
+            if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
+                    || sender.isEmpty()) {
+                errorMessage.setText("All fields must be filled");
+            } else {
+                if (amount < 0) {
+                    amount = -amount;
+                }
+                Transaction transaction1 =
+                        new Transaction(date, description, amount, category, sender, false);
+                Database database = new Database("personalTransactions");
+                database.writeObjectToFile(transaction1);
+                observableList.add(transaction1);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 6);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Income");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
+
+    @FXML
+    private Button darkModeButton;
+
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        Scene scene = darkModeButton.getScene();
+        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/financeDark.css")) {
+            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
+        } else {
+            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
+        }
+    }
+
+
+
+
+    @FXML
+    private TableView<Transaction> transaction;
+    @FXML
+    private TableColumn<Transaction, LocalDate> date;
+    @FXML
+    private TableColumn<Transaction, String> description;
+    @FXML
+    private TableColumn<Transaction, Double> amount;
+    @FXML
+    private TableColumn<Transaction, String> category;
+    @FXML
+    private TableColumn<Transaction, String> sender;
+    @FXML
+    private Label account;
+    @FXML
+    private DoubleField rent;
+    @FXML
+    private DoubleField utilities;
+    @FXML
+    private DoubleField food;
+    @FXML
+    private DoubleField insurance;
+    @FXML
+    private DoubleField kindergarten;
+    @FXML
+    private DoubleField personal;
+    @FXML
+    private DoubleField subscriptions;
+    @FXML
+    private DoubleField luxury;
+    @FXML
+    private DoubleField savings;
+    @FXML
+    private DoubleField other;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
+        description.setCellValueFactory(new PropertyValueFactory<Transaction, String>("description"));
+        amount.setCellValueFactory(new PropertyValueFactory<Transaction, Double>("amount"));
+        category.setCellValueFactory(new PropertyValueFactory<Transaction, String>("category"));
+        sender.setCellValueFactory(new PropertyValueFactory<Transaction, String>("sender"));
+        dateFocus = ZonedDateTime.now();
+        today = ZonedDateTime.now();
+        drawCalendar();
+
+        Database database = new Database("personalTransactions");
+        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
+
+        this.observableList = FXCollections.observableArrayList();
+        observableList.addAll(
+                database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
+        System.out.println(observableList);
+        transaction.setItems(observableList);
+
+        // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
+
+        Database budgetDatabase = new Database("budget");
+        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
+        List<DoubleField> fieldList =
+                Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
+                        luxury, savings, other);
+        int index = 0;
+        for (DoubleField d : fieldList) {
+            d.setText(budgetList.get(index));
+            index++;
+        }
+    }
+
+    /**
+     *  Allows the user to search after transactions based on the description.
+     *
+     * @param event clickable button
+     * @throws IOException Exception
+     */
+    public void searchTransactions(ActionEvent event) throws IOException {
+        FilteredList<Transaction> filteredList = new FilteredList<>(observableList);
+        Predicate<Transaction> containsSearch =
+                transaction -> transaction.getDescription().toLowerCase()
+                        .contains(searchParameter.getText().toLowerCase());
+        filteredList.setPredicate(containsSearch);
+        transaction.setItems(filteredList);
+    }
+
+    @FXML
+    void backOneMonth(ActionEvent event) {
+        dateFocus = dateFocus.minusMonths(1);
+        calendar.getChildren().clear();
+        drawCalendar();
+    }
+
+    @FXML
+    void forwardOneMonth(ActionEvent event) {
+        dateFocus = dateFocus.plusMonths(1);
+        calendar.getChildren().clear();
+        drawCalendar();
+    }
+
+    private void drawCalendar() {
+        year.setText(String.valueOf(dateFocus.getYear()));
+        month.setText(String.valueOf(dateFocus.getMonth()));
+
+        double calendarWidth = calendar.getPrefWidth();
+        double calendarHeight = calendar.getPrefHeight();
+        double strokeWidth = 1;
+        double spacingH = calendar.getHgap();
+        double spacingV = calendar.getVgap();
+
+        //List of activities for a given month
+        Map<Integer, List<CalendarActivity>> calendarActivityMap =
+                getCalendarActivitiesMonth(dateFocus);
+
+        int monthMaxDate = dateFocus.getMonth().maxLength();
+        //Check for leap year
+        if (dateFocus.getYear() % 4 != 0 && monthMaxDate == 29) {
+            monthMaxDate = 28;
+        }
+        int dateOffset = ZonedDateTime.of(dateFocus.getYear(), dateFocus.getMonthValue(), 1, 0, 0, 0, 0,
+                dateFocus.getZone()).getDayOfWeek().getValue();
+
+        for (int i = 0; i < 6; i++) {
+            for (int j = 0; j < 7; j++) {
+                Rectangle rectangle = new Rectangle();
+                rectangle.setFill(Color.TRANSPARENT);
+                rectangle.setStroke(Color.BLACK);
+                rectangle.setId("calendarRectangle");
+                double cornerRadius = 10;
+                rectangle.setArcWidth(cornerRadius);
+                rectangle.setArcHeight(cornerRadius);
+                rectangle.setStrokeWidth(strokeWidth);
+                double rectangleWidth = (calendarWidth / 7) - strokeWidth - spacingH;
+                rectangle.setWidth(rectangleWidth);
+                double rectangleHeight = (calendarHeight / 6) - strokeWidth - spacingV;
+                rectangle.setHeight(rectangleHeight);
+                StackPane stackPane = new StackPane();
+                stackPane.getChildren().add(rectangle);
+
+
+
+                int calculatedDate = (j + 1) + (7 * i);
+                if (calculatedDate > dateOffset) {
+                    int currentDate = calculatedDate - dateOffset;
+                    if (currentDate <= monthMaxDate) {
+                        Text date = new Text(String.valueOf(currentDate));
+                        date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+                        date.setId("calendarText");
+                        //double textTranslationY = -(rectangleHeight / 2) * 0.75;
+                        //  date.setTranslateY(textTranslationY);
+                        //stackPane.getChildren().add(date);
+
+                        HBox dateBox = new HBox();
+                        dateBox.setAlignment(Pos.BOTTOM_RIGHT);
+                        dateBox.setPadding(new Insets(10));
+                        //double textTranslationX = (rectangleWidth / 2) * 0.75;
+                        //dateBox.setTranslateX(textTranslationX);
+                        //dateBox.setTranslateY(textTranslationY);
+
+                        dateBox.getChildren().add(date);
+                        stackPane.getChildren().add(dateBox);
+
+
+                        List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
+                        if (calendarActivities != null) {
+                            createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
+                                    stackPane);
+                        }
+                    }
+                    if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
+                            && today.getDayOfMonth() == currentDate) {
+                        rectangle.setStroke(Color.BLUE);
+                    }
+                }
+                calendar.getChildren().add(stackPane);
+            }
+        }
+    }
+
+
+
+    private void createCalendarActivity(List<CalendarActivity> calendarActivities,
+                                        double rectangleHeight, double rectangleWidth,
+                                        StackPane stackPane) {
+        VBox calendarActivityBox = new VBox();
+        for (int k = 0; k < calendarActivities.size(); k++) {
+            if (k >= 2) {
+                Text moreActivities = new Text("...");
+                calendarActivityBox.getChildren().add(moreActivities);
+                moreActivities.setOnMouseClicked(mouseEvent -> {
+                    //On ... click print all activities for given date
+                    System.out.println(calendarActivities);
+                });
+                break;
+            }
+            Text text = new Text(calendarActivities.get(k).getClientName() + ", "
+                    + calendarActivities.get(k).getDate().toLocalTime());
+            calendarActivityBox.getChildren().add(text);
+            text.setOnMouseClicked(mouseEvent -> {
+                //On Text clicked
+                System.out.println(text.getText());
+            });
+        }
+        calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
+        calendarActivityBox.setMaxWidth(rectangleWidth * 0.8);
+        calendarActivityBox.setMaxHeight(rectangleHeight * 0.65);
+        calendarActivityBox.setStyle("-fx-background-color:GRAY");
+        stackPane.getChildren().add(calendarActivityBox);
+    }
+
+    private Map<Integer, List<CalendarActivity>> createCalendarMap(
+            List<CalendarActivity> calendarActivities) {
+        Map<Integer, List<CalendarActivity>> calendarActivityMap = new HashMap<>();
+
+        for (CalendarActivity activity : calendarActivities) {
+            int activityDate = activity.getDate().getDayOfMonth();
+            if (!calendarActivityMap.containsKey(activityDate)) {
+                calendarActivityMap.put(activityDate, List.of(activity));
+            } else {
+                List<CalendarActivity> oldListByDate = calendarActivityMap.get(activityDate);
+
+                List<CalendarActivity> newList = new ArrayList<>(oldListByDate);
+                newList.add(activity);
+                calendarActivityMap.put(activityDate, newList);
+            }
+        }
+        return calendarActivityMap;
+    }
+
+    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
+        List<CalendarActivity> calendarActivities = new ArrayList<>();
+        int year = dateFocus.getYear();
+        int month = dateFocus.getMonth().getValue();
+
+        return createCalendarMap(calendarActivities);
+    }
+
+    public void setBudget(ActionEvent actionEvent) {
+        Database budgetDatabase = new Database("budget");
+        List<DoubleField> fieldList = Arrays.asList(rent,utilities,food,insurance,kindergarten,personal,subscriptions,luxury,savings,other);
+        int index = 0;
+        ArrayList<String> stringArrayList = new ArrayList<String>();
+
+        for (DoubleField d : fieldList) {
+            stringArrayList.add(d.getText() + ",");
+        }
+        budgetDatabase.writeBudgetToDatabase(stringArrayList);
+    }
+
+    public void addActivity(ActionEvent event) throws IOException {
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(350, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a DatePicker
+        DatePicker datePicker = new DatePicker();
+        datePicker.setPromptText("Date");
+        datePicker.setEditable(false);
+        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(datePicker, 1, 1);
+
+        // Add a TextField for description
+        TextField descriptionTextField = new TextField();
+        descriptionTextField.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 2);
+        gridPane.add(descriptionTextField, 1, 2);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(monkey -> {
+            // Code for adding a new event
+        });
+        // put code here gaydrian!!!
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 6);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add Income");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
 
 }

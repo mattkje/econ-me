@@ -104,6 +104,52 @@
     -fx-padding: 6;
 }
 
+#calendarRectangle {
+    -fx-stroke: transparent;
+    -fx-fill: #5e5e5e;
+    -fx-background-radius: 20px;
+}
+
+#year {
+    -fx-fill: WHITE;
+}
+
+#month {
+    -fx-fill: WHITE;
+}
+
+#calendarText {
+    -fx-fill: WHITE;
+}
+
+#year{
+    -fx-fill: WHITE;
+}
+#month {
+    -fx-fill: WHITE;
+}
+
+#su {
+    -fx-fill: WHITE;
+}
+#mo {
+    -fx-fill: WHITE;
+}
+#tu {
+    -fx-fill: WHITE;
+}
+#we {
+    -fx-fill: WHITE;
+}
+#th {
+    -fx-fill: WHITE;
+}
+#fr {
+    -fx-fill: WHITE;
+}
+#sa {
+    -fx-fill: WHITE;
+}
 
 /* Optional: Set a default font for the entire application */
 .root {
