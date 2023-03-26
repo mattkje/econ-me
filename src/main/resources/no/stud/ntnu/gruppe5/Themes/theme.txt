@@ -1,1 +1,1 @@
-/no/stud/ntnu/gruppe5/Themes/finance.css
+/no/stud/ntnu/gruppe5/Themes/financeRed.css

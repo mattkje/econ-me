@@ -88,7 +88,7 @@ public class FxmlFinanceController implements Initializable {
         Main m = new Main();
         m.reset();
         m.start(new Stage());
-        m.changeScene("fxmlMainMenu.fxml");
+        m.selectEdition(new Stage());
     }
 
     /**

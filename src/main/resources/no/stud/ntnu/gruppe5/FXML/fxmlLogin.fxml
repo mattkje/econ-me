@@ -44,7 +44,7 @@
       <Label fx:id="wrongLogin" layoutX="259.0" layoutY="650.0" />
       <Label layoutX="160.0" layoutY="494.0" text="Password" textFill="#030303">
          <font>
-            <Font name="Microsoft JhengHei" size="18.0" />
+            <Font name="Corbel" size="18.0" />
          </font>
       </Label>
       <Label layoutX="159.0" layoutY="415.0" text="Username" textFill="#030303">
