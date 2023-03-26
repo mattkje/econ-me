@@ -8,8 +8,7 @@ import java.util.*;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -18,7 +17,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -37,7 +35,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
-import no.stud.ntnu.gruppe5.logic.Balance;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
 import no.stud.ntnu.gruppe5.logic.Transaction;
@@ -85,7 +82,10 @@ public class FxmlFinanceController implements Initializable {
         m.start(new Stage());
     }
 
-
+    public void settings(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.openSettings(new Stage());
+    }
 
     /**
      * Allows the user to add income to the transactionList .
@@ -97,7 +97,7 @@ public class FxmlFinanceController implements Initializable {
     public void addIncome(ActionEvent event) throws IOException {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
-        // WIdth: 350 px Height: 300 px
+        // Width: 350 px Height: 300 px
         gridPane.setPrefSize(350, 300);
 
 
@@ -341,10 +341,10 @@ public class FxmlFinanceController implements Initializable {
     @FXML
     void toggleDarkMode(ActionEvent event) {
         Scene scene = darkModeButton.getScene();
-        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/financeDark.css")) {
-            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/financeDark.css");
+        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/financeDark.css")) {
+            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
         } else {
-            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/financeDark.css");
+            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
         }
     }
 

@@ -19,11 +19,11 @@
       </ImageView>
       <TextField fx:id="username" layoutX="213.0" layoutY="318.0" prefHeight="42.0" prefWidth="204.0" promptText="Username" style="-fx-background-radius: 40px;" />
       <PasswordField fx:id="password" layoutX="213.0" layoutY="369.0" prefHeight="42.0" prefWidth="204.0" promptText="Password" style="-fx-background-radius: 40px;" />
-      <Button fx:id="button" layoutX="270.0" layoutY="436.0" mnemonicParsing="false" onAction="#userLogin" prefHeight="42.0" prefWidth="91.0" style="-fx-background-color: #282828; -fx-background-radius: 20px;" text="Login" textFill="WHITE">
+      <Button fx:id="button" layoutX="270.0" layoutY="436.0" mnemonicParsing="false" onAction="#userLogin" prefHeight="42.0" prefWidth="91.0" style="-fx-background-radius: 20px;" text="Login">
          <font>
             <Font name="Segoe UI Bold" size="16.0" />
          </font></Button>
-      <Button fx:id="newUser" alignment="CENTER" contentDisplay="CENTER" layoutX="248.0" layoutY="487.0" mnemonicParsing="false" onAction="#createNewUser" prefHeight="25.0" prefWidth="136.0" style="-fx-background-color: #282828; -fx-background-radius: 20px;" text="Create new user" textFill="WHITE">
+      <Button fx:id="newUser" alignment="CENTER" contentDisplay="CENTER" layoutX="248.0" layoutY="487.0" mnemonicParsing="false" onAction="#createNewUser" prefHeight="25.0" prefWidth="136.0" style="-fx-background-radius: 20px;" text="Create new user">
          <font>
             <Font name="Segoe UI" size="13.0" />
          </font></Button>
@@ -32,6 +32,6 @@
             <Font size="9.0" />
          </font>
       </Text>
-      <Label fx:id="wrongLogin" layoutX="227.0" layoutY="284.0"  />
+      <Label fx:id="wrongLogin" layoutX="227.0" layoutY="284.0" />
    </children>
 </AnchorPane>

@@ -6,12 +6,9 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import no.stud.ntnu.gruppe5.Main;
 
@@ -37,6 +34,11 @@ public class FxmlMainMenuController {
         Main m = new Main();
         m.reset();
         m.start(new Stage());
+    }
+
+    public void settings(ActionEvent event) throws IOException {
+        Main m = new Main();
+        m.openSettings(new Stage());
     }
 
     /**
@@ -100,4 +102,5 @@ public class FxmlMainMenuController {
         m.reset();
         m.changeCommerce(new Stage());
     }
+
 }

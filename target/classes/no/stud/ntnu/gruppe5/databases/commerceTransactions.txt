@@ -1,4 +1,0 @@
-10-10-2020,Ting,300.0,Mat,Rema 1000,false
-10-10-2020,Ting,300.0,Mat,Rema 1000,false
-10-10-2020,Ting,300.0,Mat,Rema 1000,false
-10-10-2020,Ting,300.0,Mat,Rema 1000,false

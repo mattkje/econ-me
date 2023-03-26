@@ -1,8 +1,42 @@
 * {
-    -fx-primary-color: #5dd3ff;
-    -fx-secondary-color: #51bbe2;
+    -fx-primary-color: #3edd9c;
+    -fx-secondary-color: #4baf86;
+    -fx-custom-color: financeColorString;
 
     -fx-focus-color: -fx-secondary-color;
+}
+
+
+
+.label{
+    -fx-text-fill: #000000;
+}
+#menuBar{
+    -fx-background-color: #03fc96;
+}
+
+#accountName{
+    -fx-background-color: #D6D6D6;
+}
+
+#accountInfo{
+    -fx-background-color: #D6D6D6;
+}
+#savingsMonth{
+    -fx-background-color: #D6D6D6;
+}
+
+#savingsYear{
+    -fx-background-color: #D6D6D6;
+}
+
+#darkModeButtonImage {
+    -fx-image: url('/no/stud/ntnu/gruppe5/Media/moon.png');
+}
+
+.text-field{
+    -fx-background-radius: 20px;
+    -fx-background-color: white;
 }
 
 .tab-header-area .tab-header-background {
@@ -40,6 +74,10 @@
     -fx-border-radius: 0;
 }
 
+.tool-bar{
+    -fx-background-color: white;
+}
+
 .button {
     -fx-display: inline-block;
     -fx-padding: 5px 5px;
@@ -62,6 +100,7 @@
     -fx-background-color: #696969;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 0, 2, 0, 1);
     -fx-translate-y: 2px;
+
 }
 
 
@@ -69,4 +108,3 @@
 .root {
     -fx-font-family: Rajdhani;
 }
-

@@ -5,40 +5,36 @@
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #262626;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-image: url('/no/stud/ntnu/gruppe5/Media/mainMenu.png');" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
    <top>
 
-      <BorderPane style="-fx-background-color: #525252;">
+      <BorderPane>
          <top>
-            <ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="46.0" prefWidth="618.0" style="-fx-background-color: #464646;">
+            <ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="46.0" prefWidth="618.0">
                <items>
                   <ImageView fitHeight="31.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../Media/title.png" />
                      </image>
-                     <effect>
-                        <ColorAdjust brightness="1.0" contrast="0.81" hue="0.26" />
-                     </effect>
                   </ImageView>
-                  <HBox HBox.hgrow="ALWAYS" />
-                  <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-radius: 14px; -fx-background-color: #FFFFFF;" text=" ? ">
+                  <HBox prefHeight="36.0" prefWidth="298.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" text="About">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
                      <font>
                         <Font name="Segoe UI Semibold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-color: #FFFFFF; -fx-background-radius: 7px;" text="Settings">
+                  <Button fx:id="about" mnemonicParsing="false" onAction="#settings" text="Settings">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
                      <font>
                         <Font name="Segoe UI Semibold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" style="-fx-background-color: #FFFFFF; -fx-background-radius: 7px;" text="Log Out">
+                  <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" text="Log Out">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
@@ -52,46 +48,35 @@
                </ToolBar>
               </top>
          <bottom>
-            <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Select edition" textAlignment="CENTER" wrappingWidth="631.0">
-            <font>
-               <Font name="Segoe UI Semibold" size="27.0" />
-            </font></Text>
+            <Label alignment="CENTER" prefHeight="74.0" prefWidth="200.0" style="-fx-background-color: #D6D6D6; -fx-background-radius: 40px; -fx-padding: 20;" text="Select Edition:" textAlignment="CENTER" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Segoe UI Semibold" size="23.0" />
+               </font>
+            </Label>
          </bottom>
-         <effect>
-            <DropShadow />
-         </effect>
+         <center>
+            <VBox prefHeight="29.0" prefWidth="630.0" BorderPane.alignment="CENTER" />
+         </center>
       </BorderPane>
    </top>
    <left>
       <VBox alignment="CENTER" prefHeight="638.0" prefWidth="291.0" style="-fx-spacing: 100;" BorderPane.alignment="CENTER">
-            <Button mnemonicParsing="false" onAction="#financeMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #03fc96; -fx-cursor: HAND;">
+            <Button fx:id="financeMe" mnemonicParsing="false" onAction="#financeMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-cursor: HAND;">
             <graphic>
                <ImageView fitHeight="117.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet.png" />
                   </image>
                </ImageView>
-            </graphic>
-            <effect>
-               <DropShadow height="0.0" offsetY="5.0" radius="0.0" width="0.0">
-                  <color>
-                     <Color red="0.28947368264198303" green="0.6315789222717285" blue="0.4776315689086914" />
-                  </color></DropShadow>
-            </effect></Button>
-         <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-background-color: #03b8fc; -fx-border-width: 10px; -fx-cursor: HAND;">
+            </graphic></Button>
+         <Button fx:id="commerceMe" mnemonicParsing="false" onAction="#commerceMe" prefHeight="180.0" prefWidth="180.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
             <graphic>
                <ImageView fitHeight="150.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/skyscrapers.png" />
                   </image>
                </ImageView>
-            </graphic>
-            <effect>
-               <DropShadow height="0.0" offsetY="5.0" radius="0.0" width="0.0">
-                  <color>
-                     <Color red="0.15076754987239838" green="0.3640807867050171" blue="0.5921052694320679" />
-                  </color></DropShadow>
-            </effect></Button>
+            </graphic></Button>
       </VBox>
    </left>
    <right>
@@ -101,27 +86,27 @@
             <image>
                <Image url="@../Media/FinanceMe.png" />
             </image>
+            <effect>
+               <ColorAdjust brightness="-1.0" />
+            </effect>
          </ImageView>
-         <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dtetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam a" wrappingWidth="235.330078125">
+         <Text style="-fx-background-radius: 40px;" text="A personal finance app which helps you manage your finances effectively. It offers features such as budget tracking, expense categorization, bill reminders, investment tracking, and goal setting. Users can easily monitor their spending, save money, and make informed financial decisions using the app." wrappingWidth="235.330078125">
             <font>
                <Font name="Segoe UI Bold" size="12.0" />
-            </font>
-            <effect>
-               <DropShadow height="0.0" offsetY="1.0" radius="0.0" width="0.0" />
-            </effect></Text>
+            </font></Text>
          <VBox VBox.vgrow="ALWAYS" />
          <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
             <image>
                <Image url="@../Media/CommerceMe.png" />
             </image>
+            <effect>
+               <ColorAdjust brightness="-1.0" />
+            </effect>
          </ImageView>
-         <Text fill="WHITE" style="-fx-background-radius: 40px;" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean aliquet, neque ut rutrum iaculis, massa dui pretium eros, eget convallis libero metus in massa. Donec lobortis mi eu varius porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam s eu dui venenatis" wrappingWidth="243.099609375">
+         <Text style="-fx-background-radius: 40px;" text="A finance app helps your business manage your finances effectively, with features such as accounts payable and receivable management, cash flow tracking, financial planning, and reporting. The app enables you to make informed financial decisions and monitor your financial health efficiently." wrappingWidth="243.099609375">
             <font>
                <Font name="Segoe UI Bold" size="12.0" />
-            </font>
-            <effect>
-               <DropShadow height="0.0" offsetY="1.0" radius="0.0" width="0.0" />
-            </effect></Text>
+            </font></Text>
          <VBox prefHeight="48.0" prefWidth="284.0" VBox.vgrow="ALWAYS" />
       </VBox>
    </right>

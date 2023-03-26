@@ -1,8 +1,5 @@
 * {
-    -fx-primary-color: #3edd9c;
-    -fx-secondary-color: #4baf86;
 
-    -fx-focus-color: -fx-secondary-color;
 }
 .label {
     -fx-text-fill: #FFFFFF;
@@ -31,14 +28,6 @@
     -fx-image: url('/no/stud/ntnu/gruppe5/Media/sun.png');
 }
 
-.tab-header-area .tab-header-background {
-    -fx-background-color: -fx-primary-color;
-}
-.tab-pane .tab:selected {
-    -fx-background-color: -fx-secondary-color;
-    -fx-background-insets: 0 0 0 0;
-    -fx-background-radius: 0 0 0 0;
-}
 .tab .tab-label {
     -fx-alignment: CENTER;
     -fx-text-fill: white;
