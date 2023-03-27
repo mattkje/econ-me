@@ -7,8 +7,8 @@ import java.time.ZonedDateTime;
  */
 public class CalendarActivity {
     private ZonedDateTime date;
-    private String clientName;
-    private Integer serviceNo;
+    private String clientName; // change to userName(?)
+    private Integer serviceNo; // ???
 
     // TODO: Fiks parameterene så de passer vår kode
     /**
