@@ -1,7 +1,6 @@
 2023-03-20,Rema 1000,250.0,food,Rema 1000,false
 2023-03-20,Cardigan,400.0,Personal Care,Boots,false
 2023-03-21,Leie,6000.0,rent,Johan Hagen,false
-2023-03-22,Str�m,699.0,utilities,Tafjord,false
 2023-03-22,Livsforsikring,400.0,insurance,Nordea,false
 2023-03-23,Barnehage,5000.0,kindergarden,Inspera,false
 2023-03-24,Netflix,199.0,subscriptions,Netflix,false
@@ -9,4 +8,4 @@
 2023-03-26,Fond,2000.0,savings,Kron,false
 2023-03-24,Vipps,200.0,Vipps,Meg,false
 2023-02-02,Husleie,6000.0,rent,Johan Hagen,false
-2023-03-26,Salary,32000.0,salary,wghre,true
+2023-01-02,Husleie,6000.0,rent,Johan Hagen,false

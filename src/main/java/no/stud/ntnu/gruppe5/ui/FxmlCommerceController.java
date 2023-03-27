@@ -356,7 +356,49 @@ public class FxmlCommerceController implements Initializable {
         }
     }
 
+    @FXML
+    private DoubleField lastValue;
 
+    public void addValueUpdate(ActionEvent event) throws IOException {
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(350, 100);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a TextField for description
+        DoubleField companyValueField = new DoubleField();
+        gridPane.add(new Label("Enter new company value:"), 0, 1);
+        gridPane.add(companyValueField, 1, 1);
+
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            String companyValue = companyValueField.getText();
+            if (companyValue.isEmpty()) {
+                errorMessage.setText("Field must be filled");
+            } else {
+                lastValue.setText(String.valueOf(companyValue));
+            }
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 2);
+
+
+        Scene scene = new Scene(gridPane);
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+        popupStage.setTitle("Add Value");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
 
 
     @FXML

@@ -18,13 +18,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -168,10 +162,12 @@ public class FxmlFinanceController implements Initializable {
         gridPane.add(amountTextField, 1, 3);
 
         // Add a ChoiceBox for category
-        TextField categoryChoiceBox = new TextField();
-        categoryChoiceBox.setPromptText("Category");
+        ComboBox<String> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll("Rent","Utilities","Food","Insurance"
+                , "Kindergarten","Personal care","Subscriptions","Luxuries","Savings","Other");
+        comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(categoryChoiceBox, 1, 4);
+        gridPane.add(comboBox,1,4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -475,6 +471,7 @@ public class FxmlFinanceController implements Initializable {
         }
     }
 
+
     public void populateEditBudgetGraph() {
         Database database = new Database("personalTransactions");
         TransactionList tl = database.convertFiletoArrayListOfTransactions();
@@ -549,8 +546,6 @@ public class FxmlFinanceController implements Initializable {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 Rectangle rectangle = new Rectangle();
-                rectangle.setFill(Color.TRANSPARENT);
-                rectangle.setStroke(Color.BLACK);
                 rectangle.setId("calendarRectangle");
                 double cornerRadius = 10;
                 rectangle.setArcWidth(cornerRadius);
@@ -595,7 +590,7 @@ public class FxmlFinanceController implements Initializable {
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
                             && today.getDayOfMonth() == currentDate) {
-                        rectangle.setStroke(Color.BLUE);
+                        rectangle.setId("todayRectangle");
                     }
                 }
                 calendar.getChildren().add(stackPane);

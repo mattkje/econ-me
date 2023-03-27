@@ -10,7 +10,7 @@
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlCommerceController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlCommerceController">
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
@@ -163,7 +163,7 @@
                                                     <Font name="Segoe UI Semibold" size="28.0" />
                                                 </font>
                                             </Label>
-                                            <Label fx:id="savingsMonth" layoutX="41.0" layoutY="85.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="17130,68 NOK" textFill="#008b0c">
+                                            <Label fx:id="savingsMonth" layoutX="41.0" layoutY="85.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="17130.68 NOK" textFill="#008b0c">
                                                 <font>
                                                     <Font name="Segoe UI Bold" size="40.0" />
                                                 </font>
@@ -440,6 +440,7 @@
                                        <ColumnConstraints />
                                        <ColumnConstraints />
                                        <ColumnConstraints />
+                                    <ColumnConstraints />
                                    </columnConstraints>
                                    <rowConstraints>
                                        <RowConstraints />
@@ -454,43 +455,53 @@
                                        <RowConstraints />
                                        <RowConstraints />
                                        <RowConstraints />
+                                    <RowConstraints />
                                    </rowConstraints>
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="1" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="2" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="3" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="4" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="5" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="6" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="7" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="7" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="8" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="8" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="9" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="9" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <TextField fx:id="10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
-                                   <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="10" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                   <Label text="Current company value" GridPane.columnIndex="1">
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <font>
+                                       <Font size="18.0" />
+                                    </font></Label>
+                                   <DoubleField fx:id="lastValue" disable="true" prefHeight="25.0" prefWidth="143.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                    <font>
+                                       <Font size="18.0" />
+                                    </font></DoubleField>
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                    <font>
+                                       <Font size="18.0" />
+                                    </font></Label>
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                   <TextField fx:id="2" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                   <TextField fx:id="3" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                   <TextField fx:id="4" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                   <TextField fx:id="5" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                   <TextField fx:id="6" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                   <TextField fx:id="7" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="7" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                   <TextField fx:id="8" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="8" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="8" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                   <TextField fx:id="9" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="9" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="9" />
+                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                                   <TextField fx:id="10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="10" />
+                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="10" />
+                                   <Label prefHeight="21.0" prefWidth="164.0" text="Current company value" GridPane.columnIndex="2">
                                        <font>
                                            <Font name="Segoe UI Semibold" size="15.0" />
                                        </font>
-                                   </Label>
+                                 </Label>
+                                 <Button mnemonicParsing="false" onAction="#addValueUpdate" text="Add value update" GridPane.columnIndex="2" GridPane.rowIndex="12" />
                                </GridPane>
                            </left>
                            <right>

@@ -9,4 +9,4 @@
 2023-03-26,Fond,2000.0,savings,Kron,false
 2023-03-24,Vipps,200.0,Vipps,Meg,false
 2023-02-02,Husleie,6000.0,rent,Johan Hagen,false
-2023-03-26,Salary,32000.0,salary,wghre,true
+2023-01-02,Husleie,6000.0,rent,Johan Hagen,false

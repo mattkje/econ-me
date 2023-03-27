@@ -8,7 +8,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
    <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1" />
    <ImageView fx:id="menuBG1" fitHeight="726.0" fitWidth="669.0" layoutX="24.0" pickOnBounds="true" preserveRatio="true">
       <image>
@@ -22,36 +22,63 @@
    </ImageView>
    <BorderPane>
       <top>
-         <ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="46.0" prefWidth="618.0">
+         <ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="67.0" prefWidth="630.0" style="-fx-background-color: #3edd9c;">
             <items>
                <ImageView fitHeight="31.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/title.png" />
                   </image>
+                  <effect>
+                     <ColorAdjust brightness="1.0" />
+                  </effect>
                </ImageView>
-               <HBox prefHeight="36.0" prefWidth="298.0" HBox.hgrow="ALWAYS" />
-               <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" text="About">
+               <HBox prefHeight="57.0" prefWidth="51.0" HBox.hgrow="ALWAYS" />
+               <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-color: transparent;">
                   <cursor>
                      <Cursor fx:constant="HAND" />
                   </cursor>
                   <font>
                      <Font name="Segoe UI Semibold" size="11.0" />
-                  </font></Button>
-               <Button fx:id="about" mnemonicParsing="false" onAction="#settings" text="Settings">
+                  </font>
+                  <graphic>
+                     <ImageView fitHeight="31.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../Media/info.png" />
+                        </image>
+                     </ImageView>
+                  </graphic></Button>
+               <Button fx:id="about" mnemonicParsing="false" onAction="#settings" style="-fx-background-color: transparent;">
                   <cursor>
                      <Cursor fx:constant="HAND" />
                   </cursor>
                   <font>
                      <Font name="Segoe UI Semibold" size="11.0" />
-                  </font></Button>
-               <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" text="Log Out">
+                  </font>
+                  <graphic>
+                     <ImageView fitHeight="65.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../Media/settingDark.png" />
+                        </image>
+                     </ImageView>
+                  </graphic></Button>
+               <Button fx:id="logout" mnemonicParsing="false" onAction="#userLogOut" style="-fx-background-color: transparent;">
                   <cursor>
                      <Cursor fx:constant="HAND" />
                   </cursor>
                   <font>
                      <Font name="Segoe UI Semibold" size="11.0" />
-                  </font></Button>
+                  </font>
+                  <graphic>
+                     <ImageView fitHeight="51.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../Media/logoutDark.png" />
+                        </image>
+                     </ImageView>
+                  </graphic></Button>
             </items>
+            <effect>
+               <DropShadow />
+            </effect>
          </ToolBar>
       </top>
       <center>

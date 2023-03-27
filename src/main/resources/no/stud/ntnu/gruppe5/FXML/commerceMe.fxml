@@ -10,7 +10,7 @@
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlCommerceController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlCommerceController">
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
@@ -163,7 +163,7 @@
                                                     <Font name="Segoe UI Semibold" size="28.0" />
                                                 </font>
                                             </Label>
-                                            <Label fx:id="savingsMonth" layoutX="41.0" layoutY="85.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="17130,68 NOK" textFill="#008b0c">
+                                            <Label fx:id="savingsMonth" layoutX="41.0" layoutY="85.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="17130.68 NOK" textFill="#008b0c">
                                                 <font>
                                                     <Font name="Segoe UI Bold" size="40.0" />
                                                 </font>
@@ -455,15 +455,16 @@
                                        <RowConstraints />
                                        <RowConstraints />
                                        <RowConstraints />
+                                    <RowConstraints />
                                    </rowConstraints>
                                    <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                     <font>
                                        <Font size="18.0" />
                                     </font></Label>
-                                   <TextField fx:id="1" disable="true" prefHeight="25.0" prefWidth="143.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                   <DoubleField fx:id="lastValue" disable="true" prefHeight="25.0" prefWidth="143.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                     <font>
                                        <Font size="18.0" />
-                                    </font></TextField>
+                                    </font></DoubleField>
                                    <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="1">
                                     <font>
                                        <Font size="18.0" />
@@ -499,12 +500,8 @@
                                        <font>
                                            <Font name="Segoe UI Semibold" size="15.0" />
                                        </font>
-                                   </Label>
-                                 <Label text="|" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                    <font>
-                                       <Font size="28.0" />
-                                    </font>
                                  </Label>
+                                 <Button mnemonicParsing="false" onAction="#addValueUpdate" text="Add value update" GridPane.columnIndex="2" GridPane.rowIndex="12" />
                                </GridPane>
                            </left>
                            <right>

@@ -8,6 +8,7 @@ public class DoubleField extends TextField {
         this.setPromptText("0.00"); // set default value
     }
 
+
     @Override
     public void replaceText(int start, int end, String text) {
         if (isValid(text)) {

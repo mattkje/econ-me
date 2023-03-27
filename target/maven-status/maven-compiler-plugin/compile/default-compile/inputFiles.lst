@@ -1,14 +1,14 @@
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlSettingsController.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Database.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlMainMenuController.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlLoginController.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\CalendarActivity.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\DoubleField.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\Main.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Transaction.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\commerceInvoices.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\TransactionList.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlFinanceController.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Balance.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlCommerceController.java
-D:\Users\Matti\IdeaProjects\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\MainGraphTest.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\DoubleField.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\TransactionList.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlFinanceController.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlSettingsController.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlLoginController.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\CalendarActivity.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\Main.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlCommerceController.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Transaction.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Balance.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\FxmlMainMenuController.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\Database.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\logic\commerceInvoices.java
+C:\Users\matti\Documents\Programmering 2\hovedprosjekt\src\main\java\no\stud\ntnu\gruppe5\ui\MainGraphTest.java
