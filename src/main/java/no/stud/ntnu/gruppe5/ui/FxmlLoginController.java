@@ -70,11 +70,11 @@ public class FxmlLoginController implements Initializable {
             }});
     }
 
-    public void userLogin(ActionEvent event) throws IOException {
+    public void userLogin() throws IOException {
         checkLogin();
     }
 
-    public void back(ActionEvent event) throws IOException {
+    public void back() throws IOException {
         Main m = new Main();
         m.changeScene("fxmlLogin.fxml");
     }
@@ -87,9 +87,9 @@ public class FxmlLoginController implements Initializable {
     private void checkLogin() throws IOException {
         Main m = new Main();
 
-
+        BufferedReader reader = null;
         try {
-            BufferedReader reader = new BufferedReader(
+            reader = new BufferedReader(
                     new FileReader(
                             "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
             String line = reader.readLine();
@@ -120,8 +120,17 @@ public class FxmlLoginController implements Initializable {
                 IOException e) {
             e.printStackTrace();
 
-        }
+        } finally {
+            // close the reader in finally
+            try {
+                if (reader != null) {
+                    reader.close();
+                }
+            } catch (IOException e) {
+                // handle the exception
+            }
 
+        }
     }
 
     /**
@@ -146,8 +155,9 @@ public class FxmlLoginController implements Initializable {
         Main m = new Main();
         if (!username.getText().isEmpty() && !name.getText().isEmpty()
                 && !password.getText().isEmpty()) {
+            BufferedReader reader = null;
             try {
-                BufferedReader reader = new BufferedReader(
+                reader = new BufferedReader(
                         new FileReader(
                                 "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
                 String line = reader.readLine();
@@ -155,7 +165,7 @@ public class FxmlLoginController implements Initializable {
 
                 while (line != null) {
                     String[] fields = line.split(",");
-                    if (fields[1].toUpperCase().equals(username.getText().toUpperCase())) {
+                    if (fields[1].equalsIgnoreCase(username.getText().toUpperCase())) {
                         userExist = true;
                     }
                     line = reader.readLine();
@@ -170,8 +180,6 @@ public class FxmlLoginController implements Initializable {
                     fileWriter.flush();
                     fileWriter.close();
                     m.changeScene("fxmlLogin.fxml");
-                    // TODO: Fix this shit please idfk
-                    // TODO: This message does not appear like it should
                     wrongUser.setText("Successfully added new user");
 
                 } else {
@@ -180,6 +188,16 @@ public class FxmlLoginController implements Initializable {
             } catch (
                     IOException e) {
                 e.printStackTrace();
+            } finally {
+                // close the reader in finally
+                try {
+                    if (reader != null) {
+                        reader.close();
+                    }
+                } catch (IOException e) {
+                    // handle the exception
+                }
+
             }
         } else {
             wrongUser.setText("Please fill all fields!");
@@ -193,8 +211,7 @@ public class FxmlLoginController implements Initializable {
      * @return the full name as String
      */
     public String getFullName(ActionEvent actionEvent) {
-        String nm = name.getText().toString();
-        return nm;
+        return name.getText();
     }
 
 

@@ -185,7 +185,7 @@ public class FxmlFinanceController implements Initializable {
             if (!amountTextField.getText().isEmpty()) {
                 amount = Double.valueOf(amountTextField.getText());
             }
-            String category = categoryChoiceBox.getText();
+            String category = comboBox.getValue();
             String sender = senderTextField.getText();
 
             if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
@@ -287,10 +287,12 @@ public class FxmlFinanceController implements Initializable {
         gridPane.add(amountTextField, 1, 3);
 
         // Add a ChoiceBox for category
-        TextField categoryChoiceBox = new TextField();
-        categoryChoiceBox.setPromptText("Category");
+        ComboBox<String> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll("Rent","Utilities","Food","Insurance"
+                , "Kindergarten","Personal care","Subscriptions","Luxuries","Savings","Other");
+        comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(categoryChoiceBox, 1, 4);
+        gridPane.add(comboBox,1,4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -308,7 +310,7 @@ public class FxmlFinanceController implements Initializable {
             if (!amountTextField.getText().isEmpty()) {
                 amount = Double.valueOf(amountTextField.getText());
             }
-            String category = categoryChoiceBox.getText();
+            String category = comboBox.getValue();
             String sender = senderTextField.getText();
 
             if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
@@ -419,6 +421,10 @@ public class FxmlFinanceController implements Initializable {
     private TextField investments;
     @FXML
     private TextField gifts;
+    @FXML
+    private Label savingsMonth;
+    @FXML
+    private Label savingsYear;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -469,6 +475,27 @@ public class FxmlFinanceController implements Initializable {
             f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
             index++;
         }
+
+        double monthlyAmount = 0.0;
+        ArrayList<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
+        for (Transaction t : monthlyAmountList) {
+            monthlyAmount += t.getAmount();
+        }
+
+        savingsMonth.setText(monthlyAmount + "");
+
+        double yearlyAmount = 0.0;
+        TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
+        for (int i = 0; i < 12; i++ ){
+            // TODO: Endre 2023 til noe mer dynamisk
+            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i,2023);
+            for (Transaction t : monthlyList){
+                yearlyAmount += t.getAmount();
+            }
+        }
+
+        savingsYear.setText(yearlyAmount + "");
+
     }
 
 
