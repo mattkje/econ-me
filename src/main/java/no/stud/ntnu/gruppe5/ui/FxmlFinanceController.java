@@ -474,23 +474,48 @@ public class FxmlFinanceController implements Initializable {
 
     public void populateEditBudgetGraph() {
         Database database = new Database("personalTransactions");
-        TransactionList tl = database.convertFiletoArrayListOfTransactions();
-        ArrayList<Double> expenses = tl.getExpensesByCategory();
-        ArrayList<Double> income = tl.getIncomesByCategory();
-        Double totalExpenses = expenses.stream().mapToDouble(Double::doubleValue).sum();
-        Double totalIncome = income.stream().mapToDouble(Double::doubleValue).sum();
+        TransactionList transactionList = database.convertFiletoArrayListOfTransactions();
+        // Get the current date and calculate the last 3 months
+        LocalDate currentDate = LocalDate.now();
+        LocalDate[] lastThreeMonths = new LocalDate[3];
+        for (int i = 0; i < 3; i++) {
+            lastThreeMonths[i] = currentDate.minusMonths(i);
+        }
+
         editBudgetGraph.getData().clear();
         String expensesCategory = "Expenses";
         String incomeCategory = "Income";
-        XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
-        expensesSeries.setName(expensesCategory);
-        expensesSeries.getData().add(new XYChart.Data<>(expensesCategory, totalExpenses));
 
-        XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
-        incomeSeries.setName(incomeCategory);
-        incomeSeries.getData().add(new XYChart.Data<>(incomeCategory, totalIncome));
-        editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
+        // Iterate through the last 3 months and accumulate the transactions
+        for (LocalDate month : lastThreeMonths) {
+            ArrayList<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
+            TransactionList filteredTransactions = new TransactionList();
+            for (Transaction t : tl){
+                filteredTransactions.addTransactions(t);
+            }
+            //System.out.println(filteredTransactions.getTransactionArrayList());
+            ArrayList<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
+            ArrayList<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
+
+
+            double totalIncome = monthlyIncome.stream().mapToDouble(Transaction::getAmount).sum();
+            double totalExpenses = monthlyExpenses.stream().mapToDouble(Transaction::getAmount).sum();
+            //System.out.println(month.getMonth() + " " + totalIncome + " " + totalExpenses);
+
+            XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
+            expensesSeries.setName(expensesCategory + " " + month.getMonth());
+            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + month.getMonth(), totalExpenses*-1));
+
+
+            XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
+            incomeSeries.setName(incomeCategory + " " + month.getMonth());
+            incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + month.getMonth(), totalIncome));
+
+            editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
+
+        }
     }
+
 
     /**
      *  Allows the user to search after transactions based on the description.
