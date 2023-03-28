@@ -1,59 +1,56 @@
 package no.stud.ntnu.gruppe5.logic;
 
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 
 /**
  *  Represents a calendar activity to be placed in a calendar.
  */
 public class CalendarActivity {
-    private ZonedDateTime date;
-    private String clientName; // change to userName(?)
-    private Integer serviceNo; // ???
+    private LocalDate date;
+
+    private String activityTitle;
+    private String activity; // change to userName(?)
 
     // TODO: Fiks parameterene så de passer vår kode
     /**
      *  Constructor for a single calendarActivity .
      *
      * @param date Time of activity
-     * @param clientName Name of activity
-     * @param serviceNo Unknown
+     * @param activity Name of activity
      */
-    public CalendarActivity(ZonedDateTime date, String clientName, Integer serviceNo) {
+    public CalendarActivity(LocalDate date, String activityTitle, String activity) {
         this.date = date;
-        this.clientName = clientName;
-        this.serviceNo = serviceNo;
+        this.activityTitle = activityTitle;
+        this.activity = activity;
     }
 
-    public ZonedDateTime getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(ZonedDateTime date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    public String getClientName() {
-        return clientName;
+    public String getActivity() {
+        return activity;
     }
 
-    public void setClientName(String clientName) {
-        this.clientName = clientName;
+    public String getActivityTitle(){
+        return activityTitle;
     }
 
-    public Integer getServiceNo() {
-        return serviceNo;
+    public void setActivity(String activity) {
+        this.activity = activity;
     }
 
-    public void setServiceNo(Integer serviceNo) {
-        this.serviceNo = serviceNo;
-    }
 
     @Override
     public String toString() {
         return "CalenderActivity{"
             + "date=" + date
-            + ", clientName='" + clientName + '\''
-            + ", serviceNo=" + serviceNo
+            + ", activity='" + activity + '\''
             + '}';
     }
 }

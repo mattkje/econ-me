@@ -130,9 +130,16 @@
     -fx-background-radius: 20px;
 }
 
+#todayRectangle {
+    -fx-stroke: transparent;
+    -fx-fill: #ffee93;
+    -fx-background-radius: 20px;
+}
+
 #calendarText {
     -fx-fill: BLACK;
 }
+
 #year{
     -fx-fill: BLACK;
 }

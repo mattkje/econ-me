@@ -132,36 +132,10 @@ public class FxmlCommerceController implements Initializable {
         gridPane.add(new Label("Description:"), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
-
-        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
-        UnaryOperator<TextFormatter.Change> filter = c -> {
-            String text = c.getControlNewText();
-            if (validEditingState.matcher(text).matches()) {
-                return c;
-            } else {
-                return null;
-            }
-        };
-        StringConverter<Double> converter = new StringConverter<Double>() {
-            @Override
-            public Double fromString(String s) {
-                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
-                    return 0.0;
-                } else {
-                    return Double.valueOf(s);
-                }
-            }
-
-            @Override
-            public String toString(Double d) {
-                return d.toString();
-            }
-        };
-        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
-        TextField amountTextField = new TextField();
-        amountTextField.setTextFormatter(textFormatter);
+        // Add a DoubleField for amount.
+        DoubleField amountDoubleField = new DoubleField();
         gridPane.add(new Label("Amount:"), 0, 3);
-        gridPane.add(amountTextField, 1, 3);
+        gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
         TextField categoryChoiceBox = new TextField();
@@ -182,8 +156,8 @@ public class FxmlCommerceController implements Initializable {
             LocalDate date = datePicker.getValue();
             System.out.println(date);
             String description = descriptionTextField.getText();
-            if (!amountTextField.getText().isEmpty()) {
-                amount = Double.valueOf(amountTextField.getText());
+            if (!amountDoubleField.getText().isEmpty()) {
+                amount = Double.valueOf(amountDoubleField.getText());
             }
             String category = categoryChoiceBox.getText();
             String sender = senderTextField.getText();
@@ -255,36 +229,10 @@ public class FxmlCommerceController implements Initializable {
         gridPane.add(new Label("Description:"), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
-
-        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
-        UnaryOperator<TextFormatter.Change> filter = c -> {
-            String text = c.getControlNewText();
-            if (validEditingState.matcher(text).matches()) {
-                return c;
-            } else {
-                return null;
-            }
-        };
-        StringConverter<Double> converter = new StringConverter<Double>() {
-            @Override
-            public Double fromString(String s) {
-                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
-                    return 0.0;
-                } else {
-                    return Double.valueOf(s);
-                }
-            }
-
-            @Override
-            public String toString(Double d) {
-                return d.toString();
-            }
-        };
-        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
-        TextField amountTextField = new TextField();
-        amountTextField.setTextFormatter(textFormatter);
+        // Add a DoubleField for amount.
+        DoubleField amountDoubleField = new DoubleField();
         gridPane.add(new Label("Amount:"), 0, 3);
-        gridPane.add(amountTextField, 1, 3);
+        gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
         TextField categoryChoiceBox = new TextField();
@@ -305,8 +253,8 @@ public class FxmlCommerceController implements Initializable {
             LocalDate date = datePicker.getValue();
             System.out.println(date);
             String description = descriptionTextField.getText();
-            if (!amountTextField.getText().isEmpty()) {
-                amount = Double.valueOf(amountTextField.getText());
+            if (!amountDoubleField.getText().isEmpty()) {
+                amount = Double.valueOf(amountDoubleField.getText());
             }
             String category = categoryChoiceBox.getText();
             String sender = senderTextField.getText();
@@ -338,7 +286,7 @@ public class FxmlCommerceController implements Initializable {
         popupStage.setScene(scene);
 
         // Set the title of the Stage and show it
-        popupStage.setTitle("Add Income");
+        popupStage.setTitle("Add expense");
         popupStage.setResizable(false);
         popupStage.show();
     }
@@ -594,8 +542,8 @@ public class FxmlCommerceController implements Initializable {
                 });
                 break;
             }
-            Text text = new Text(calendarActivities.get(k).getClientName() + ", "
-                    + calendarActivities.get(k).getDate().toLocalTime());
+            Text text = new Text(calendarActivities.get(k).getActivity() + ", "
+                    + calendarActivities.get(k).getDate());
             calendarActivityBox.getChildren().add(text);
             text.setOnMouseClicked(mouseEvent -> {
                 //On Text clicked
@@ -693,7 +641,7 @@ public class FxmlCommerceController implements Initializable {
         popupStage.setScene(scene);
 
         // Set the title of the Stage and show it
-        popupStage.setTitle("Add Income");
+        popupStage.setTitle("Add activity");
         popupStage.setResizable(false);
         popupStage.show();
     }

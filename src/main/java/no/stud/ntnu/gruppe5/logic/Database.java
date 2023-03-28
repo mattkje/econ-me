@@ -7,6 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -189,5 +190,30 @@ public class Database {
             }
         }
 
+    }
+    public ArrayList<CalendarActivity> convertFiletoArrayListOfActivities() {
+        ArrayList<CalendarActivity> activityList = new ArrayList<CalendarActivity>();
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader(
+                            "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] fields = line.split(",");
+                CalendarActivity tempActivity =
+                        new CalendarActivity(LocalDate.parse(fields[0]), fields[1], fields[2]);
+                activityList.add(tempActivity);
+                // Reads next line of text from an input source
+                line = reader.readLine();
+            }
+
+            reader.close();
+        } catch (
+                IOException e) {
+            e.printStackTrace();
+
+        }
+        return activityList;
     }
 }

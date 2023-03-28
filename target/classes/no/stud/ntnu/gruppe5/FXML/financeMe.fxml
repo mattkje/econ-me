@@ -20,14 +20,91 @@
                             <left>
                                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                     <children>
-                                        <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-radius: 40px;" text="account">
+                                        <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;" text="Personal account:">
                                             <font>
                                                 <Font name="Segoe UI Semilight" size="17.0" />
                                             </font></Label>
-                                        <Label fx:id="accountInfo" layoutX="82.0" layoutY="219.0" prefHeight="245.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-radius: 40px;">
-                                            <font>
-                                                <Font name="Segoe UI Semilight" size="17.0" />
-                                            </font></Label>
+                                        <BorderPane fx:id="accountInfo" layoutX="82.0" layoutY="219.0" prefHeight="247.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;">
+                                 <center>
+                                    <VBox alignment="CENTER_LEFT" prefHeight="190.0" prefWidth="214.0" style="-fx-spacing: 6.5;" BorderPane.alignment="CENTER">
+                                       <children>
+                                          <Label />
+                                          <Label fx:id="event1" style="-fx-text-fill: red;" text="Lorem ipsum at 00:00 sample text" textFill="RED">
+                                             <font>
+                                                <Font name="Segoe UI Semilight" size="19.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="event2" text="An event starting 00:00 sample text" textFill="#5e5e5e">
+                                           <font>
+                                               <Font name="Segoe UI Semilight" size="19.0" />
+                                           </font>
+                                       </Label>
+                                          <Label fx:id="event3" text="Event at home sample text" textFill="#5e5e5e">
+                                              <font>
+                                                  <Font name="Segoe UI Semilight" size="19.0" />
+                                              </font>
+                                          </Label>
+                                          <Label fx:id="event4" text="Payment due sample text" textFill="#5e5e5e">
+                                              <font>
+                                                  <Font name="Segoe UI Semilight" size="19.0" />
+                                              </font>
+                                          </Label>
+                                          <Label fx:id="event5" text="Salary date sample text" textFill="#5e5e5e">
+                                              <font>
+                                                  <Font name="Segoe UI Semilight" size="19.0" />
+                                              </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </center>
+                                 <left>
+                                    <VBox alignment="CENTER_LEFT" prefHeight="168.0" prefWidth="108.0" style="-fx-spacing: 6.5;" BorderPane.alignment="CENTER">
+                                        <children>
+                                          <Label text="Coming up:">
+                                             <font>
+                                                <Font name="Segoe UI" size="18.0" />
+                                             </font>
+                                          </Label>
+                                            <Label fx:id="eventTime1" style="-fx-text-fill: red;" text="0000.00.00" textFill="RED">
+                                                <font>
+                                                    <Font name="Segoe UI Semilight" size="19.0" />
+                                                </font>
+                                            </Label>
+                                            <Label fx:id="eventTime2" text="0000.00.00" textFill="#5e5e5e">
+                                                <font>
+                                                    <Font name="Segoe UI Semilight" size="19.0" />
+                                                </font>
+                                            </Label>
+                                            <Label fx:id="eventTime3" prefHeight="38.0" prefWidth="102.0" text="0000.00.00" textFill="#5e5e5e">
+                                                <font>
+                                                    <Font name="Segoe UI Semilight" size="19.0" />
+                                                </font>
+                                            </Label>
+                                            <Label fx:id="eventTime4" text="0000.00.00" textFill="#5e5e5e">
+                                                <font>
+                                                    <Font name="Segoe UI Semilight" size="19.0" />
+                                                </font>
+                                            </Label>
+                                            <Label fx:id="eventTime5" text="0000.00.00" textFill="#5e5e5e">
+                                                <font>
+                                                    <Font name="Segoe UI Semilight" size="19.0" />
+                                                </font>
+                                            </Label>
+                                        </children>
+                                    </VBox>
+                                 </left>
+                                 <top>
+                                    <HBox prefHeight="34.0" prefWidth="383.0" BorderPane.alignment="CENTER">
+                                       <children>
+                                          <Label text="Month 00th 0000">
+                                             <font>
+                                                <Font name="Segoe UI Semibold" size="27.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                 </top>
+                                 </BorderPane>
                                         <Label layoutX="82.0" layoutY="87.0" text="Account:">
                                             <font>
                                                 <Font name="Segoe UI Semibold" size="34.0" />
@@ -352,7 +429,7 @@
                                                     </font>
                                                 </Label>
                                             </GridPane>
-                                                <Label prefHeight="21.0" prefWidth="54.0" text="Graph">
+                                                <Label prefHeight="21.0" prefWidth="54.0" text="Budget by month">
                                                     <font>
                                                         <Font name="Segoe UI Semibold" size="15.0" />
                                                     </font>

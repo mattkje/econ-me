@@ -1,13 +1,13 @@
 package no.stud.ntnu.gruppe5.ui;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
-import java.util.regex.Pattern;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -27,7 +27,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
@@ -68,6 +67,8 @@ public class FxmlFinanceController implements Initializable {
 
 
     private boolean isDarkTheme = false;
+    private ArrayList<CalendarActivity> newActivity;
+    private String activity;
 
     /**
      * Lets the user log out of the application.
@@ -130,36 +131,10 @@ public class FxmlFinanceController implements Initializable {
         gridPane.add(new Label("Description:"), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
-
-        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
-        UnaryOperator<TextFormatter.Change> filter = c -> {
-            String text = c.getControlNewText();
-            if (validEditingState.matcher(text).matches()) {
-                return c;
-            } else {
-                return null;
-            }
-        };
-        StringConverter<Double> converter = new StringConverter<Double>() {
-            @Override
-            public Double fromString(String s) {
-                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
-                    return 0.0;
-                } else {
-                    return Double.valueOf(s);
-                }
-            }
-
-            @Override
-            public String toString(Double d) {
-                return d.toString();
-            }
-        };
-        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
-        TextField amountTextField = new TextField();
-        amountTextField.setTextFormatter(textFormatter);
+        // Add a DoubleField for amount.
+        DoubleField amountDoubleField = new DoubleField();
         gridPane.add(new Label("Amount:"), 0, 3);
-        gridPane.add(amountTextField, 1, 3);
+        gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
@@ -182,8 +157,8 @@ public class FxmlFinanceController implements Initializable {
             LocalDate date = datePicker.getValue();
             System.out.println(date);
             String description = descriptionTextField.getText();
-            if (!amountTextField.getText().isEmpty()) {
-                amount = Double.valueOf(amountTextField.getText());
+            if (!amountDoubleField.getText().isEmpty()) {
+                amount = Double.valueOf(amountDoubleField.getText());
             }
             String category = comboBox.getValue();
             String sender = senderTextField.getText();
@@ -255,36 +230,10 @@ public class FxmlFinanceController implements Initializable {
         gridPane.add(new Label("Description:"), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
-
-        Pattern validEditingState = Pattern.compile("-?(([1-9][0-9]*)|0)?(\\.[0-9]*)?");
-        UnaryOperator<TextFormatter.Change> filter = c -> {
-            String text = c.getControlNewText();
-            if (validEditingState.matcher(text).matches()) {
-                return c;
-            } else {
-                return null;
-            }
-        };
-        StringConverter<Double> converter = new StringConverter<Double>() {
-            @Override
-            public Double fromString(String s) {
-                if (s.isEmpty() || "-".equals(s) || ".".equals(s) || "-.".equals(s)) {
-                    return 0.0;
-                } else {
-                    return Double.valueOf(s);
-                }
-            }
-
-            @Override
-            public String toString(Double d) {
-                return d.toString();
-            }
-        };
-        TextFormatter<Double> textFormatter = new TextFormatter<>(converter, 0.0, filter);
-        TextField amountTextField = new TextField();
-        amountTextField.setTextFormatter(textFormatter);
+        // Add a DoubleField for amount.
+        DoubleField amountDoubleField = new DoubleField();
         gridPane.add(new Label("Amount:"), 0, 3);
-        gridPane.add(amountTextField, 1, 3);
+        gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
@@ -307,8 +256,8 @@ public class FxmlFinanceController implements Initializable {
             LocalDate date = datePicker.getValue();
             System.out.println(date);
             String description = descriptionTextField.getText();
-            if (!amountTextField.getText().isEmpty()) {
-                amount = Double.valueOf(amountTextField.getText());
+            if (!amountDoubleField.getText().isEmpty()) {
+                amount = Double.valueOf(amountDoubleField.getText());
             }
             String category = comboBox.getValue();
             String sender = senderTextField.getText();
@@ -340,7 +289,7 @@ public class FxmlFinanceController implements Initializable {
         popupStage.setScene(scene);
 
         // Set the title of the Stage and show it
-        popupStage.setTitle("Add Income");
+        popupStage.setTitle("Add expense");
         popupStage.setResizable(false);
         popupStage.show();
     }
@@ -583,6 +532,7 @@ public class FxmlFinanceController implements Initializable {
         double spacingH = calendar.getHgap();
         double spacingV = calendar.getVgap();
 
+
         //List of activities for a given month
         Map<Integer, List<CalendarActivity>> calendarActivityMap =
                 getCalendarActivitiesMonth(dateFocus);
@@ -667,18 +617,30 @@ public class FxmlFinanceController implements Initializable {
                 });
                 break;
             }
-            Text text = new Text(calendarActivities.get(k).getClientName() + ", "
-                    + calendarActivities.get(k).getDate().toLocalTime());
-            calendarActivityBox.getChildren().add(text);
-            text.setOnMouseClicked(mouseEvent -> {
+            Text title = new Text(calendarActivities.get(k).getActivityTitle());
+            Text text = new Text(calendarActivities.get(k).getActivity());
+            calendarActivityBox.getChildren().addAll(title);
+            title.setOnMouseEntered(mouseEvent -> {
+                calendarActivityBox.setStyle("-fx-border-color: BLACK; -fx-border-radius: 5px");
+            });
+            title.setOnMouseExited(mouseEvent -> {
+                calendarActivityBox.setStyle("-fx-border-color: TRANSPARENT");
+            });
+
+            title.setOnMouseClicked(mouseEvent -> {
                 //On Text clicked
-                System.out.println(text.getText());
+                Alert alertDialog = new Alert(Alert.AlertType.INFORMATION);
+                alertDialog.setGraphic(null);
+
+                alertDialog.setTitle("This day");
+                alertDialog.setHeaderText(title.getText());
+                alertDialog.setContentText(text.getText());
+                Optional<ButtonType> respons = alertDialog.showAndWait();
             });
         }
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
-        calendarActivityBox.setMaxWidth(rectangleWidth * 0.8);
-        calendarActivityBox.setMaxHeight(rectangleHeight * 0.65);
-        calendarActivityBox.setStyle("-fx-background-color:GRAY");
+        calendarActivityBox.setMaxWidth(rectangleWidth / 2);
+        calendarActivityBox.setMaxHeight(rectangleHeight / 2);
         stackPane.getChildren().add(calendarActivityBox);
     }
 
@@ -703,11 +665,20 @@ public class FxmlFinanceController implements Initializable {
 
     private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
         List<CalendarActivity> calendarActivities = new ArrayList<>();
-        int year = dateFocus.getYear();
-        int month = dateFocus.getMonth().getValue();
+
+        Database activities = new Database("upcomingActivities");
+
+       calendarActivities =  activities.convertFiletoArrayListOfActivities();
 
         return createCalendarMap(calendarActivities);
+
+
+        //int year = dateFocus.getYear();
+        //int month = dateFocus.getMonth().getValue();
+        //int day = dateFocus.getDayOfWeek().getValue();
+
     }
+
 
     public void setBudget(ActionEvent actionEvent) {
         Database budgetDatabase = new Database("budget");
@@ -750,8 +721,9 @@ public class FxmlFinanceController implements Initializable {
 
         // Create a button to submit the form
         Button submitButton = new Button("Submit");
-        submitButton.setOnAction(monkey -> {
-            // Code for adding a new event
+        submitButton.setOnAction(event1 -> {
+            // put code here
+
         });
         // put code here gaydrian!!!
 
@@ -766,7 +738,7 @@ public class FxmlFinanceController implements Initializable {
         popupStage.setScene(scene);
 
         // Set the title of the Stage and show it
-        popupStage.setTitle("Add Income");
+        popupStage.setTitle("Add activity");
         popupStage.setResizable(false);
         popupStage.show();
     }

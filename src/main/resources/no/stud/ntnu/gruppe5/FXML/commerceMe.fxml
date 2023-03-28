@@ -504,15 +504,26 @@
                                  <Button mnemonicParsing="false" onAction="#addValueUpdate" text="Add value update" GridPane.columnIndex="2" GridPane.rowIndex="12" />
                                </GridPane>
                            </left>
+                           <center>
+                              <TableView prefHeight="475.0" prefWidth="128.0" BorderPane.alignment="CENTER">
+                                <columns>
+                                  <TableColumn prefWidth="63.0" text="Value" />
+                                  <TableColumn minWidth="8.0" prefWidth="60.0" text="Time" />
+                                </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </center>
                            <right>
-                              <AreaChart prefHeight="396.0" prefWidth="503.0" style="-fx-padding: 20;" BorderPane.alignment="CENTER">
+                              <LineChart prefHeight="475.0" prefWidth="311.0" BorderPane.alignment="CENTER">
                                 <xAxis>
                                   <CategoryAxis side="BOTTOM" />
                                 </xAxis>
                                 <yAxis>
-                                  <NumberAxis prefHeight="404.0" prefWidth="35.0" side="LEFT" />
+                                  <NumberAxis side="LEFT" />
                                 </yAxis>
-                              </AreaChart>
+                              </LineChart>
                            </right>
                                 </BorderPane>
                             </center></BorderPane>
