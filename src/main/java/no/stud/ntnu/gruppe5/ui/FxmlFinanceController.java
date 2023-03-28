@@ -139,10 +139,10 @@ public class FxmlFinanceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Work","Investments","Gifts");
+        comboBox.getItems().addAll("Work", "Investments", "Gifts");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(comboBox,1,4);
+        gridPane.add(comboBox, 1, 4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -197,8 +197,8 @@ public class FxmlFinanceController implements Initializable {
 
 
     /**
-     *  Allows the user to add an expense to their transactions.
-     *  Adds it to the observable list and the database.
+     * Allows the user to add an expense to their transactions.
+     * Adds it to the observable list and the database.
      *
      * @param event Clickable button
      * @throws IOException Excpetion
@@ -237,11 +237,11 @@ public class FxmlFinanceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Rent","Utilities","Food","Insurance"
-                , "Kindergarten","Personal care","Subscriptions","Luxuries","Savings","Other");
+        comboBox.getItems().addAll("Rent", "Utilities", "Food", "Insurance"
+                , "Kindergarten", "Personal care", "Subscriptions", "Luxuries", "Savings", "Other");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(comboBox,1,4);
+        gridPane.add(comboBox, 1, 4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -306,8 +306,6 @@ public class FxmlFinanceController implements Initializable {
             scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
         }
     }
-
-
 
 
     @FXML
@@ -386,6 +384,7 @@ public class FxmlFinanceController implements Initializable {
         today = ZonedDateTime.now();
         drawCalendar();
         populateEditBudgetGraph();
+        populateActivityNotification();
         CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
         xAxis.setTickLabelsVisible(false);
 
@@ -410,17 +409,17 @@ public class FxmlFinanceController implements Initializable {
             d.setText(budgetList.get(index));
             index++;
         }
-        List<TextField> textFieldList = Arrays.asList(lastRent,lastUtilities,lastFood,lastInsurance
-                , lastKindergarten, lastPersonal,lastSubscriptions
-                ,lastLuxury,lastSavings,lastOther);
+        List<TextField> textFieldList = Arrays.asList(lastRent, lastUtilities, lastFood, lastInsurance
+                , lastKindergarten, lastPersonal, lastSubscriptions
+                , lastLuxury, lastSavings, lastOther);
 
         index = 0;
-        for(TextField t: textFieldList) {
+        for (TextField t : textFieldList) {
             t.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getExpensesByCategory().get(index)));
             t.setDisable(true);
             index++;
         }
-        List<TextField> incomeList = Arrays.asList(work,investments,gifts);
+        List<TextField> incomeList = Arrays.asList(work, investments, gifts);
         index = 0;
         for (TextField f : incomeList) {
             f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
@@ -437,10 +436,10 @@ public class FxmlFinanceController implements Initializable {
 
         double yearlyAmount = 0.0;
         TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
-        for (int i = 0; i < 12; i++ ){
+        for (int i = 0; i < 12; i++) {
             // TODO: Endre 2023 til noe mer dynamisk
-            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i,2023);
-            for (Transaction t : monthlyList){
+            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, 2023);
+            for (Transaction t : monthlyList) {
                 yearlyAmount += t.getAmount();
             }
         }
@@ -468,7 +467,7 @@ public class FxmlFinanceController implements Initializable {
         for (LocalDate month : lastThreeMonths) {
             ArrayList<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
             TransactionList filteredTransactions = new TransactionList();
-            for (Transaction t : tl){
+            for (Transaction t : tl) {
                 filteredTransactions.addTransactions(t);
             }
             //System.out.println(filteredTransactions.getTransactionArrayList());
@@ -482,7 +481,7 @@ public class FxmlFinanceController implements Initializable {
 
             XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
             expensesSeries.setName(expensesCategory + " " + month.getMonth());
-            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + month.getMonth(), totalExpenses*-1));
+            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + month.getMonth(), totalExpenses * -1));
 
 
             XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
@@ -496,7 +495,7 @@ public class FxmlFinanceController implements Initializable {
 
 
     /**
-     *  Allows the user to search after transactions based on the description.
+     * Allows the user to search after transactions based on the description.
      *
      * @param event clickable button
      * @throws IOException Exception
@@ -537,7 +536,7 @@ public class FxmlFinanceController implements Initializable {
 
         //List of activities for a given month
         Map<Integer, List<CalendarActivity>> calendarActivityMap =
-                getCalendarActivitiesMonth(dateFocus);
+                getCalendarActivitiesMonth();
 
         int monthMaxDate = dateFocus.getMonth().maxLength();
         //Check for leap year
@@ -563,7 +562,6 @@ public class FxmlFinanceController implements Initializable {
                 stackPane.getChildren().add(rectangle);
 
 
-
                 int calculatedDate = (j + 1) + (7 * i);
                 if (calculatedDate > dateOffset) {
                     int currentDate = calculatedDate - dateOffset;
@@ -572,7 +570,7 @@ public class FxmlFinanceController implements Initializable {
                         date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
                         date.setId("calendarText");
                         //double textTranslationY = -(rectangleHeight / 2) * 0.75;
-                      //  date.setTranslateY(textTranslationY);
+                        //  date.setTranslateY(textTranslationY);
                         //stackPane.getChildren().add(date);
 
                         HBox dateBox = new HBox();
@@ -591,6 +589,7 @@ public class FxmlFinanceController implements Initializable {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
                                     stackPane);
                         }
+
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
                             && today.getDayOfMonth() == currentDate) {
@@ -603,9 +602,49 @@ public class FxmlFinanceController implements Initializable {
     }
 
 
+    @FXML
+    private TableView<CalendarActivity> upcomingActivityBox;
+    @FXML
+    private Label todaysDate;
+
+    public void populateActivityNotification() {
+        Database database = new Database("upcomingActivities");
+        ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
+        LocalDate currentDate = LocalDate.now();
+        LocalDate[] lastThreeMonths = new LocalDate[3];
+        for (int i = 0; i < 3; i++) {
+            lastThreeMonths[i] = currentDate.minusMonths(i);
+        }
+        TableColumn<CalendarActivity, LocalDate> dateCol = new TableColumn<>("Coming up:");
+        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
+        dateCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold ");
+
+        // create a column for the activity date
+        TableColumn<CalendarActivity, String> titleCol = new TableColumn<>("");
+        titleCol.setCellValueFactory(new PropertyValueFactory<>("activityTitle"));
+        titleCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold ");
+
+        TableColumn<CalendarActivity, String> textCol = new TableColumn<>("");
+        textCol.setCellValueFactory(new PropertyValueFactory<>("activity"));
+        textCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold");
+
+        // add the columns to the table view
+        upcomingActivityBox.getColumns().addAll(dateCol, titleCol, textCol);
+        upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold ");
+
+        // add the data to the table view
+        upcomingActivityBox.setItems(FXCollections.observableArrayList(calendarActivityArrayList));
 
 
-    private void createCalendarActivity(List<CalendarActivity> calendarActivities,
+        LocalDate today = LocalDate.now();
+        todaysDate.setText(String.valueOf(today));
+
+    }
+
+
+
+
+        private void createCalendarActivity(List<CalendarActivity> calendarActivities,
                                         double rectangleHeight, double rectangleWidth,
                                         StackPane stackPane) {
         VBox calendarActivityBox = new VBox();
@@ -621,7 +660,9 @@ public class FxmlFinanceController implements Initializable {
             }
             Text title = new Text(calendarActivities.get(k).getActivityTitle());
             Text text = new Text(calendarActivities.get(k).getActivity());
-            calendarActivityBox.getChildren().addAll(title);
+            calendarActivityBox.getChildren().add(title);
+            //upcomingActivityBox.getChildren().add(title);
+
             title.setOnMouseEntered(mouseEvent -> {
                 title.setFill(Color.DARKCYAN);
             });
@@ -665,12 +706,12 @@ public class FxmlFinanceController implements Initializable {
         return calendarActivityMap;
     }
 
-    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
+    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth() {
         List<CalendarActivity> calendarActivities = new ArrayList<>();
 
         Database activities = new Database("upcomingActivities");
 
-       calendarActivities =  activities.convertFiletoArrayListOfActivities();
+        calendarActivities = activities.convertFiletoArrayListOfActivities();
 
         return createCalendarMap(calendarActivities);
 
@@ -682,9 +723,10 @@ public class FxmlFinanceController implements Initializable {
     }
 
 
+
     public void setBudget(ActionEvent actionEvent) {
         Database budgetDatabase = new Database("budget");
-        List<DoubleField> fieldList = Arrays.asList(rent,utilities,food,insurance,kindergarten,personal,subscriptions,luxury,savings,other);
+        List<DoubleField> fieldList = Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions, luxury, savings, other);
         int index = 0;
         ArrayList<String> stringArrayList = new ArrayList<String>();
 
@@ -762,5 +804,4 @@ public class FxmlFinanceController implements Initializable {
         popupStage.setResizable(false);
         popupStage.show();
     }
-
 }
