@@ -35,6 +35,7 @@ import no.stud.ntnu.gruppe5.logic.Transaction;
 import no.stud.ntnu.gruppe5.logic.TransactionList;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.chart.CategoryAxis;
 
 
 /**
@@ -386,6 +387,8 @@ public class FxmlFinanceController implements Initializable {
         today = ZonedDateTime.now();
         drawCalendar();
         populateEditBudgetGraph();
+        CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
+        xAxis.setTickLabelsVisible(false);
 
         Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
