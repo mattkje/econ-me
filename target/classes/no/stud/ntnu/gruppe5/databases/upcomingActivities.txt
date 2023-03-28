@@ -1,10 +1,11 @@
 2023-03-20, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-21, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-22, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-23, Payment due, Lorem ipsum ddsdkbfksbfjldff
-2023-03-28, cancel hakoe, Lorem ipsum dkbfksbfjldff
-2023-03-24, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-25, Payment due, Lorem ipsum dkbfksbfsdsdjldff1
+2023-03-21, Dance club, Lorem ipsum dkbfksbfjldff
+2023-03-22, Hangout w. fr., Lorem ipsum dkbfksbfjldff
+2023-03-23, Payment due, Rent apartment 8500 kr.
+2023-03-28, My birthday, Lorem ipsum dkbfksbfjldff
+2023-03-28, Dinner party, Lorem ipsum dkbfksbfsdsdjldff1
 2023-03-27, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-29, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-30, Payment due, Lorem ipsum dkbfksbfjldff
+2023-03-29, Work meeting, Lorem ipsum dkbfksbfjldff
+2023-03-30, Payment due, Insurance car 921 kr. Gjensidige.
+2023-03-24,Boobday,sdfnkagdoJOAMDOFPA
+2023-03-23,Buttday,fafadaefefqef

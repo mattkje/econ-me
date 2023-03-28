@@ -417,10 +417,10 @@
                                                 <Label text="Work:" GridPane.rowIndex="1" />
                                                 <TextField fx:id="work" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                                <Label text="Food:" GridPane.rowIndex="2" />
+                                                <Label text="Investments:" GridPane.rowIndex="2" />
                                                 <TextField fx:id="investments" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                                <Label text="Clothes:" GridPane.rowIndex="3" />
+                                                <Label text="Gifts:" GridPane.rowIndex="3" />
                                                 <TextField fx:id="gifts" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Last months incomes" GridPane.columnIndex="1">

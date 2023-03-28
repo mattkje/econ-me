@@ -623,10 +623,10 @@ public class FxmlFinanceController implements Initializable {
             Text text = new Text(calendarActivities.get(k).getActivity());
             calendarActivityBox.getChildren().addAll(title);
             title.setOnMouseEntered(mouseEvent -> {
-                calendarActivityBox.setStyle("-fx-border-color: BLACK; -fx-border-radius: 5px");
+                title.setFill(Color.DARKCYAN);
             });
             title.setOnMouseExited(mouseEvent -> {
-                calendarActivityBox.setStyle("-fx-border-color: TRANSPARENT");
+                title.setFill(Color.BLACK);
             });
 
             title.setOnMouseClicked(mouseEvent -> {
@@ -694,6 +694,10 @@ public class FxmlFinanceController implements Initializable {
         budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
 
+    private TextField activityText;
+
+    private TextField activityTitle;
+
     public void addActivity(ActionEvent event) throws IOException {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
@@ -715,19 +719,33 @@ public class FxmlFinanceController implements Initializable {
         gridPane.add(new Label("Date:"), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
-        // Add a TextField for description
-        TextField descriptionTextField = new TextField();
-        descriptionTextField.setPromptText("Description");
+        TextField titleTextField = new TextField();
+        titleTextField.setPromptText("Description");
         gridPane.add(new Label("Description:"), 0, 2);
-        gridPane.add(descriptionTextField, 1, 2);
+        gridPane.add(titleTextField, 1, 2);
+
+        // Add a TextField for description
+        TextField textTextfield = new TextField();
+        textTextfield.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 3);
+        gridPane.add(textTextfield, 1, 3);
 
         // Create a button to submit the form
         Button submitButton = new Button("Submit");
         submitButton.setOnAction(event1 -> {
-            // put code here
+            LocalDate date = datePicker.getValue();
+            String activityTitle = titleTextField.getText();
+            String activityText = textTextfield.getText();
 
+            if (date == null || activityTitle.isEmpty() || activityText.isEmpty()) {
+                errorMessage.setText("All fields must be filled");
+            } else {
+                CalendarActivity calendarActivity1 = new CalendarActivity(date, activityTitle, activityText);
+                Database database = new Database("upcomingActivities");
+                database.writeActivityToFile(calendarActivity1);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
         });
-        // put code here gaydrian!!!
 
         // Add the button to the GridPane
         gridPane.add(submitButton, 1, 6);

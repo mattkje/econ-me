@@ -216,4 +216,88 @@ public class Database {
         }
         return activityList;
     }
+
+    public void writeActivityToFile(CalendarActivity calendarActivity) {
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter =
+                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                            true);
+            // Writes the object as a string using toDatabaseFormat()
+            fileWriter.write(calendarActivity.getDate()+"," +calendarActivity.getActivityTitle()+","+calendarActivity.getActivity());
+            // Jumps to next line
+            fileWriter.write("\n");
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        } finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if (fileWriter != null) {
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void writeFinancialHealthToFile(FinancialHealth financialHealth) {
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter =
+                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                            true);
+            // Writes the object as a string using toDatabaseFormat()
+            fileWriter.write(financialHealth.toDatabaseFormat());
+            // Jumps to next line
+            fileWriter.write("\n");
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        } finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if (fileWriter != null) {
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public List<FinancialHealth> readFinancialHealthFromFile() {
+        List<FinancialHealth> financialHealthList = new ArrayList<>();
+        BufferedReader bufferedReader = null;
+        try {
+            // Sets file location
+            bufferedReader = new BufferedReader(new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            String line = bufferedReader.readLine();
+            while (line != null) {
+                // Converts the line read from the file to a FinancialHealth object
+                FinancialHealth financialHealth = FinancialHealth.fromDatabaseFormat(line);
+                // Adds the FinancialHealth object to the list
+                financialHealthList.add(financialHealth);
+                line = bufferedReader.readLine();
+            }
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        } finally {
+            try {
+                // Closes the reader
+                if (bufferedReader != null) {
+                    bufferedReader.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return financialHealthList;
+    }
 }

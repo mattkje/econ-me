@@ -1,8 +1,6 @@
 
 Å
 Q.idea/sonarlint/securityhotspotstore/6/d/6d75c59bc769bbaabc7565a7ee981a06ad24b104,3\1\31790c6e9f1efc2319b621344b1eee33eb1a528a
-e
-5src/main/java/no/stud/ntnu/gruppe5/logic/Balance.java,b\7\b7ea035198ccbd868ce4b9f75f958f862cfb4872
 w
 G.idea/sonarlint/issuestore/3/1/31790c6e9f1efc2319b621344b1eee33eb1a528a,b\b\bb2e83fc07b6107fa1792ea16b1f0215c44cdda0
 Å
