@@ -18,13 +18,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -138,10 +132,11 @@ public class FxmlCommerceController implements Initializable {
         gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
-        TextField categoryChoiceBox = new TextField();
-        categoryChoiceBox.setPromptText("Category");
+        ComboBox<String> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll("Work","Investments","Gifts");
+        comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(categoryChoiceBox, 1, 4);
+        gridPane.add(comboBox,1,4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -159,7 +154,7 @@ public class FxmlCommerceController implements Initializable {
             if (!amountDoubleField.getText().isEmpty()) {
                 amount = Double.valueOf(amountDoubleField.getText());
             }
-            String category = categoryChoiceBox.getText();
+            String category = comboBox.getValue();
             String sender = senderTextField.getText();
 
             if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
@@ -171,7 +166,7 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, true);
-                Database database = new Database("personalTransactions");
+                Database database = new Database("commerceTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
@@ -235,10 +230,12 @@ public class FxmlCommerceController implements Initializable {
         gridPane.add(amountDoubleField, 1, 3);
 
         // Add a ChoiceBox for category
-        TextField categoryChoiceBox = new TextField();
-        categoryChoiceBox.setPromptText("Category");
+        ComboBox<String> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll("Rent","Utilities","Insurance"
+                , "Gifts","Subscriptions","Wages","Savings","Other");
+        comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(categoryChoiceBox, 1, 4);
+        gridPane.add(comboBox,1,4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -256,7 +253,7 @@ public class FxmlCommerceController implements Initializable {
             if (!amountDoubleField.getText().isEmpty()) {
                 amount = Double.valueOf(amountDoubleField.getText());
             }
-            String category = categoryChoiceBox.getText();
+            String category = comboBox.getValue();
             String sender = senderTextField.getText();
 
             if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
@@ -268,7 +265,7 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, false);
-                Database database = new Database("personalTransactions");
+                Database database = new Database("commerceTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
@@ -395,7 +392,7 @@ public class FxmlCommerceController implements Initializable {
         today = ZonedDateTime.now();
         drawCalendar();
 
-        Database database = new Database("personalTransactions");
+        Database database = new Database("commerceTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
 
         this.observableList = FXCollections.observableArrayList();
@@ -403,7 +400,7 @@ public class FxmlCommerceController implements Initializable {
                 database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         System.out.println(observableList);
         transaction.setItems(observableList);
-
+        transaction.getSortOrder().add(date);
         // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
 
         Database budgetDatabase = new Database("budget");

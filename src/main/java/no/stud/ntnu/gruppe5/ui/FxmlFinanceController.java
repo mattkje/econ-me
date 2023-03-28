@@ -139,8 +139,7 @@ public class FxmlFinanceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Rent","Utilities","Food","Insurance"
-                , "Kindergarten","Personal care","Subscriptions","Luxuries","Savings","Other");
+        comboBox.getItems().addAll("Work","Investments","Gifts");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
         gridPane.add(comboBox,1,4);
