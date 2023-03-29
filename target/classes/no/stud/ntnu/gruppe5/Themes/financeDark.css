@@ -223,3 +223,29 @@
 .table-view > .virtual-flow > .scroll-bar > .decrement-button {
     -fx-opacity: 0;
 }
+
+#moreActivities {
+    -fx-text-fill: white;
+}
+#dateCol{
+    -fx-background-color: #5e5e5e;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+#textCol{
+    -fx-background-color: #5e5e5e;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+#titleCol{
+    -fx-background-color: #5e5e5e;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+

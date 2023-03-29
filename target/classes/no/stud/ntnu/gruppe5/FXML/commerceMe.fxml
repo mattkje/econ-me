@@ -227,17 +227,17 @@
                                                 <Label text="Utilities:" GridPane.rowIndex="2" />
                                                 <DoubleField fx:id="utilities" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                                <Label text="Food:" GridPane.rowIndex="3" />
-                                                <DoubleField fx:id="food" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <Label text="Payments:" GridPane.rowIndex="3" />
+                                                <DoubleField fx:id="payments" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Insurance:" GridPane.rowIndex="4" />
                                                 <DoubleField fx:id="insurance" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                                <Label text="Kindergarten:" GridPane.rowIndex="5" />
-                                                <DoubleField fx:id="kindergarten" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                <Label text="Employee:" GridPane.rowIndex="5" />
+                                                <DoubleField fx:id="employee" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-                                                <Label text="Personal:" GridPane.rowIndex="6" />
-                                                <DoubleField fx:id="personal" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                                <Label text="Inventory:" GridPane.rowIndex="6" />
+                                                <DoubleField fx:id="inventory" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                                                 <Label text="Subscriptions:" GridPane.rowIndex="7" />
                                                 <DoubleField fx:id="subscriptions" GridPane.columnIndex="1" GridPane.rowIndex="7" />

@@ -243,9 +243,23 @@
     -fx-opacity: 0;
 }
 
-#upcomingActivityBox{
-    -fx-background-color: transparent;
+#dateCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
 }
-#upcomingActivityBox.column-header-background{
-    -fx-background-color: transparent;
+
+#textCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+#titleCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
 }

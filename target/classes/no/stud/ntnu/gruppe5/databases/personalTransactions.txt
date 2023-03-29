@@ -10,4 +10,4 @@
 2023-02-02,Husleie,6000.0,rent,Johan Hagen,false
 2023-01-02,Husleie,6000.0,rent,Johan Hagen,false
 2023-04-03,sd,2304030.0,Rent,qwd,true
-2023-03-17,Håkons bluse,1120.9,Personal care,HM,true
+2023-03-17,Haakons bluse,1120.9,Personal care,HM,true
