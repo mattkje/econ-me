@@ -133,7 +133,7 @@ public class FxmlCommerceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Work","Investments","Gifts");
+        comboBox.getItems().addAll("Savings","Revenue");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
         gridPane.add(comboBox,1,4);
@@ -232,7 +232,7 @@ public class FxmlCommerceController implements Initializable {
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
         comboBox.getItems().addAll("Rent","Utilities","Insurance"
-                , "Gifts","Subscriptions","Wages","Savings","Other");
+                , "Payments","Inventory","Subscriptions","Employees","Savings","Other");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
         gridPane.add(comboBox,1,4);
@@ -365,13 +365,13 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private DoubleField utilities;
     @FXML
-    private DoubleField food;
+    private DoubleField payments;
     @FXML
     private DoubleField insurance;
     @FXML
-    private DoubleField kindergarten;
+    private DoubleField employee;
     @FXML
-    private DoubleField personal;
+    private DoubleField inventory;
     @FXML
     private DoubleField subscriptions;
     @FXML
@@ -380,6 +380,50 @@ public class FxmlCommerceController implements Initializable {
     private DoubleField savings;
     @FXML
     private DoubleField other;
+    @FXML
+    private TextField lastRent;
+    @FXML
+    private TextField lastUtilities;
+    @FXML
+    private TextField lastPayments;
+    @FXML
+    private TextField lastInsurance;
+    @FXML
+    private TextField lastEmployee;
+    @FXML
+    private TextField lastInventory;
+    @FXML
+    private TextField lastSubscriptions;
+    @FXML
+    private TextField lastLuxury;
+    @FXML
+    private TextField lastSavings;
+    @FXML
+    private TextField lastOther;
+    @FXML
+    private TextField Rent;
+    @FXML
+    private TextField Utilities;
+    @FXML
+    private TextField Payments;
+    @FXML
+    private TextField Insurance;
+    @FXML
+    private TextField Employee;
+    @FXML
+    private TextField Inventory;
+    @FXML
+    private TextField Subscriptions;
+    @FXML
+    private TextField Luxury;
+    @FXML
+    private TextField Savings;
+    @FXML
+    private TextField Other;
+    @FXML
+    private Label savingsMonth;
+    @FXML
+    private Label savingsYear;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -406,7 +450,7 @@ public class FxmlCommerceController implements Initializable {
         Database budgetDatabase = new Database("budget");
         ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
         List<DoubleField> fieldList =
-                Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
+                Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions,
                         luxury, savings, other);
         int index = 0;
         for (DoubleField d : fieldList) {
