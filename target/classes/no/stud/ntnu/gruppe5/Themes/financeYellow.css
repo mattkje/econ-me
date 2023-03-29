@@ -169,6 +169,8 @@
     -fx-fill: BLACK;
 }
 
+
+
 /* Optional: Set a default font for the entire application */
 .root {
     -fx-font-family: Rajdhani;
@@ -239,4 +241,11 @@
 .table-view > .virtual-flow > .scroll-bar > .increment-button,
 .table-view > .virtual-flow > .scroll-bar > .decrement-button {
     -fx-opacity: 0;
+}
+
+#upcomingActivityBox{
+    -fx-background-color: transparent;
+}
+#upcomingActivityBox.column-header-background{
+    -fx-background-color: transparent;
 }

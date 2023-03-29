@@ -246,3 +246,43 @@
 .table-view > .virtual-flow > .scroll-bar > .decrement-button {
     -fx-opacity: 0;
 }
+
+#upcomingActivityBox{
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-opacity: 1;
+}
+
+#upcomingActivityBox .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-opacity: 1;
+}
+
+#upcomingActivityBox .table-row-cell:selected {
+    -fx-background-color: transparent;
+}
+
+#upcomingActivityBox .table-view {
+    -fx-background-color: transparent;
+}
+
+#upcomingActivityBox .table-view .column-header-background {
+    -fx-background-color: transparent;
+}
+
+#upcomingActivityBox .table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+#upcomingActivityBox .table-view .column-header .label {
+    -fx-opacity: 1;
+}
+
+#upcomingActivityBox .table-view:focused .table-row-cell:filled:selected {
+    -fx-background-color: -fx-focus-color;
+}
+
+#upcomingActivityBox .table-view:focused .table-row-cell:selected .table-cell {
+    -fx-text-fill: -fx-selection-bar-text;
+}
