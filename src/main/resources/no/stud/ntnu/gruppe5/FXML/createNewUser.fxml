@@ -7,7 +7,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlLoginController">
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlLoginController">
    <children>
       <ImageView fitHeight="441.0" fitWidth="630.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -37,7 +37,7 @@
          <font>
             <Font name="Inter Semi Bold" size="13.0" />
          </font></Button>
-      <Text fill="#282828" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1">
+      <Text fill="#282828" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Preview v1">
          <font>
             <Font size="9.0" />
          </font>

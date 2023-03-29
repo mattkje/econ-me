@@ -13,8 +13,6 @@ Q.idea/sonarlint/securityhotspotstore/f/8/f8f6731cf9cf26ae6c6c39fa57e5b37bffe378
 Q.idea/sonarlint/securityhotspotstore/7/2/72c48c8673adadda830c3922f7e9850cee6f73fd,b\f\bf071fc71317c58220dde3d658aef75d2207002f
 h
 8src/main/java/no/stud/ntnu/gruppe5/ui/MainGraphTest.java,7\2\7247ecf5be19b5ee01f61c792d15aafe4081968f
-q
-Asrc/main/java/no/stud/ntnu/gruppe5/ui/FxmlSettingsController.java,e\4\e423e61ab295ae2be21556ebd6cc189e6708cc06
 Å
 Q.idea/sonarlint/securityhotspotstore/4/0/40624cf24036c4078d409f3206a1f1e147e8db52,6\0\607875d7e6255b7df93fb03682c181e7d45e07f8
 Å

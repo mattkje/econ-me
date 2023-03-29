@@ -583,7 +583,7 @@ public class FxmlCommerceController implements Initializable {
 
     public void setBudget(ActionEvent actionEvent) {
         Database budgetDatabase = new Database("budget");
-        List<DoubleField> fieldList = Arrays.asList(rent,utilities,food,insurance,kindergarten,personal,subscriptions,luxury,savings,other);
+        List<DoubleField> fieldList = Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions, luxury, savings, other);
         int index = 0;
         ArrayList<String> stringArrayList = new ArrayList<String>();
 

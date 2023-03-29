@@ -1,13 +1,11 @@
-2023-03-20, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-21, Dance club, Lorem ipsum dkbfksbfjldff
-2023-03-22, Hangout w. fr., Lorem ipsum dkbfksbfjldff
+2023-03-20, Payment due, You have an incoming payment for your car
+2023-04-21, Dance club, Lisa invited you to the dance club. REMEMEBER!
+2023-05-22, Hangout w. fr., Jake and Roger.
 2023-03-23, Payment due, Rent apartment 8500 kr.
-2023-03-28, My birthday, Lorem ipsum dkbfksbfjldff
-2023-03-28, Dinner party, Lorem ipsum dkbfksbfsdsdjldff1
-2023-03-27, Payment due, Lorem ipsum dkbfksbfjldff
-2023-03-29, Work meeting, Lorem ipsum dkbfksbfjldff
-2023-03-30, Payment due, Insurance car 921 kr. Gjensidige.
-2023-03-24,Boobday,sdfnkagdoJOAMDOFPA
-2023-03-23,Buttday,fafadaefefqef
-2023-03-31,National ,rge
-2023-03-25,This was today,This was today today. but today will not be today tomorrow
+2023-06-28, Partner birthday, Can not forget!
+2023-07-28, Dinner party, At home.
+2023-08-27, Payment due, New laptop paydown.
+2023-09-29, Work meeting, Discuss finance.
+2023-10-30, Payment due, Insurance car 921 kr. Gjensidige.
+2023-11-24, Anniversary, At my apartment.
+2023-12-31, Waffle Day, International Waffle eating day.

@@ -15,6 +15,7 @@ import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.fxml.LoadException;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -509,19 +510,6 @@ public class FxmlFinanceController implements Initializable {
         transaction.setItems(filteredList);
     }
 
-    @FXML
-    void backOneMonth(ActionEvent event) {
-        dateFocus = dateFocus.minusMonths(1);
-        calendar.getChildren().clear();
-        drawCalendar();
-    }
-
-    @FXML
-    void forwardOneMonth(ActionEvent event) {
-        dateFocus = dateFocus.plusMonths(1);
-        calendar.getChildren().clear();
-        drawCalendar();
-    }
 
     private void drawCalendar() {
         year.setText(String.valueOf(dateFocus.getYear()));
@@ -571,7 +559,7 @@ public class FxmlFinanceController implements Initializable {
                         date.setId("calendarText");
                         //double textTranslationY = -(rectangleHeight / 2) * 0.75;
                         //  date.setTranslateY(textTranslationY);
-                        //stackPane.getChildren().add(date);
+                        stackPane.getChildren().add(date);
 
                         HBox dateBox = new HBox();
                         dateBox.setAlignment(Pos.BOTTOM_RIGHT);
@@ -583,7 +571,7 @@ public class FxmlFinanceController implements Initializable {
                         dateBox.getChildren().add(date);
                         stackPane.getChildren().add(dateBox);
 
-
+                        System.out.println(currentDate);
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
                         if (calendarActivities != null) {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
@@ -617,20 +605,20 @@ public class FxmlFinanceController implements Initializable {
         }
         TableColumn<CalendarActivity, LocalDate> dateCol = new TableColumn<>("Coming up:");
         dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
-        dateCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold ");
+        dateCol.setId("dateCol");
 
         // create a column for the activity date
         TableColumn<CalendarActivity, String> titleCol = new TableColumn<>("");
         titleCol.setCellValueFactory(new PropertyValueFactory<>("activityTitle"));
-        titleCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold ");
+        titleCol.setId("titleCol");
 
         TableColumn<CalendarActivity, String> textCol = new TableColumn<>("");
         textCol.setCellValueFactory(new PropertyValueFactory<>("activity"));
-        textCol.setStyle("-fx-background-color: #D6D6D6; -fx-border-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold");
+        textCol.setId("textCol");
 
         // add the columns to the table view
         upcomingActivityBox.getColumns().addAll(dateCol, titleCol, textCol);
-        upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold ");
+        upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold");
 
         // add the data to the table view
         upcomingActivityBox.setItems(FXCollections.observableArrayList(calendarActivityArrayList));
@@ -651,6 +639,7 @@ public class FxmlFinanceController implements Initializable {
         for (int k = 0; k < calendarActivities.size(); k++) {
             if (k >= 2) {
                 Text moreActivities = new Text("...");
+                moreActivities.setId("moreActivities");
                 calendarActivityBox.getChildren().add(moreActivities);
                 moreActivities.setOnMouseClicked(mouseEvent -> {
                     //On ... click print all activities for given date
@@ -714,11 +703,6 @@ public class FxmlFinanceController implements Initializable {
         calendarActivities = activities.convertFiletoArrayListOfActivities();
 
         return createCalendarMap(calendarActivities);
-
-
-        //int year = dateFocus.getYear();
-        //int month = dateFocus.getMonth().getValue();
-        //int day = dateFocus.getDayOfWeek().getValue();
 
     }
 

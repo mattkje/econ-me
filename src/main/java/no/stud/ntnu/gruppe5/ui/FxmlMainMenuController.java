@@ -12,10 +12,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import no.stud.ntnu.gruppe5.Main;
@@ -130,8 +135,12 @@ public class FxmlMainMenuController implements Initializable {
         borderPane.setPadding(new Insets(10));
 
         Text version = new Text();
-        version.setText("Version: Alpha 1 \n By: Gruppe 5");
+        version.setText("Version: Preview v1 \n \n Created by:");
+        version.setTextAlignment(TextAlignment.CENTER);
+        version.setFont(Font.font("Segue UI", 25));
+        ImageView logo = new ImageView("/no/stud/ntnu/gruppe5/Media/gruppe5.png");
         borderPane.setCenter(version);
+        borderPane.setBottom(logo);
 
         // Create a new Scene with the GridPane as the root node
         Scene scene = new Scene(borderPane);
@@ -178,6 +187,24 @@ public class FxmlMainMenuController implements Initializable {
         Main m = new Main();
         m.reset();
         m.changeCommerce(new Stage());
+    }
+
+    public void underDev(ActionEvent event) throws IOException {
+        BorderPane borderPane = new BorderPane();
+        borderPane.setPrefSize(300, 300);
+        borderPane.setPadding(new Insets(10));
+
+        Alert alertDialog = new Alert(Alert.AlertType.INFORMATION);
+        ImageView logo = new ImageView("/no/stud/ntnu/gruppe5/Media/building.png");
+        logo.setFitWidth(150);
+        logo.setFitHeight(150);
+        alertDialog.setTitle("Commerce&Me");
+        alertDialog.setHeaderText("Commerce&Me is still under development \n Please check again later.");
+        alertDialog.setGraphic(logo);
+
+
+        alertDialog.show();
+
     }
 
 }

@@ -1,0 +1,17 @@
+
+‡
+java:S1192'"eDefine a constant instead of duplicating this literal "/no/stud/ntnu/gruppe5/Media/icon.png" 5 times.(Ìè·Žüÿÿÿÿ8éÿ·çñ0
+†
+java:S1192"iDefine a constant instead of duplicating this literal "/no/stud/ntnu/gruppe5/Themes/finance.css" 3 times.(É²Í™8ì¶Õ—ò0
+d
+java:S12263"BIntroduce a new variable instead of reusing the parameter "stage".(í©‚èÿÿÿÿÿ8ëÿ·çñ0
+d
+java:S1226@"BIntroduce a new variable instead of reusing the parameter "stage".(í©‚èÿÿÿÿÿ8ëÿ·çñ0
+d
+java:S1226X"BIntroduce a new variable instead of reusing the parameter "stage".(í©‚èÿÿÿÿÿ8ö¶Õ—ò0
+^
+java:S1075"ARefactor your code to get this URI from a customizable parameter.(É²Í™8•ñÃçñ0
+X
+java:S2696!"6Make the enclosing method "static" or remove this set.(Üú÷ôùÿÿÿÿ8ùÿ·çñ0
+[
+java:S18543"9Remove this useless assignment to local variable "stage".(í©‚èÿÿÿÿÿ8‰€¸çñ0

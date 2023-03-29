@@ -9,7 +9,7 @@
 <?import javafx.scene.text.*?>
 
 <AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
-   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Alpha 1" />
+   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Preview v1" />
    <ImageView fx:id="menuBG1" fitHeight="726.0" fitWidth="669.0" layoutX="24.0" pickOnBounds="true" preserveRatio="true">
       <image>
          <Image url="@../Media/mainMenu1.png" />
@@ -33,6 +33,7 @@
                   </effect>
                </ImageView>
                <HBox prefHeight="57.0" prefWidth="51.0" HBox.hgrow="ALWAYS" />
+               <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="33.0" prefWidth="39.0" style="-fx-background-radius: 30px;" text="DEV" />
                <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-color: transparent;">
                   <cursor>
                      <Cursor fx:constant="HAND" />
@@ -87,13 +88,18 @@
    </BorderPane>
    <Pane layoutX="60.0" layoutY="487.0" prefHeight="71.0" prefWidth="325.0" style="-fx-background-color: #f6f6f6; -fx-background-radius: 20px;">
       <children>
-         <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="46.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
+         <ImageView fitHeight="26.0" fitWidth="208.0" layoutX="84.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true" style="-fx-opacity: 0.1;">
             <image>
                <Image url="@../Media/CommerceMe.png" />
             </image>
             <effect>
                <ColorAdjust brightness="-1.0" />
             </effect>
+         </ImageView>
+         <ImageView fitHeight="64.0" fitWidth="61.0" layoutX="18.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../Media/building.png" />
+            </image>
          </ImageView>
       </children>
       <effect>
@@ -104,7 +110,7 @@
          </DropShadow>
       </effect>
    </Pane>
-   <Pane layoutX="60.0" layoutY="275.0" prefHeight="71.0" prefWidth="313.0" style="-fx-background-color: #f6f6f6; -fx-background-radius: 20px;">
+   <Pane layoutX="60.0" layoutY="239.0" prefHeight="71.0" prefWidth="313.0" style="-fx-background-color: #f6f6f6; -fx-background-radius: 20px;">
       <children>
          <ImageView fitHeight="26.0" fitWidth="199.0" layoutX="64.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
             <image>
@@ -123,47 +129,7 @@
          </DropShadow>
       </effect>
    </Pane>
-   <Label alignment="CENTER" layoutX="60.0" layoutY="93.0" prefHeight="71.0" prefWidth="291.0" style="-fx-padding: 20; -fx-background-radius: 20px; -fx-background-color: #f6f6f6;" text="Select Edition:" textAlignment="CENTER">
-      <font>
-         <Font name="Corbel Bold" size="26.0" />
-      </font>
-      <effect>
-         <DropShadow height="0.0" offsetY="5.0" radius="0.0" width="0.0">
-            <color>
-               <Color red="0.7764706015586853" green="0.7764706015586853" blue="0.7764706015586853" />
-            </color>
-         </DropShadow>
-      </effect>
-   </Label>
-   <Button fx:id="financeMe" layoutX="351.0" layoutY="216.0" mnemonicParsing="false" onAction="#financeMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-cursor: HAND; -fx-padding: 0 0 0 20;">
-      <graphic>
-         <AnchorPane prefHeight="129.0" prefWidth="164.0">
-            <children>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../Media/wallet4.png" />
-                  </image>
-               </ImageView>
-               <ImageView fx:id="money2" fitHeight="150.0" fitWidth="200.0" layoutX="5.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../Media/wallet3.png" />
-                  </image>
-               </ImageView>
-               <ImageView fx:id="money1" fitHeight="150.0" fitWidth="200.0" layoutX="11.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../Media/wallet2.png" />
-                  </image>
-               </ImageView>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../Media/wallet1.png" />
-                  </image>
-               </ImageView>
-            </children>
-         </AnchorPane>
-      </graphic>
-   </Button>
-   <Button fx:id="commerceMe" layoutX="351.0" layoutY="428.0" mnemonicParsing="false" onAction="#commerceMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
+   <Button fx:id="commerceMe" layoutX="351.0" layoutY="428.0" mnemonicParsing="false" onAction="#underDev" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
       <graphic>
          <AnchorPane prefHeight="160.0" prefWidth="154.0">
             <children>
@@ -191,5 +157,37 @@
          </AnchorPane>
       </graphic>
    </Button>
-
+   <ImageView fitHeight="26.0" fitWidth="177.0" layoutX="14.0" layoutY="672.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../Media/gruppe5.png" />
+      </image>
+   </ImageView>
+   <Button fx:id="financeMe" layoutX="351.0" layoutY="180.0" mnemonicParsing="false" onAction="#financeMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-cursor: HAND; -fx-padding: 0 0 0 20;">
+      <graphic>
+         <AnchorPane prefHeight="129.0" prefWidth="164.0">
+            <children>
+               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/wallet4.png" />
+                  </image>
+               </ImageView>
+               <ImageView fx:id="money2" fitHeight="150.0" fitWidth="200.0" layoutX="5.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/wallet3.png" />
+                  </image>
+               </ImageView>
+               <ImageView fx:id="money1" fitHeight="150.0" fitWidth="200.0" layoutX="11.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/wallet2.png" />
+                  </image>
+               </ImageView>
+               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../Media/wallet1.png" />
+                  </image>
+               </ImageView>
+            </children>
+         </AnchorPane>
+      </graphic>
+   </Button>
 </AnchorPane>
