@@ -1,0 +1,13 @@
+
+§
+java:S1192^"‹Define a constant instead of duplicating this literal "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt" 3 times.(…Íí´ùÿÿÿÿ
+^
+java:S2095®"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ìù·&
+[
+java:S32524"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(…ÕŠî
+E
+java:S2093["*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+i
+java:S3776š"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(“¨È»
+F
+java:S2093Ÿ"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ

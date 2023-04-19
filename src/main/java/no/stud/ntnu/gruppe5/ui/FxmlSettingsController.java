@@ -23,9 +23,13 @@ public class FxmlSettingsController implements Initializable {
     @FXML
     private ComboBox<String> themeComboBox;
 
+    @FXML
+    private ComboBox<String> commerce;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         themeComboBox.getItems().addAll("Green", "Blue", "Red", "Yellow");
+        commerce.getItems().addAll("Blue", "Gray");
     }
 
     @FXML
@@ -52,6 +56,32 @@ public class FxmlSettingsController implements Initializable {
 
         try {
             FileWriter writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/Themes/theme.txt");
+            writer.write(themePath);
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Platform.exit();
+    }
+
+    @FXML
+    private void handleSaveButton2() {
+        String selectedTheme = commerce.getSelectionModel().getSelectedItem();
+        String themePath;
+        switch (selectedTheme) {
+            case "Blue":
+                themePath = "/no/stud/ntnu/gruppe5/Themes/commerce.css";
+                break;
+            case "Gray":
+                themePath = "/no/stud/ntnu/gruppe5/Themes/commerceGray.css";
+                break;
+            default:
+                themePath = "/no/stud/ntnu/gruppe5/Themes/commerce.css"; // default to blue
+                break;
+        }
+
+        try {
+            FileWriter writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/Themes/commerceTheme.txt");
             writer.write(themePath);
             writer.close();
         } catch (IOException e) {

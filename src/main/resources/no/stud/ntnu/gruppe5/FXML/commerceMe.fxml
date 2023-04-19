@@ -20,14 +20,29 @@
                             <left>
                                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                     <children>
-                                        <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-radius: 40px;" text="account">
+                                        <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;" text="Personal account:">
                                             <font>
                                                 <Font name="Segoe UI Semilight" size="17.0" />
                                             </font></Label>
-                                        <Label fx:id="accountInfo" layoutX="82.0" layoutY="219.0" prefHeight="245.0" prefWidth="423.0" style="-fx-padding: 20; -fx-background-radius: 40px;">
-                                            <font>
-                                                <Font name="Segoe UI Semilight" size="17.0" />
-                                            </font></Label>
+                                        <BorderPane fx:id="accountInfo" layoutX="82.0" layoutY="219.0" prefHeight="247.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;">
+                                 <center>
+                                     <TableView fx:id="upcomingActivityBox" maxHeight="190.0" maxWidth="454.0" prefHeight="172.0" prefWidth="454.0" BorderPane.alignment="CENTER">
+                                       <columnResizePolicy>
+                                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                       </columnResizePolicy></TableView>
+                                 </center>
+                                 <top>
+                                    <HBox prefHeight="34.0" prefWidth="383.0" BorderPane.alignment="CENTER">
+                                       <children>
+                                          <Label fx:id="todaysDate" text="Month 00th 0000">
+                                             <font>
+                                                <Font name="Segoe UI Semibold" size="27.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                 </top>
+                                 </BorderPane>
                                         <Label layoutX="82.0" layoutY="87.0" text="Account:">
                                             <font>
                                                 <Font name="Segoe UI Semibold" size="34.0" />
@@ -46,7 +61,6 @@
                                     <FlowPane fx:id="calendar" hgap="10.0" layoutY="116.0" prefHeight="498.0" prefWidth="716.0" vgap="5.0" />
                                     <HBox alignment="CENTER" layoutX="163.0" layoutY="14.0" prefHeight="44.0" prefWidth="419.0" spacing="5.0">
                                         <children>
-                                            <Button mnemonicParsing="false" onAction="#backOneMonth" text="&lt;" />
                                             <Text fx:id="year" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                                 <font>
                                                     <Font size="22.0" />
@@ -57,7 +71,6 @@
                                                     <Font size="22.0" />
                                                 </font>
                                             </Text>
-                                            <Button mnemonicParsing="false" onAction="#forwardOneMonth" text="&gt;" />
                                         </children>
                                     </HBox>
                                     <HBox alignment="CENTER" layoutX="14.0" layoutY="85.0" prefHeight="44.0" prefWidth="716.0" spacing="88.75">
@@ -152,18 +165,18 @@
                                     <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" BorderPane.alignment="CENTER">
                                     </ToolBar>
                                     </bottom>
-                                    <left>
+                           <center>
                                         <AnchorPane BorderPane.alignment="CENTER">
                                             <VBox VBox.vgrow="ALWAYS">
 
                                             </VBox>
                                             <HBox HBox.hgrow="ALWAYS" />
-                                            <Label layoutX="41.0" layoutY="230.0" text="This years savings:">
+                                            <Label layoutX="41.0" layoutY="179.0" prefHeight="91.0" prefWidth="233.0" text="This years savings:">
                                                 <font>
                                                     <Font name="Segoe UI Semibold" size="28.0" />
                                                 </font>
                                             </Label>
-                                            <Label fx:id="savingsMonth" layoutX="41.0" layoutY="85.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="17130.68 NOK" textFill="#008b0c">
+                                            <Label fx:id="savingsMonth" layoutX="24.0" layoutY="250.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c">
                                                 <font>
                                                     <Font name="Segoe UI Bold" size="40.0" />
                                                 </font>
@@ -171,18 +184,28 @@
                                             <VBox prefWidth="610.0" VBox.vgrow="ALWAYS">
 
                                             </VBox>
-                                            <Label layoutX="41.0" layoutY="45.0" text="This months savings:">
+                                            <Label layoutX="41.0" layoutY="-4.0" prefHeight="89.0" prefWidth="264.0" text="This months savings:">
                                                 <font>
                                                     <Font name="Segoe UI Semibold" size="28.0" />
                                                 </font>
                                             </Label>
-                                            <Label fx:id="savingsYear" layoutX="41.0" layoutY="270.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="1313.02 NOK" textFill="#008b0c">
+                                            <Label fx:id="savingsYear" layoutX="24.0" layoutY="56.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c">
                                                 <font>
                                                     <Font name="Segoe UI Bold" size="40.0" />
                                                 </font>
                                             </Label>
+                                 <Label layoutX="281.0" layoutY="110.0" text="NOK">
+                                    <font>
+                                       <Font name="Corbel Bold" size="32.0" />
+                                    </font>
+                                 </Label>
+                                 <Label layoutX="281.0" layoutY="304.0" text="NOK">
+                                    <font>
+                                       <Font name="Corbel Bold" size="32.0" />
+                                    </font>
+                                 </Label>
                                         </AnchorPane>
-                                    </left>
+                           </center>
                                 </BorderPane>
                             </Tab>
                             <Tab text="Edit Budget">
@@ -227,17 +250,17 @@
                                                 <Label text="Utilities:" GridPane.rowIndex="2" />
                                                 <DoubleField fx:id="utilities" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                                <Label text="Payments:" GridPane.rowIndex="3" />
-                                                <DoubleField fx:id="payments" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <Label text="Food:" GridPane.rowIndex="3" />
+                                                <DoubleField fx:id="food" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Insurance:" GridPane.rowIndex="4" />
                                                 <DoubleField fx:id="insurance" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                                <Label text="Employee:" GridPane.rowIndex="5" />
-                                                <DoubleField fx:id="employee" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                <Label text="Kindergarten:" GridPane.rowIndex="5" />
+                                                <DoubleField fx:id="kindergarten" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-                                                <Label text="Inventory:" GridPane.rowIndex="6" />
-                                                <DoubleField fx:id="inventory" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                                <Label text="Personal:" GridPane.rowIndex="6" />
+                                                <DoubleField fx:id="personal" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                                                 <Label text="Subscriptions:" GridPane.rowIndex="7" />
                                                 <DoubleField fx:id="subscriptions" GridPane.columnIndex="1" GridPane.rowIndex="7" />
@@ -279,34 +302,34 @@
                                                     <RowConstraints />
                                                 </rowConstraints>
                                                 <Label prefHeight="17.0" prefWidth="79.0" text="Rent:" GridPane.rowIndex="1" />
-                                                <TextField fx:id="lastRent" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <TextField fx:id="lastRent" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                                                 <Label prefHeight="17.0" prefWidth="78.0" text="Utilities:" GridPane.rowIndex="2" />
-                                                <TextField fx:id="lastUtilities" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <TextField fx:id="lastUtilities" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                                 <Label prefHeight="17.0" prefWidth="81.0" text="Food:" GridPane.rowIndex="3" />
-                                                <TextField fx:id="lastFood" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <TextField fx:id="lastFood" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label prefHeight="17.0" prefWidth="79.0" text="Insurance:" GridPane.rowIndex="4" />
-                                                <TextField fx:id="lastInsurance" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                <TextField fx:id="lastInsurance" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="4" />
                                                 <Label prefHeight="17.0" prefWidth="82.0" text="Kindergarten:" GridPane.rowIndex="5" />
-                                                <TextField fx:id="lastKindergarten" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                <TextField fx:id="lastKindergarten" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="5" />
                                                 <Label prefHeight="17.0" prefWidth="78.0" text="Personal:" GridPane.rowIndex="6" />
-                                                <TextField fx:id="LastPersonal" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                                <TextField fx:id="lastPersonal" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                                                 <Label prefHeight="17.0" prefWidth="89.0" text="Subscriptions:" GridPane.rowIndex="7" />
-                                                <TextField fx:id="lastSubscriptions" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                                <TextField fx:id="lastSubscriptions" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="7" />
                                                 <Label prefHeight="17.0" prefWidth="80.0" text="Luxury:" GridPane.rowIndex="8" />
-                                                <TextField fx:id="lastLuxury" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                                <TextField fx:id="lastLuxury" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="8" />
                                                 <Label prefHeight="17.0" prefWidth="80.0" text="Savings:" GridPane.rowIndex="9" />
-                                                <TextField fx:id="lastSavings" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                                <TextField fx:id="lastSavings" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="9" />
                                                 <Label prefHeight="17.0" prefWidth="83.0" text="Other:" GridPane.rowIndex="10" />
-                                                <TextField fx:id="lastOther" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                                <TextField fx:id="lastOther" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="10" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="10" />
                                                 <Label text="Last month expenses" GridPane.columnIndex="1">
                                                     <font>
@@ -330,10 +353,10 @@
                                                 <Label text="Work:" GridPane.rowIndex="1" />
                                                 <TextField fx:id="work" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                                <Label text="Food:" GridPane.rowIndex="2" />
+                                                <Label text="Investments:" GridPane.rowIndex="2" />
                                                 <TextField fx:id="investments" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                                <Label text="Clothes:" GridPane.rowIndex="3" />
+                                                <Label text="Gifts:" GridPane.rowIndex="3" />
                                                 <TextField fx:id="gifts" disable="true" text="No value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                 <Label text="NOK" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                                 <Label text="Last months incomes" GridPane.columnIndex="1">
@@ -342,14 +365,14 @@
                                                     </font>
                                                 </Label>
                                             </GridPane>
-                                                <Label prefHeight="21.0" prefWidth="54.0" text="Graph">
+                                                <Label prefHeight="21.0" prefWidth="54.0" text="Budget by month">
                                                     <font>
                                                         <Font name="Segoe UI Semibold" size="15.0" />
                                                     </font>
                                                 </Label>
-                                                <StackedBarChart prefHeight="286.0" prefWidth="295.0">
+                                                <StackedBarChart fx:id="editBudgetGraph" prefHeight="288.0" prefWidth="264.0">
                                                     <xAxis>
-                                                        <CategoryAxis side="BOTTOM" />
+                                                        <CategoryAxis prefWidth="350.0" side="BOTTOM" />
                                                     </xAxis>
                                                     <yAxis>
                                                         <NumberAxis side="LEFT" />
@@ -358,59 +381,6 @@
                                             </VBox>
                                         </HBox>
                                     </center>
-                                </BorderPane>
-                            </Tab>
-                            <Tab text="Test Overview">
-                                <BorderPane>
-                                    <top>
-                                        <ToolBar>
-                                            <items>
-                                                <Label styleClass="toolbar-label" text="Budget">
-                                                    <font>
-                                                        <Font name="Segoe UI Semibold" size="25.0" />
-                                                    </font>
-                                                </Label>
-                                                <HBox prefWidth="20.0" HBox.hgrow="ALWAYS" />
-                                                <ChoiceBox prefWidth="150.0" />
-                                            </items>
-                                        </ToolBar>
-                                    </top>
-                                    <bottom>
-                                        <ToolBar prefHeight="40.0" BorderPane.alignment="CENTER">
-                                            <items>
-                                                <Button text="Save" />
-                                                <Button text="Cancel" />
-                                            </items>
-                                        </ToolBar>
-                                    </bottom>
-                                    <left>
-                                        <AnchorPane prefWidth="200.0" BorderPane.alignment="CENTER">
-                                            <VBox spacing="10.0">
-                                                <Label styleClass="title-label" text="This months savings:">
-                                                    <font>
-                                                        <Font name="Segoe UI Semibold" size="28.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="savingsMonth" styleClass="amount-label" text="17130,68 NOK" textFill="#008b0c">
-                                                    <font>
-                                                        <Font name="Segoe UI Bold" size="40.0" />
-                                                    </font>
-                                                </Label>
-                                                <HBox HBox.hgrow="ALWAYS" />
-                                                <Label styleClass="title-label" text="This years savings:">
-                                                    <font>
-                                                        <Font name="Segoe UI Semibold" size="28.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="savingsYear" styleClass="amount-label" text="1313.02 NOK" textFill="#008b0c">
-                                                    <font>
-                                                        <Font name="Segoe UI Bold" size="40.0" />
-                                                    </font>
-                                                </Label>
-                                                <VBox VBox.vgrow="ALWAYS" />
-                                            </VBox>
-                                        </AnchorPane>
-                                    </left>
                                 </BorderPane>
                             </Tab>
                         </TabPane>
@@ -424,107 +394,106 @@
                                     <top>
                                         <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                                             <items>
-                                    <Label text="Financial Health">
-                                       <font>
-                                          <Font name="Segoe UI Semibold" size="25.0" />
-                                       </font>
-                                    </Label>
-                                    <HBox HBox.hgrow="ALWAYS" />
-                                                <Button mnemonicParsing="false" text="Button" />
+                                                <Label text="Financial Health">
+                                                    <font>
+                                                        <Font name="Segoe UI Semibold" size="25.0" />
+                                                    </font>
+                                                </Label>
+                                                <HBox HBox.hgrow="ALWAYS" />
+                                                <Button mnemonicParsing="false" onAction="#newFinancialHealth" text="New value" />
                                             </items>
                                         </ToolBar>
                                     </top>
-                           <left>
-                               <GridPane fx:id="labelRow2" hgap="10" style="-fx-padding: 30 0 0 100;" vgap="10">
-                                   <columnConstraints>
-                                       <ColumnConstraints />
-                                       <ColumnConstraints />
-                                       <ColumnConstraints />
-                                    <ColumnConstraints />
-                                   </columnConstraints>
-                                   <rowConstraints>
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                       <RowConstraints />
-                                    <RowConstraints />
-                                   </rowConstraints>
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                                    <font>
-                                       <Font size="18.0" />
-                                    </font></Label>
-                                   <DoubleField fx:id="lastValue" disable="true" prefHeight="25.0" prefWidth="143.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                                    <font>
-                                       <Font size="18.0" />
-                                    </font></DoubleField>
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                                    <font>
-                                       <Font size="18.0" />
-                                    </font></Label>
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                   <TextField fx:id="2" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                   <TextField fx:id="3" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                   <TextField fx:id="4" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                                   <TextField fx:id="5" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="5" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                                   <TextField fx:id="6" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="6" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                                   <TextField fx:id="7" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="7" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="7" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="8" />
-                                   <TextField fx:id="8" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="8" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="8" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="9" />
-                                   <TextField fx:id="9" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="9" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="9" />
-                                   <Label text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="10" />
-                                   <TextField fx:id="10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="10" />
-                                   <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="10" />
-                                   <Label prefHeight="21.0" prefWidth="164.0" text="Current company value" GridPane.columnIndex="2">
-                                       <font>
-                                           <Font name="Segoe UI Semibold" size="15.0" />
-                                       </font>
-                                 </Label>
-                                 <Button mnemonicParsing="false" onAction="#addValueUpdate" text="Add value update" GridPane.columnIndex="2" GridPane.rowIndex="12" />
-                               </GridPane>
-                           </left>
-                           <center>
-                              <TableView prefHeight="475.0" prefWidth="128.0" BorderPane.alignment="CENTER">
-                                <columns>
-                                  <TableColumn prefWidth="63.0" text="Value" />
-                                  <TableColumn minWidth="8.0" prefWidth="60.0" text="Time" />
-                                </columns>
-                                 <columnResizePolicy>
-                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                                 </columnResizePolicy>
-                              </TableView>
-                           </center>
-                           <right>
-                              <LineChart prefHeight="475.0" prefWidth="311.0" BorderPane.alignment="CENTER">
-                                <xAxis>
-                                  <CategoryAxis side="BOTTOM" />
-                                </xAxis>
-                                <yAxis>
-                                  <NumberAxis side="LEFT" />
-                                </yAxis>
-                              </LineChart>
-                           </right>
+                                    <left>
+                                        <GridPane fx:id="labelRow2" hgap="10" style="-fx-padding: 30 0 0 100;" vgap="10">
+                                            <columnConstraints>
+                                                <ColumnConstraints />
+                                                <ColumnConstraints />
+                                                <ColumnConstraints />
+                                                <ColumnConstraints />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                            </rowConstraints>
+                                            <Label fx:id="dateValue1" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                                <font>
+                                                    <Font size="18.0" />
+                                                </font></Label>
+                                            <DoubleField fx:id="lastValue1" disable="true" prefHeight="25.0" prefWidth="143.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                <font>
+                                                    <Font size="18.0" />
+                                                </font></DoubleField>
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                                <font>
+                                                    <Font size="18.0" />
+                                                </font></Label>
+                                            <Label fx:id="dateValue2" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                            <DoubleField fx:id="lastValue2" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                                            <Label fx:id="dateValue3" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                            <DoubleField fx:id="lastValue3" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                                            <Label fx:id="dateValue4" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                            <DoubleField fx:id="lastValue4" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                                            <Label fx:id="dateValue5" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                            <DoubleField fx:id="lastValue5" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                                            <Label fx:id="dateValue6" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                            <DoubleField fx:id="lastValue6" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                                            <Label fx:id="dateValue7" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                            <DoubleField fx:id="lastValue7" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="7" />
+                                            <Label fx:id="dateValue8" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                            <DoubleField fx:id="lastValue8" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="8" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="8" />
+                                            <Label fx:id="dateValue9" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                            <DoubleField fx:id="lastValue9" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="9" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="9" />
+                                            <Label fx:id="dateValue10" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                                            <DoubleField fx:id="lastValue10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="10" />
+                                            <Label text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="10" />
+                                            <Label prefHeight="21.0" prefWidth="164.0" text="Current company value" GridPane.columnIndex="2">
+                                                <font>
+                                                    <Font name="Segoe UI Semibold" size="15.0" />
+                                                </font>
+                                            </Label>
+                                        </GridPane>
+                                    </left>
+                                    <center>
+                                        <TableView prefHeight="475.0" prefWidth="128.0" BorderPane.alignment="CENTER">
+                                            <columns>
+                                                <TableColumn prefWidth="63.0" text="Value" />
+                                                <TableColumn minWidth="8.0" prefWidth="60.0" text="Time" />
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                            </columnResizePolicy>
+                                        </TableView>
+                                    </center>
+                                    <right>
+                                        <LineChart prefHeight="475.0" prefWidth="311.0" BorderPane.alignment="CENTER">
+                                            <xAxis>
+                                                <CategoryAxis side="BOTTOM" />
+                                            </xAxis>
+                                            <yAxis>
+                                                <NumberAxis side="LEFT" />
+                                            </yAxis>
+                                        </LineChart>
+                                    </right>
                                 </BorderPane>
                             </center></BorderPane>
                     </content>
@@ -588,7 +557,7 @@
                 <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
             <ImageView fitHeight="34.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../Media/CommerceMepng.png" />
+                   <Image url="@../Media/CommerceMepng.png" />
                </image>
             </ImageView>
             <HBox prefHeight="0.0" prefWidth="31.0" />

@@ -1,0 +1,51 @@
+
+u
+java:S2293”"YReplace the type specification in this constructor call with the diamond operator ("<>").(ÇıÁœıÿÿÿÿ
+u
+java:S2293Ä"YReplace the type specification in this constructor call with the diamond operator ("<>").(¾ùÈ’ùÿÿÿÿ
+l
+java:S11925"QDefine a constant instead of duplicating this literal "An error occured" 5 times.(œ°Œıøÿÿÿÿ
+
+java:S1192."sDefine a constant instead of duplicating this literal "src/main/resources/no/stud/ntnu/gruppe5/databases/" 8 times.(å„¿©şÿÿÿÿ
+‡
+java:S1319“"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(‰Ü„›
+
+java:S1319¦"jThe type of "budgetList" should be an interface such as "List" rather than the implementation "ArrayList".(©ñÇá
+‡
+java:S1319Ã"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÊÏÁÁ
+c
+java:S2095–"LUse try-with-resources or close this "BufferedReader" in a "finally" clause.(ì·´Í
+d
+java:S2095ı"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(å„¿©şÿÿÿÿ
+b
+java:S2095J"LUse try-with-resources or close this "BufferedReader" in a "finally" clause.(ì·´Í
+c
+java:S2095."HUse try-with-resources or close this "FileWriter" in a "finally" clause.(å„¿©şÿÿÿÿ
+d
+java:S2095«"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(å„¿©şÿÿÿÿ
+c
+java:S2095Æ"LUse try-with-resources or close this "BufferedReader" in a "finally" clause.(ì·´Í
+d
+java:S2095â"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(å„¿©şÿÿÿÿ
+S	java:S1065"9Replace this use of System.out or System.err by a logger.(œ°Œıøÿÿÿÿ
+E
+java:S2093+"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+u
+java:S3012œ"YUse "Arrays.copyOf", "Arrays.asList", "Collections.addAll" or "System.arraycopy" instead.(ìÁ×‡ıÿÿÿÿ
+T	java:S106´"9Replace this use of System.out or System.err by a logger.(œ°Œıøÿÿÿÿ
+F
+java:S2093¨"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+T	java:S106é"9Replace this use of System.out or System.err by a logger.(œ°Œıøÿÿÿÿ
+F
+java:S2093ß"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+T	java:S106„"9Replace this use of System.out or System.err by a logger.(œ°Œıøÿÿÿÿ
+F
+java:S2093ú"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+T	java:S106¢"9Replace this use of System.out or System.err by a logger.(œ°Œıøÿÿÿÿ
+F
+java:S2093–"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+J
+java:S1128"4Remove this unused import 'java.text.DecimalFormat'.(¤°Ó˜
+O
+java:S1128
+"4Remove this unused import 'java.time.ZonedDateTime'.(Å¯Ğ©ûÿÿÿÿ

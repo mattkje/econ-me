@@ -1,0 +1,31 @@
+
+[
+java:S3252A"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(…ÕŠî
+[
+java:S3252G"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ÏÚòÈ
+`
+java:S3252M"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ĞÛäãùÿÿÿÿ
+[
+java:S3252T"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ãšßë
+`
+java:S3252["EUse static access with "javafx.animation.Animation" for "INDEFINITE".(Êª¨Éùÿÿÿÿ
+`
+java:S3252a"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ã‡ü¹ùÿÿÿÿ
+`
+java:S3252g"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(•ÔÖœşÿÿÿÿ
+G
+java:S1172y",Remove this unused method parameter "event".(‰·†ûÿÿÿÿ
+ƒ
+java:S1130À"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(Á…·Ü
+C
+java:S1172À",Remove this unused method parameter "event".(Á…·Ü
+W
+java:S1128"<Remove this unused import 'javafx.animation.FadeTransition'.(Şõ›ÿÿÿÿÿ
+U
+java:S1128":Remove this unused import 'javafx.animation.Interpolator'.(©Œ¶•ùÿÿÿÿ
+K
+java:S1128"5Remove this unused import 'javafx.scene.image.Image'.(‰¿½Ç
+T
+java:S1128"9Remove this unused import 'javafx.scene.text.FontWeight'.(„­Şşÿÿÿÿ
+F
+java:S10685"+Remove this unused "finance" private field.(ÏÖíúúÿÿÿÿ

@@ -18,6 +18,9 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.StackedBarChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.*;
@@ -29,10 +32,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
-import no.stud.ntnu.gruppe5.logic.CalendarActivity;
-import no.stud.ntnu.gruppe5.logic.Database;
-import no.stud.ntnu.gruppe5.logic.DoubleField;
-import no.stud.ntnu.gruppe5.logic.Transaction;
+import no.stud.ntnu.gruppe5.logic.*;
 
 
 /**
@@ -61,9 +61,12 @@ public class FxmlCommerceController implements Initializable {
     private TextField searchParameter;
 
     @FXML
+    private StackedBarChart<String, Double> editBudgetGraph;
 
 
     private boolean isDarkTheme = false;
+    private ArrayList<CalendarActivity> newActivity;
+    private String activity;
 
     /**
      * Lets the user log out of the application.
@@ -133,10 +136,10 @@ public class FxmlCommerceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Savings","Revenue");
+        comboBox.getItems().addAll("Work", "Investments", "Gifts");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(comboBox,1,4);
+        gridPane.add(comboBox, 1, 4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -166,7 +169,7 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, true);
-                Database database = new Database("commerceTransactions");
+                Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
@@ -191,8 +194,8 @@ public class FxmlCommerceController implements Initializable {
 
 
     /**
-     *  Allows the user to add an expense to their transactions.
-     *  Adds it to the observable list and the database.
+     * Allows the user to add an expense to their transactions.
+     * Adds it to the observable list and the database.
      *
      * @param event Clickable button
      * @throws IOException Excpetion
@@ -231,11 +234,11 @@ public class FxmlCommerceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Rent","Utilities","Insurance"
-                , "Payments","Inventory","Subscriptions","Employees","Savings","Other");
+        comboBox.getItems().addAll("Rent", "Utilities", "Food", "Insurance"
+                , "Kindergarten", "Personal care", "Subscriptions", "Luxuries", "Savings", "Other");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
-        gridPane.add(comboBox,1,4);
+        gridPane.add(comboBox, 1, 4);
 
         // Add a TextField for sender
         TextField senderTextField = new TextField();
@@ -265,7 +268,7 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, false);
-                Database database = new Database("commerceTransactions");
+                Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
@@ -301,50 +304,6 @@ public class FxmlCommerceController implements Initializable {
         }
     }
 
-    @FXML
-    private DoubleField lastValue;
-
-    public void addValueUpdate(ActionEvent event) throws IOException {
-        // Create a GridPane to hold the controls
-        GridPane gridPane = new GridPane();
-        gridPane.setPrefSize(350, 100);
-        gridPane.setHgap(10);
-        gridPane.setVgap(10);
-        gridPane.setPadding(new Insets(10));
-
-        //Add an error message
-        Label errorMessage = new Label();
-        errorMessage.setText("");
-        errorMessage.setTextFill(Color.color(1, 0, 0));
-        gridPane.add(errorMessage, 1, 0);
-
-        // Add a TextField for description
-        DoubleField companyValueField = new DoubleField();
-        gridPane.add(new Label("Enter new company value:"), 0, 1);
-        gridPane.add(companyValueField, 1, 1);
-
-        Button submitButton = new Button("Submit");
-        submitButton.setOnAction(event2 -> {
-            String companyValue = companyValueField.getText();
-            if (companyValue.isEmpty()) {
-                errorMessage.setText("Field must be filled");
-            } else {
-                lastValue.setText(String.valueOf(companyValue));
-            }
-        });
-
-        // Add the button to the GridPane
-        gridPane.add(submitButton, 1, 2);
-
-
-        Scene scene = new Scene(gridPane);
-        Stage popupStage = new Stage();
-        popupStage.setScene(scene);
-        popupStage.setTitle("Add Value");
-        popupStage.setResizable(false);
-        popupStage.show();
-    }
-
 
     @FXML
     private TableView<Transaction> transaction;
@@ -365,13 +324,13 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private DoubleField utilities;
     @FXML
-    private DoubleField payments;
+    private DoubleField food;
     @FXML
     private DoubleField insurance;
     @FXML
-    private DoubleField employee;
+    private DoubleField kindergarten;
     @FXML
-    private DoubleField inventory;
+    private DoubleField personal;
     @FXML
     private DoubleField subscriptions;
     @FXML
@@ -385,13 +344,13 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private TextField lastUtilities;
     @FXML
-    private TextField lastPayments;
+    private TextField lastFood;
     @FXML
     private TextField lastInsurance;
     @FXML
-    private TextField lastEmployee;
+    private TextField lastKindergarten;
     @FXML
-    private TextField lastInventory;
+    private TextField lastPersonal;
     @FXML
     private TextField lastSubscriptions;
     @FXML
@@ -401,25 +360,11 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private TextField lastOther;
     @FXML
-    private TextField Rent;
+    private TextField work;
     @FXML
-    private TextField Utilities;
+    private TextField investments;
     @FXML
-    private TextField Payments;
-    @FXML
-    private TextField Insurance;
-    @FXML
-    private TextField Employee;
-    @FXML
-    private TextField Inventory;
-    @FXML
-    private TextField Subscriptions;
-    @FXML
-    private TextField Luxury;
-    @FXML
-    private TextField Savings;
-    @FXML
-    private TextField Other;
+    private TextField gifts;
     @FXML
     private Label savingsMonth;
     @FXML
@@ -435,32 +380,121 @@ public class FxmlCommerceController implements Initializable {
         dateFocus = ZonedDateTime.now();
         today = ZonedDateTime.now();
         drawCalendar();
+        populateEditBudgetGraph();
+        populateActivityNotification();
+        CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
+        xAxis.setTickLabelsVisible(false);
 
-        Database database = new Database("commerceTransactions");
+        Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
 
         this.observableList = FXCollections.observableArrayList();
         observableList.addAll(
                 database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
-        System.out.println(observableList);
         transaction.setItems(observableList);
         transaction.getSortOrder().add(date);
+        this.observableListFH = FXCollections.observableArrayList();
+        observableListFH.addAll(database.con
+
         // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
 
         Database budgetDatabase = new Database("budget");
         ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
         List<DoubleField> fieldList =
-                Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions,
+                Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
                         luxury, savings, other);
         int index = 0;
         for (DoubleField d : fieldList) {
             d.setText(budgetList.get(index));
             index++;
         }
+        List<TextField> textFieldList = Arrays.asList(lastRent, lastUtilities, lastFood, lastInsurance
+                , lastKindergarten, lastPersonal, lastSubscriptions
+                , lastLuxury, lastSavings, lastOther);
+
+        index = 0;
+        for (TextField t : textFieldList) {
+            t.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getExpensesByCategory().get(index)));
+            t.setDisable(true);
+            index++;
+        }
+        List<TextField> incomeList = Arrays.asList(work, investments, gifts);
+        index = 0;
+        for (TextField f : incomeList) {
+            f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
+            index++;
+        }
+
+        double monthlyAmount = 0.0;
+        ArrayList<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
+        for (Transaction t : monthlyAmountList) {
+            monthlyAmount += t.getAmount();
+        }
+
+        savingsMonth.setText(monthlyAmount + "");
+
+        double yearlyAmount = 0.0;
+        TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
+        for (int i = 0; i < 12; i++) {
+            // TODO: Endre 2023 til noe mer dynamisk
+            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, 2023);
+            for (Transaction t : monthlyList) {
+                yearlyAmount += t.getAmount();
+            }
+        }
+
+        savingsYear.setText(yearlyAmount + "");
+
     }
 
+
+    public void populateEditBudgetGraph() {
+        Database database = new Database("personalTransactions");
+        TransactionList transactionList = database.convertFiletoArrayListOfTransactions();
+        // Get the current date and calculate the last 3 months
+        LocalDate currentDate = LocalDate.now();
+        LocalDate[] lastThreeMonths = new LocalDate[3];
+        for (int i = 0; i < 3; i++) {
+            lastThreeMonths[i] = currentDate.minusMonths(i);
+        }
+
+        editBudgetGraph.getData().clear();
+        String expensesCategory = "Expenses";
+        String incomeCategory = "Income";
+
+        // Iterate through the last 3 months and accumulate the transactions
+        for (LocalDate month : lastThreeMonths) {
+            ArrayList<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
+            TransactionList filteredTransactions = new TransactionList();
+            for (Transaction t : tl) {
+                filteredTransactions.addTransactions(t);
+            }
+            //System.out.println(filteredTransactions.getTransactionArrayList());
+            ArrayList<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
+            ArrayList<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
+
+
+            double totalIncome = monthlyIncome.stream().mapToDouble(Transaction::getAmount).sum();
+            double totalExpenses = monthlyExpenses.stream().mapToDouble(Transaction::getAmount).sum();
+            //System.out.println(month.getMonth() + " " + totalIncome + " " + totalExpenses);
+
+            XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
+            expensesSeries.setName(expensesCategory + " " + month.getMonth());
+            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + month.getMonth(), totalExpenses * -1));
+
+
+            XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
+            incomeSeries.setName(incomeCategory + " " + month.getMonth());
+            incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + month.getMonth(), totalIncome));
+
+            editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
+
+        }
+    }
+
+
     /**
-     *  Allows the user to search after transactions based on the description.
+     * Allows the user to search after transactions based on the description.
      *
      * @param event clickable button
      * @throws IOException Exception
@@ -474,19 +508,6 @@ public class FxmlCommerceController implements Initializable {
         transaction.setItems(filteredList);
     }
 
-    @FXML
-    void backOneMonth(ActionEvent event) {
-        dateFocus = dateFocus.minusMonths(1);
-        calendar.getChildren().clear();
-        drawCalendar();
-    }
-
-    @FXML
-    void forwardOneMonth(ActionEvent event) {
-        dateFocus = dateFocus.plusMonths(1);
-        calendar.getChildren().clear();
-        drawCalendar();
-    }
 
     private void drawCalendar() {
         year.setText(String.valueOf(dateFocus.getYear()));
@@ -498,9 +519,10 @@ public class FxmlCommerceController implements Initializable {
         double spacingH = calendar.getHgap();
         double spacingV = calendar.getVgap();
 
+
         //List of activities for a given month
         Map<Integer, List<CalendarActivity>> calendarActivityMap =
-                getCalendarActivitiesMonth(dateFocus);
+                getCalendarActivitiesMonth();
 
         int monthMaxDate = dateFocus.getMonth().maxLength();
         //Check for leap year
@@ -513,8 +535,6 @@ public class FxmlCommerceController implements Initializable {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 Rectangle rectangle = new Rectangle();
-                rectangle.setFill(Color.TRANSPARENT);
-                rectangle.setStroke(Color.BLACK);
                 rectangle.setId("calendarRectangle");
                 double cornerRadius = 10;
                 rectangle.setArcWidth(cornerRadius);
@@ -528,7 +548,6 @@ public class FxmlCommerceController implements Initializable {
                 stackPane.getChildren().add(rectangle);
 
 
-
                 int calculatedDate = (j + 1) + (7 * i);
                 if (calculatedDate > dateOffset) {
                     int currentDate = calculatedDate - dateOffset;
@@ -538,7 +557,7 @@ public class FxmlCommerceController implements Initializable {
                         date.setId("calendarText");
                         //double textTranslationY = -(rectangleHeight / 2) * 0.75;
                         //  date.setTranslateY(textTranslationY);
-                        //stackPane.getChildren().add(date);
+                        stackPane.getChildren().add(date);
 
                         HBox dateBox = new HBox();
                         dateBox.setAlignment(Pos.BOTTOM_RIGHT);
@@ -550,22 +569,64 @@ public class FxmlCommerceController implements Initializable {
                         dateBox.getChildren().add(date);
                         stackPane.getChildren().add(dateBox);
 
-
+                        System.out.println(currentDate);
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
                         if (calendarActivities != null) {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
                                     stackPane);
                         }
+
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
                             && today.getDayOfMonth() == currentDate) {
-                        rectangle.setStroke(Color.BLUE);
+                        rectangle.setId("todayRectangle");
                     }
                 }
                 calendar.getChildren().add(stackPane);
             }
         }
     }
+
+
+    @FXML
+    private TableView<CalendarActivity> upcomingActivityBox;
+    @FXML
+    private Label todaysDate;
+
+    public void populateActivityNotification() {
+        Database database = new Database("upcomingActivities");
+        ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
+        LocalDate currentDate = LocalDate.now();
+        LocalDate[] lastThreeMonths = new LocalDate[3];
+        for (int i = 0; i < 3; i++) {
+            lastThreeMonths[i] = currentDate.minusMonths(i);
+        }
+        TableColumn<CalendarActivity, LocalDate> dateCol = new TableColumn<>("Coming up:");
+        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
+        dateCol.setId("dateCol");
+
+        // create a column for the activity date
+        TableColumn<CalendarActivity, String> titleCol = new TableColumn<>("");
+        titleCol.setCellValueFactory(new PropertyValueFactory<>("activityTitle"));
+        titleCol.setId("titleCol");
+
+        TableColumn<CalendarActivity, String> textCol = new TableColumn<>("");
+        textCol.setCellValueFactory(new PropertyValueFactory<>("activity"));
+        textCol.setId("textCol");
+
+        // add the columns to the table view
+        upcomingActivityBox.getColumns().addAll(dateCol, titleCol, textCol);
+        upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold");
+
+        // add the data to the table view
+        upcomingActivityBox.setItems(FXCollections.observableArrayList(calendarActivityArrayList));
+
+
+        LocalDate today = LocalDate.now();
+        todaysDate.setText(String.valueOf(today));
+
+    }
+
 
 
 
@@ -576,6 +637,7 @@ public class FxmlCommerceController implements Initializable {
         for (int k = 0; k < calendarActivities.size(); k++) {
             if (k >= 2) {
                 Text moreActivities = new Text("...");
+                moreActivities.setId("moreActivities");
                 calendarActivityBox.getChildren().add(moreActivities);
                 moreActivities.setOnMouseClicked(mouseEvent -> {
                     //On ... click print all activities for given date
@@ -583,18 +645,32 @@ public class FxmlCommerceController implements Initializable {
                 });
                 break;
             }
-            Text text = new Text(calendarActivities.get(k).getActivity() + ", "
-                    + calendarActivities.get(k).getDate());
-            calendarActivityBox.getChildren().add(text);
-            text.setOnMouseClicked(mouseEvent -> {
+            Text title = new Text(calendarActivities.get(k).getActivityTitle());
+            Text text = new Text(calendarActivities.get(k).getActivity());
+            calendarActivityBox.getChildren().add(title);
+            //upcomingActivityBox.getChildren().add(title);
+
+            title.setOnMouseEntered(mouseEvent -> {
+                title.setFill(Color.DARKCYAN);
+            });
+            title.setOnMouseExited(mouseEvent -> {
+                title.setFill(Color.BLACK);
+            });
+
+            title.setOnMouseClicked(mouseEvent -> {
                 //On Text clicked
-                System.out.println(text.getText());
+                Alert alertDialog = new Alert(Alert.AlertType.INFORMATION);
+                alertDialog.setGraphic(null);
+
+                alertDialog.setTitle("This day");
+                alertDialog.setHeaderText(title.getText());
+                alertDialog.setContentText(text.getText());
+                Optional<ButtonType> respons = alertDialog.showAndWait();
             });
         }
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
-        calendarActivityBox.setMaxWidth(rectangleWidth * 0.8);
-        calendarActivityBox.setMaxHeight(rectangleHeight * 0.65);
-        calendarActivityBox.setStyle("-fx-background-color:GRAY");
+        calendarActivityBox.setMaxWidth(rectangleWidth / 2);
+        calendarActivityBox.setMaxHeight(rectangleHeight / 2);
         stackPane.getChildren().add(calendarActivityBox);
     }
 
@@ -617,17 +693,22 @@ public class FxmlCommerceController implements Initializable {
         return calendarActivityMap;
     }
 
-    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
+    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth() {
         List<CalendarActivity> calendarActivities = new ArrayList<>();
-        int year = dateFocus.getYear();
-        int month = dateFocus.getMonth().getValue();
+
+        Database activities = new Database("upcomingActivities");
+
+        calendarActivities = activities.convertFiletoArrayListOfActivities();
 
         return createCalendarMap(calendarActivities);
+
     }
+
+
 
     public void setBudget(ActionEvent actionEvent) {
         Database budgetDatabase = new Database("budget");
-        List<DoubleField> fieldList = Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions, luxury, savings, other);
+        List<DoubleField> fieldList = Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions, luxury, savings, other);
         int index = 0;
         ArrayList<String> stringArrayList = new ArrayList<String>();
 
@@ -636,6 +717,10 @@ public class FxmlCommerceController implements Initializable {
         }
         budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
+
+    private TextField activityText;
+
+    private TextField activityTitle;
 
     public void addActivity(ActionEvent event) throws IOException {
         // Create a GridPane to hold the controls
@@ -658,18 +743,33 @@ public class FxmlCommerceController implements Initializable {
         gridPane.add(new Label("Date:"), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
-        // Add a TextField for description
-        TextField descriptionTextField = new TextField();
-        descriptionTextField.setPromptText("Description");
+        TextField titleTextField = new TextField();
+        titleTextField.setPromptText("Description");
         gridPane.add(new Label("Description:"), 0, 2);
-        gridPane.add(descriptionTextField, 1, 2);
+        gridPane.add(titleTextField, 1, 2);
+
+        // Add a TextField for description
+        TextField textTextfield = new TextField();
+        textTextfield.setPromptText("Description");
+        gridPane.add(new Label("Description:"), 0, 3);
+        gridPane.add(textTextfield, 1, 3);
 
         // Create a button to submit the form
         Button submitButton = new Button("Submit");
-        submitButton.setOnAction(monkey -> {
-            // Code for adding a new event
+        submitButton.setOnAction(event1 -> {
+            LocalDate date = datePicker.getValue();
+            String activityTitle = titleTextField.getText();
+            String activityText = textTextfield.getText();
+
+            if (date == null || activityTitle.isEmpty() || activityText.isEmpty()) {
+                errorMessage.setText("All fields must be filled");
+            } else {
+                CalendarActivity calendarActivity1 = new CalendarActivity(date, activityTitle, activityText);
+                Database database = new Database("upcomingActivities");
+                database.writeActivityToFile(calendarActivity1);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
         });
-        // put code here gaydrian!!!
 
         // Add the button to the GridPane
         gridPane.add(submitButton, 1, 6);
@@ -686,5 +786,7 @@ public class FxmlCommerceController implements Initializable {
         popupStage.setResizable(false);
         popupStage.show();
     }
+
+
 
 }

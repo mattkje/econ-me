@@ -1,0 +1,116 @@
+
+u
+java:S2293û"YReplace the type specification in this constructor call with the diamond operator ("<>").(ê–‹¦ıÿÿÿÿ
+p
+java:S2293ü"YReplace the type specification in this constructor call with the diamond operator ("<>").(ÛñèÃ
+p
+java:S2293ı"YReplace the type specification in this constructor call with the diamond operator ("<>").(û‰®„
+p
+java:S2293ş"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ö­•ø
+p
+java:S2293ÿ"YReplace the type specification in this constructor call with the diamond operator ("<>").(©µÛ¥
+u
+java:S2293Ë"YReplace the type specification in this constructor call with the diamond operator ("<>").(õâ©•úÿÿÿÿ
+\
+java:S1192"FDefine a constant instead of duplicating this literal "Date:" 3 times.(¾ÿÑ
+h
+java:S1192„"LDefine a constant instead of duplicating this literal "Description" 4 times.(˜„© üÿÿÿÿ
+v
+java:S1192©"ZDefine a constant instead of duplicating this literal "All fields must be filled" 3 times.(¢ã‰ƒûÿÿÿÿ
+j
+java:S1192×"SDefine a constant instead of duplicating this literal "upcomingActivities" 3 times.(†æŞÃ
+q
+java:S1192°"UDefine a constant instead of duplicating this literal "personalTransactions" 4 times.(ıç¾æşÿÿÿÿ
+i
+java:S1192…"MDefine a constant instead of duplicating this literal "Description:" 4 times.(øè’şÿÿÿÿ
+„
+java:S1192°"mDefine a constant instead of duplicating this literal "/no/stud/ntnu/gruppe5/Themes/financeDark.css" 3 times.(§³İ¡
+c
+java:S1192›"GDefine a constant instead of duplicating this literal "Submit" 3 times.(ûşšçûÿÿÿÿ
+G
+java:S1172W",Remove this unused method parameter "event".(‰·†ûÿÿÿÿ
+B
+java:S1172\",Remove this unused method parameter "event".(åœ˜½
+R
+java:S1117";Rename "amount" which hides the field declared at line 318.(Ë™õİ
+P
+java:S1117"9Rename "date" which hides the field declared at line 314.(Òñä¹
+O	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(²¨ç÷
+\
+java:S1117 "@Rename "description" which hides the field declared at line 316.(§éåÁûÿÿÿÿ
+Y
+java:S1117¤"=Rename "category" which hides the field declared at line 320.(ƒï“úüÿÿÿÿ
+R
+java:S1117¥";Rename "sender" which hides the field declared at line 322.(¤ÃâŠ
+R
+java:S1117€";Rename "amount" which hides the field declared at line 318.(Ë™õİ
+P
+java:S1117"9Rename "date" which hides the field declared at line 314.(Òñä¹
+O	java:S106‚"9Replace this use of System.out or System.err by a logger.(²¨ç÷
+\
+java:S1117ƒ"@Rename "description" which hides the field declared at line 316.(§éåÁûÿÿÿÿ
+Y
+java:S1117‡"=Rename "category" which hides the field declared at line 320.(ƒï“úüÿÿÿÿ
+R
+java:S1117ˆ";Rename "sender" which hides the field declared at line 322.(¤ÃâŠ
+N
+java:S1135¹"2Complete the task associated to this TODO comment.(Üáä—úÿÿÿÿ
+O
+java:S1117Ô"9Rename "month" which hides the field declared at line 58.(‘ó¿\
+W	java:S125Ú"<This block of commented-out lines of code should be removed.(€™Ï¡øÿÿÿÿ
+R	java:S125á"<This block of commented-out lines of code should be removed.(º…­–
+W
+java:S1117û"@Rename "transaction" which hides the field declared at line 312.(†ûö¸
+i
+java:S3776‚"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(Ê¿éª
+U
+java:S1117­"9Rename "date" which hides the field declared at line 314.(Ùª‘Âùÿÿÿÿ
+W	java:S125°"<This block of commented-out lines of code should be removed.(Íéôçûÿÿÿÿ
+R	java:S125·"<This block of commented-out lines of code should be removed.(µ©Ø€
+T	java:S106¾"9Replace this use of System.out or System.err by a logger.(í«‚­øÿÿÿÿ
+U
+java:S1117ó"9Rename "today" which hides the field declared at line 53.(ô“æÚşÿÿÿÿ
+C
+java:S1602„",Remove useless curly braces around statement(ĞÕÇÉ
+T	java:S106†"9Replace this use of System.out or System.err by a logger.(ò€‰Šùÿÿÿÿ
+Q	java:S125"<This block of commented-out lines of code should be removed.(ˆ¤a
+H
+java:S1602",Remove useless curly braces around statement(¸‘­•úÿÿÿÿ
+C
+java:S1602’",Remove useless curly braces around statement(‹´µ¬
+C
+java:S1481",Remove this unused "respons" local variable.(ÔÔæï
+X
+java:S1117«"<Rename "activity" which hides the field declared at line 73.(¥ÁÌùÿÿÿÿ
+]
+java:S1854»"FRemove this useless assignment to local variable "calendarActivities".(Ûµñ
+N
+java:S1172Ç"2Remove this unused method parameter "actionEvent".(¿Ê°•ùÿÿÿÿ
+A
+java:S1481Ê"*Remove this unused "index" local variable.(ìüà·
+ˆ
+java:S1130×"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(öÚß´ùÿÿÿÿ
+H
+java:S1172×",Remove this unused method parameter "event".(öÚß´ùÿÿÿÿ
+P
+java:S1117ú"9Rename "date" which hides the field declared at line 314.(Òñä¹
+Y
+java:S1117û"BRename "activityTitle" which hides the field declared at line 725.(ìó
+]
+java:S1117ü"ARename "activityText" which hides the field declared at line 723.(à†Âèşÿÿÿÿ
+I
+java:S1128"3Remove this unused import 'java.io.BufferedReader'.(€é²Å
+J
+java:S1128"/Remove this unused import 'java.io.FileReader'.(Â¡¢äşÿÿÿÿ
+L
+java:S1128"6Remove this unused import 'javafx.fxml.LoadException'.(«ÒÉ‰
+J
+java:S1068G"/Remove this unused "isDarkTheme" private field.(âË¢úúÿÿÿÿ
+J
+java:S1068H"/Remove this unused "newActivity" private field.(ÏÔëóøÿÿÿÿ
+B
+java:S1068I",Remove this unused "activity" private field.(Ù¸¹‘
+L
+java:S1068Ó"0Remove this unused "activityText" private field.(Ş¡šúÿÿÿÿ
+M
+java:S1068Õ"1Remove this unused "activityTitle" private field.(Ê¤¹¤ıÿÿÿÿ

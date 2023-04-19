@@ -33,7 +33,6 @@
                   </effect>
                </ImageView>
                <HBox prefHeight="57.0" prefWidth="51.0" HBox.hgrow="ALWAYS" />
-               <Button mnemonicParsing="false" onAction="#commerceMe" prefHeight="33.0" prefWidth="39.0" style="-fx-background-radius: 30px;" text="DEV" />
                <Button fx:id="about" mnemonicParsing="false" onAction="#programInfo" style="-fx-background-color: transparent;">
                   <cursor>
                      <Cursor fx:constant="HAND" />
@@ -88,18 +87,13 @@
    </BorderPane>
    <Pane layoutX="60.0" layoutY="487.0" prefHeight="71.0" prefWidth="325.0" style="-fx-background-color: #f6f6f6; -fx-background-radius: 20px;">
       <children>
-         <ImageView fitHeight="26.0" fitWidth="208.0" layoutX="84.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true" style="-fx-opacity: 0.1;">
+         <ImageView fitHeight="26.0" fitWidth="208.0" layoutX="53.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
             <image>
                <Image url="@../Media/CommerceMe.png" />
             </image>
             <effect>
                <ColorAdjust brightness="-1.0" />
             </effect>
-         </ImageView>
-         <ImageView fitHeight="64.0" fitWidth="61.0" layoutX="18.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-               <Image url="@../Media/building.png" />
-            </image>
          </ImageView>
       </children>
       <effect>
@@ -129,7 +123,7 @@
          </DropShadow>
       </effect>
    </Pane>
-   <Button fx:id="commerceMe" layoutX="351.0" layoutY="428.0" mnemonicParsing="false" onAction="#underDev" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
+   <Button fx:id="commerceMe" layoutX="351.0" layoutY="428.0" mnemonicParsing="false" onAction="#commerceMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
       <graphic>
          <AnchorPane prefHeight="160.0" prefWidth="154.0">
             <children>
@@ -138,7 +132,7 @@
                      <Image url="@../Media/cloud.png" />
                   </image>
                </ImageView>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/skyscraper.png" />
                   </image>

@@ -130,6 +130,12 @@
     -fx-background-radius: 20px;
 }
 
+#todayRectangle {
+    -fx-stroke: transparent;
+    -fx-fill: #55cbe7;
+    -fx-background-radius: 20px;
+}
+
 #calendarText {
     -fx-fill: BLACK;
 }
@@ -232,4 +238,25 @@
 .table-view > .virtual-flow > .scroll-bar > .increment-button,
 .table-view > .virtual-flow > .scroll-bar > .decrement-button {
     -fx-opacity: 0;
+}
+
+#dateCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+#textCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
+}
+
+#titleCol{
+    -fx-background-color: #D6D6D6;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold
 }
