@@ -8,7 +8,7 @@ public class FinancialHealth {
     private double value;
 
     public FinancialHealth(LocalDateTime date, double value){
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
         this.date = formatter.format(date);
         this.value = value;
     }
@@ -17,7 +17,7 @@ public class FinancialHealth {
         // Splits the string into an array of values
         String[] values = line.split(",");
         // Parses the values and creates a new FinancialHealth object
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
         LocalDateTime dateTime = LocalDateTime.parse(values[0], formatter);
         return new FinancialHealth(
                 dateTime,

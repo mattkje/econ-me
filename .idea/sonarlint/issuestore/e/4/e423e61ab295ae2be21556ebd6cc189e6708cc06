@@ -1,0 +1,23 @@
+
+c
+java:S2095T"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(Í¬‹ûÿÿÿÿ
+c
+java:S2095:"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ÄÊÑ”ÿÿÿÿÿ
+‚
+java:S1130"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ÿ´ë“
+\
+java:S1075)"ARefactor your code to get this URI from a customizable parameter.(ëôúüÿÿÿÿ
+\
+java:S1075,"ARefactor your code to get this URI from a customizable parameter.(æËâºøÿÿÿÿ
+\
+java:S1075/"ARefactor your code to get this URI from a customizable parameter.(³¿ÁÑùÿÿÿÿ
+\
+java:S10752"ARefactor your code to get this URI from a customizable parameter.(ÅÊ‚¥øÿÿÿÿ
+\
+java:S10755"ARefactor your code to get this URI from a customizable parameter.(ØÇöäúÿÿÿÿ
+W
+java:S1075I"ARefactor your code to get this URI from a customizable parameter.(Ê²ªæ
+W
+java:S1075L"ARefactor your code to get this URI from a customizable parameter.(ûƒò
+\
+java:S1075O"ARefactor your code to get this URI from a customizable parameter.(ú´ºôûÿÿÿÿ

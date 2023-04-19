@@ -10,70 +10,35 @@
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600" minWidth="1000" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlFinanceController">
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
             <tabs>
                 <Tab text="Overview">
                     <content>
                         <BorderPane>
-                            <left>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                                    <children>
-                                        <Label fx:id="accountName" layoutX="82.0" layoutY="145.0" prefHeight="68.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;" text="Personal account:">
+                            <top>
+                                <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                                    <items>
+                                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
+                                        <HBox prefHeight="30.0" prefWidth="222.0" />
+                                        <Text fx:id="month" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                             <font>
-                                                <Font name="Segoe UI Semilight" size="17.0" />
-                                            </font></Label>
-                                        <BorderPane fx:id="accountInfo" layoutX="82.0" layoutY="219.0" prefHeight="247.0" prefWidth="438.0" style="-fx-padding: 20; -fx-background-radius: 40px;">
-                                 <center>
-                                     <TableView fx:id="upcomingActivityBox" maxHeight="190.0" maxWidth="454.0" prefHeight="172.0" prefWidth="454.0" BorderPane.alignment="CENTER">
-                                       <columnResizePolicy>
-                                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                                       </columnResizePolicy></TableView>
-                                 </center>
-                                 <top>
-                                    <HBox prefHeight="34.0" prefWidth="383.0" BorderPane.alignment="CENTER">
-                                       <children>
-                                          <Label fx:id="todaysDate" text="Month 00th 0000">
-                                             <font>
-                                                <Font name="Segoe UI Semibold" size="27.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                 </top>
-                                 </BorderPane>
-                                        <Label layoutX="82.0" layoutY="87.0" text="Account:">
-                                            <font>
-                                                <Font name="Segoe UI Semibold" size="34.0" />
+                                                <Font size="22.0" />
                                             </font>
-                                        </Label>
-                                        <Label fx:id="account" alignment="CENTER_RIGHT" layoutX="246.0" layoutY="162.0" prefHeight="35.0" prefWidth="239.0" text="Empty">
+                                        </Text>
+                                        <Text fx:id="year" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                             <font>
-                                                <Font name="Segoe UI Semilight" size="24.0" />
+                                                <Font size="22.0" />
                                             </font>
-                                        </Label>
-                                    </children>
-                                </AnchorPane>
-                            </left>
+                                        </Text>
+                                    </items>
+                                </ToolBar>
+                            </top>
                             <right>
-                                <AnchorPane prefHeight="600.0" prefWidth="740.0">
-                                    <FlowPane fx:id="calendar" hgap="10.0" layoutY="116.0" prefHeight="498.0" prefWidth="716.0" vgap="5.0" />
-                                    <HBox alignment="CENTER" layoutX="163.0" layoutY="14.0" prefHeight="44.0" prefWidth="419.0" spacing="5.0">
-                                        <children>
-                                            <Text fx:id="year" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
-                                                <font>
-                                                    <Font size="22.0" />
-                                                </font>
-                                            </Text>
-                                            <Text fx:id="month" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
-                                                <font>
-                                                    <Font size="22.0" />
-                                                </font>
-                                            </Text>
-                                        </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER" layoutX="14.0" layoutY="85.0" prefHeight="44.0" prefWidth="716.0" spacing="88.75">
+                                <AnchorPane prefHeight="597.0" prefWidth="650.0">
+                                    <FlowPane fx:id="calendar" hgap="10.0" layoutY="55.0" prefHeight="427.0" prefWidth="716.0" vgap="5.0" />
+                                    <HBox alignment="CENTER" layoutX="7.0" layoutY="14.0" prefHeight="44.0" prefWidth="716.0" spacing="88.75">
                                         <children>
                                             <Text fx:id="su" strokeType="OUTSIDE" strokeWidth="0.0" text="Su" textAlignment="CENTER" />
                                             <Text fx:id="mo" layoutX="213.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mo" textAlignment="CENTER" />
@@ -87,9 +52,44 @@
                                             <Insets right="9.0" />
                                         </padding>
                                     </HBox>
-                                    <Button layoutX="557.0" layoutY="26.0" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
                                 </AnchorPane>
                             </right>
+                            <left>
+                                <VBox prefHeight="614.0" prefWidth="21.0" BorderPane.alignment="CENTER" />
+                            </left>
+                            <center>
+                                <VBox prefHeight="446.0" prefWidth="239.0" style="-fx-padding: 20; -fx-spacing: 20;" BorderPane.alignment="CENTER">
+                                    <Label text="Account:">
+                                        <font>
+                                            <Font name="Segoe UI Semibold" size="25.0" />
+                                        </font>
+                                    </Label>
+                                    <HBox fx:id="accountName" style="-fx-background-radius: 20px;">
+                                        <Label fx:id="accountName" prefHeight="61.0" prefWidth="239.0" style="-fx-padding: 10; -fx-background-color: transparent;" text="Personal account:">
+                                            <font>
+                                                <Font size="19.0" />
+                                            </font></Label>
+                                        <HBox HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="account" alignment="CENTER_RIGHT" contentDisplay="CENTER" prefHeight="72.0" prefWidth="104.0" style="-fx-padding: 10;" text="Empty">
+                                            <font>
+                                                <Font size="20.0" />
+                                            </font></Label>
+                                    </HBox>
+                                    <Label fx:id="todaysDate" text="Month 00th 0000" GridPane.rowIndex="2">
+                                        <font>
+                                            <Font name="Segoe UI Semibold" size="20.0" />
+                                        </font></Label>
+                                    <BorderPane fx:id="accountInfo">
+                                        <center>
+                                            <TableView fx:id="upcomingActivityBox" prefHeight="266.0" prefWidth="278.0">
+                                                <columnResizePolicy>
+                                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                                </columnResizePolicy>
+                                            </TableView>
+                                        </center>
+                                    </BorderPane>
+                                </VBox>
+                            </center>
                         </BorderPane>
                     </content>
                 </Tab>
@@ -159,53 +159,76 @@
                                                     </font>
                                                 </Label>
                                                 <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
-                                                <ChoiceBox prefWidth="150.0" />
                                             </items></ToolBar>
                                     </top>
                                     <bottom><ToolBar nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" BorderPane.alignment="CENTER">
                                     </ToolBar>
                                     </bottom>
-                           <center>
-                                        <AnchorPane BorderPane.alignment="CENTER">
-                                            <VBox VBox.vgrow="ALWAYS">
+                                    <center>
+                                        <BorderPane style="-fx-padding: 50;">
+                                            <center>
+                                                <GridPane prefHeight="331.0" prefWidth="514.0" style="-fx-background-color: #c1c1c1; -fx-background-radius: 40px; -fx-padding: 20; -fx-vgap: 10;">
+                                                    <Label layoutX="41.0" layoutY="-4.0" prefHeight="89.0" prefWidth="264.0" text="This months savings:" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                                        <font>
+                                                            <Font name="Segoe UI Semibold" size="28.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <Label fx:id="savingsMonth" layoutX="24.0" layoutY="250.0" prefHeight="90.0" prefWidth="298.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                                        <font>
+                                                            <Font name="Segoe UI Bold" size="40.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <Label alignment="CENTER" layoutX="281.0" layoutY="110.0" prefHeight="37.0" prefWidth="168.0" text="NOK" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                        <font>
+                                                            <Font name="Corbel Bold" size="32.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <Label layoutX="41.0" layoutY="179.0" prefHeight="91.0" prefWidth="233.0" text="This years savings:" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                                        <font>
+                                                            <Font name="Segoe UI Semibold" size="28.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <Label fx:id="savingsYear" layoutX="24.0" layoutY="56.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                                        <font>
+                                                            <Font name="Segoe UI Bold" size="40.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <Label alignment="CENTER" layoutX="281.0" layoutY="304.0" prefHeight="37.0" prefWidth="165.0" text="NOK" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                        <font>
+                                                            <Font name="Corbel Bold" size="32.0" />
+                                                        </font>
+                                                    </Label>
+                                                    <columnConstraints>
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                    </columnConstraints>
+                                                    <rowConstraints>
+                                                        <RowConstraints />
+                                                        <RowConstraints />
+                                                        <RowConstraints />
+                                                        <RowConstraints />
+                                                    </rowConstraints>
+                                                </GridPane>
+                                            </center>
+                                            <right>
+                                                <FlowPane>
+                                                    <AnchorPane>
+                                                        <ImageView fitHeight="374.0" fitWidth="367.0" layoutX="-43.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                                                            <image>
+                                                                <Image url="@../Media/wallet2.png" />
+                                                            </image>
+                                                        </ImageView>
+                                                        <ImageView fx:id="gov1" fitHeight="258.0" fitWidth="279.0" layoutX="33.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                                                            <image>
+                                                                <Image url="@../Media/gov2.png" />
+                                                            </image>
+                                                        </ImageView>
+                                                    </AnchorPane>
+                                                </FlowPane>
 
-                                            </VBox>
-                                            <HBox HBox.hgrow="ALWAYS" />
-                                            <Label layoutX="41.0" layoutY="179.0" prefHeight="91.0" prefWidth="233.0" text="This years savings:">
-                                                <font>
-                                                    <Font name="Segoe UI Semibold" size="28.0" />
-                                                </font>
-                                            </Label>
-                                            <Label fx:id="savingsMonth" layoutX="24.0" layoutY="250.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c">
-                                                <font>
-                                                    <Font name="Segoe UI Bold" size="40.0" />
-                                                </font>
-                                            </Label>
-                                            <VBox prefWidth="610.0" VBox.vgrow="ALWAYS">
-
-                                            </VBox>
-                                            <Label layoutX="41.0" layoutY="-4.0" prefHeight="89.0" prefWidth="264.0" text="This months savings:">
-                                                <font>
-                                                    <Font name="Segoe UI Semibold" size="28.0" />
-                                                </font>
-                                            </Label>
-                                            <Label fx:id="savingsYear" layoutX="24.0" layoutY="56.0" prefHeight="145.0" prefWidth="350.0" style="-fx-background-radius: 40px; -fx-padding: 20;" text="No Value" textFill="#008b0c">
-                                                <font>
-                                                    <Font name="Segoe UI Bold" size="40.0" />
-                                                </font>
-                                            </Label>
-                                 <Label layoutX="281.0" layoutY="110.0" text="NOK">
-                                    <font>
-                                       <Font name="Corbel Bold" size="32.0" />
-                                    </font>
-                                 </Label>
-                                 <Label layoutX="281.0" layoutY="304.0" text="NOK">
-                                    <font>
-                                       <Font name="Corbel Bold" size="32.0" />
-                                    </font>
-                                 </Label>
-                                        </AnchorPane>
-                           </center>
+                                            </right>
+                                        </BorderPane>
+                                    </center>
                                 </BorderPane>
                             </Tab>
                             <Tab text="Edit Budget">
@@ -384,40 +407,6 @@
                                 </BorderPane>
                             </Tab>
                         </TabPane>
-                    </content>
-                </Tab>
-                <Tab disable="true" text="Financial help">
-                    <content>
-                        <BorderPane>
-                     <center>
-                        <TabPane prefHeight="200.0" prefWidth="200.0" side="LEFT" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
-                          <tabs>
-                            <Tab text="Front page">
-                              <content>
-                                <BorderPane style="-fx-padding: 30;">
-                                       <top>
-                                          <Label text="Welcome to financial help!" BorderPane.alignment="CENTER">
-                                             <font>
-                                                <Font name="Segoe UI Semilight" size="35.0" />
-                                             </font>
-                                          </Label>
-                                       </top>
-                                       <center>
-                                          <Text fx:id="financialHelp" strokeType="OUTSIDE" strokeWidth="0.0" text="This feature is currently not available" wrappingWidth="451.3957032809698" BorderPane.alignment="CENTER">
-                                             <font>
-                                                <Font name="Segoe UI Bold" size="13.0" />
-                                             </font></Text>
-                                       </center></BorderPane>
-                              </content>
-                            </Tab>
-                            <Tab text="Saving money">
-                              <content>
-                                <BorderPane />
-                              </content>
-                            </Tab>
-                          </tabs>
-                        </TabPane>
-                     </center></BorderPane>
                     </content>
                 </Tab>
             </tabs>

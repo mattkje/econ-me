@@ -4,12 +4,20 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.format.TextStyle;
+import java.time.temporal.ChronoField;
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -24,6 +32,7 @@ import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -31,9 +40,12 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import javafx.util.StringConverter;
 import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.*;
+
+import javax.swing.*;
 
 
 /**
@@ -43,8 +55,6 @@ import no.stud.ntnu.gruppe5.logic.*;
 public class FxmlCommerceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
-
-    private ObservableList<FinancialHealth> observableListFH;
 
     //
     ZonedDateTime dateFocus;
@@ -65,6 +75,9 @@ public class FxmlCommerceController implements Initializable {
 
     @FXML
     private StackedBarChart<String, Double> editBudgetGraph;
+
+    @FXML
+    private StackedBarChart<String, Double> editBudgetGraph2;
 
 
     private boolean isDarkTheme = false;
@@ -172,7 +185,7 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, true);
-                Database database = new Database("personalTransactions");
+                Database database = new Database("commerceTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
@@ -452,7 +465,7 @@ public class FxmlCommerceController implements Initializable {
                         new FinancialHealth(LocalDateTime.now(), value);
                 Database database = new Database("financialHealth");
                 database.writeFinancialHealthToFile(financialHealth);
-                observableListFH.add(financialHealth);
+                //observableListFH.add(financialHealth);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -473,24 +486,7 @@ public class FxmlCommerceController implements Initializable {
         popupStage.show();
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
-        description.setCellValueFactory(new PropertyValueFactory<Transaction, String>("description"));
-        amount.setCellValueFactory(new PropertyValueFactory<Transaction, Double>("amount"));
-        category.setCellValueFactory(new PropertyValueFactory<Transaction, String>("category"));
-        sender.setCellValueFactory(new PropertyValueFactory<Transaction, String>("sender"));
-        dateFocus = ZonedDateTime.now();
-        today = ZonedDateTime.now();
-        drawCalendar();
-        populateEditBudgetGraph();
-        populateActivityNotification();
-        CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
-        xAxis.setTickLabelsVisible(false);
-
-        Database database = new Database("personalTransactions");
-        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
-
+    public void updateFinancialHealth(){
         Database databaseFinancialHealth = new Database("financialHealth");
         int size = databaseFinancialHealth.readFinancialHealthFromFile().size();
         dateValue1.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-1).getDate());
@@ -513,19 +509,48 @@ public class FxmlCommerceController implements Initializable {
         lastValue9.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-9).getValue()));
         dateValue10.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-10).getDate());
         lastValue10.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-10).getValue()));
+    }
 
+    @FXML
+    private ImageView cloud1;
+    @FXML
+    private ImageView cloud2;
+    @FXML
+    private ImageView cloud3;
+    @FXML
+    private ImageView gov1;
+    @FXML
+    private ImageView gov2;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
+        description.setCellValueFactory(new PropertyValueFactory<Transaction, String>("description"));
+        amount.setCellValueFactory(new PropertyValueFactory<Transaction, Double>("amount"));
+        category.setCellValueFactory(new PropertyValueFactory<Transaction, String>("category"));
+        sender.setCellValueFactory(new PropertyValueFactory<Transaction, String>("sender"));
+        dateFocus = ZonedDateTime.now();
+        today = ZonedDateTime.now();
+        drawCalendar();
+        populateEditBudgetGraph();
+        populateActivityNotification();
+        CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
+        xAxis.setTickLabelsVisible(false);
+
+        updateFinancialHealth();
+
+        Database database = new Database("commerceTransactions");
+        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
 
         this.observableList = FXCollections.observableArrayList();
         observableList.addAll(
                 database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
         transaction.setItems(observableList);
         transaction.getSortOrder().add(date);
-        this.observableListFH = FXCollections.observableArrayList();
-        observableListFH.addAll(database.con
 
         // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
 
-        Database budgetDatabase = new Database("budget");
+        Database budgetDatabase = new Database("commerceBudget");
         ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
         List<DoubleField> fieldList =
                 Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
@@ -572,11 +597,96 @@ public class FxmlCommerceController implements Initializable {
 
         savingsYear.setText(yearlyAmount + "");
 
+        TranslateTransition translate1 = new TranslateTransition();
+        TranslateTransition translate2 = new TranslateTransition();
+        TranslateTransition translate3 = new TranslateTransition();
+        ScaleTransition scale4 = new ScaleTransition();
+        RotateTransition rotation4 = new RotateTransition();
+        ScaleTransition scale3 = new ScaleTransition();
+        RotateTransition rotation3 = new RotateTransition();
+        translate1.setNode(cloud1);
+        translate1.setDuration(Duration.millis(6000));
+        translate1.setCycleCount(TranslateTransition.INDEFINITE);
+        translate1.setByX(-65);
+        translate1.setAutoReverse(true);
+        translate1.play();
+        translate2.setNode(cloud2);
+        translate2.setDuration(Duration.millis(7000));
+        translate2.setCycleCount(TranslateTransition.INDEFINITE);
+        translate2.setByX(30);
+        translate2.setAutoReverse(true);
+        translate2.play();
+        translate3.setNode(cloud3);
+        translate3.setDuration(Duration.millis(5000));
+        translate3.setCycleCount(TranslateTransition.INDEFINITE);
+        translate3.setByX(-45);
+        translate3.setAutoReverse(true);
+        translate3.play();
+        scale3.setNode(gov1);
+        scale3.setDuration(Duration.millis(5000));
+        scale3.setCycleCount(TranslateTransition.INDEFINITE);
+        scale3.setByX(0.2);
+        scale3.setByY(0.2);
+        scale3.setAutoReverse(true);
+        scale3.play();
+        rotation3.setNode(gov1);
+        rotation3.setDuration(Duration.millis(7000));
+        rotation3.setCycleCount(TranslateTransition.INDEFINITE);
+        rotation3.setFromAngle(-10);
+        rotation3.setToAngle(10);
+        rotation3.setAutoReverse(true);
+        rotation3.play();
+        scale4.setNode(gov2);
+        scale4.setDuration(Duration.millis(5000));
+        scale4.setCycleCount(TranslateTransition.INDEFINITE);
+        scale4.setByX(0.2);
+        scale4.setByY(0.2);
+        scale4.setAutoReverse(true);
+        scale4.play();
+        rotation4.setNode(gov2);
+        rotation4.setDuration(Duration.millis(7000));
+        rotation4.setCycleCount(TranslateTransition.INDEFINITE);
+        rotation4.setFromAngle(-10);
+        rotation4.setToAngle(10);
+        rotation4.setAutoReverse(true);
+        rotation4.play();
+
+    }
+
+    @FXML
+    private DoubleField grossIncome;
+    @FXML
+    private DoubleField percentage;
+    @FXML
+    private DoubleField currentTax;
+    @FXML
+    private DoubleField netIncome;
+
+
+    public void refresh(){
+        double gross;
+        if(grossIncome.getText().isEmpty() || grossIncome.getText().isBlank()){
+            gross = 0;
+        }else{
+            gross = Double.parseDouble(this.grossIncome.getText());
+        }
+        double percent;
+        if(percentage.getText().isBlank() || percentage.getText().isEmpty()) {
+            percent = 0;
+        }else if(((Double.parseDouble(this.percentage.getText()) <= 100) &&
+                (Double.parseDouble(this.percentage.getText()) >= 0))) {
+            percent = Double.parseDouble(this.percentage.getText());
+        } else{
+            percent = 0;
+        }
+        currentTax.setText(Double.toString(gross/100*percent));
+        netIncome.setText(Double.toString(gross-currentTax.getDouble()));
+        System.out.println(currentTax.getText() + netIncome.getText()  + grossIncome.getText() );
     }
 
 
     public void populateEditBudgetGraph() {
-        Database database = new Database("personalTransactions");
+        Database database = new Database("commerceTransactions");
         TransactionList transactionList = database.convertFiletoArrayListOfTransactions();
         // Get the current date and calculate the last 3 months
         LocalDate currentDate = LocalDate.now();
@@ -586,6 +696,7 @@ public class FxmlCommerceController implements Initializable {
         }
 
         editBudgetGraph.getData().clear();
+        //editBudgetGraph2.getData().clear();
         String expensesCategory = "Expenses";
         String incomeCategory = "Income";
 
@@ -615,9 +726,11 @@ public class FxmlCommerceController implements Initializable {
             incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + month.getMonth(), totalIncome));
 
             editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
+            //editBudgetGraph2.getData().addAll(expensesSeries, incomeSeries);
 
         }
     }
+
 
 
     /**
@@ -721,9 +834,17 @@ public class FxmlCommerceController implements Initializable {
     private Label todaysDate;
 
     public void populateActivityNotification() {
-        Database database = new Database("upcomingActivities");
+        Database database = new Database("upcomingCommerceActivities");
         ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
         LocalDate currentDate = LocalDate.now();
+
+        ArrayList<CalendarActivity> upcomingActivities = new ArrayList<>();
+        for (CalendarActivity activity : calendarActivityArrayList) {
+            if (!activity.getDate().isBefore(currentDate)) {
+                upcomingActivities.add(activity);
+            }
+        }
+
         LocalDate[] lastThreeMonths = new LocalDate[3];
         for (int i = 0; i < 3; i++) {
             lastThreeMonths[i] = currentDate.minusMonths(i);
@@ -746,11 +867,14 @@ public class FxmlCommerceController implements Initializable {
         upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold");
 
         // add the data to the table view
-        upcomingActivityBox.setItems(FXCollections.observableArrayList(calendarActivityArrayList));
+        upcomingActivityBox.setItems(FXCollections.observableArrayList(upcomingActivities));
 
 
         LocalDate today = LocalDate.now();
-        todaysDate.setText(String.valueOf(today));
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy");
+        String formattedDate = formatter.format(today);
+        todaysDate.setText(formattedDate);
 
     }
 
@@ -767,8 +891,6 @@ public class FxmlCommerceController implements Initializable {
                 moreActivities.setId("moreActivities");
                 calendarActivityBox.getChildren().add(moreActivities);
                 moreActivities.setOnMouseClicked(mouseEvent -> {
-                    //On ... click print all activities for given date
-                    System.out.println(calendarActivities);
                 });
                 break;
             }
@@ -806,21 +928,29 @@ public class FxmlCommerceController implements Initializable {
         Map<Integer, List<CalendarActivity>> calendarActivityMap = new HashMap<>();
 
         for (CalendarActivity activity : calendarActivities) {
-            int activityDate = activity.getDate().getDayOfMonth();
-            if (!calendarActivityMap.containsKey(activityDate)) {
-                calendarActivityMap.put(activityDate, List.of(activity));
-            } else {
-                List<CalendarActivity> oldListByDate = calendarActivityMap.get(activityDate);
+            int activityMonth = activity.getDate().getMonthValue();
+            Date date = new Date();
+            LocalDate localDate = date. toInstant(). atZone(ZoneId. systemDefault()). toLocalDate();
+            int month = localDate. getMonthValue();
+            if (activityMonth == month){
+                int activityDate = activity.getDate().getDayOfMonth();
+                if (!calendarActivityMap.containsKey(activityDate)) {
+                    calendarActivityMap.put(activityDate, List.of(activity));
+                } else {
+                    List<CalendarActivity> oldListByDate = calendarActivityMap.get(activityDate);
 
-                List<CalendarActivity> newList = new ArrayList<>(oldListByDate);
-                newList.add(activity);
-                calendarActivityMap.put(activityDate, newList);
+                    List<CalendarActivity> newList = new ArrayList<>(oldListByDate);
+                    newList.add(activity);
+                    calendarActivityMap.put(activityDate, newList);
+                }
             }
+
         }
         return calendarActivityMap;
     }
 
     private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth() {
+
         List<CalendarActivity> calendarActivities = new ArrayList<>();
 
         Database activities = new Database("upcomingActivities");

@@ -11,6 +11,8 @@
 
 #accountInfo{
     -fx-background-color: #5e5e5e;
+    -fx-padding: 20px;
+    -fx-background-radius: 20px;
 }
 #savingsMonth{
     -fx-background-color: #5e5e5e;

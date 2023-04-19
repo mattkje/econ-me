@@ -5,10 +5,15 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Predicate;
 
+import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -21,6 +26,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -28,6 +34,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
@@ -373,6 +380,8 @@ public class FxmlFinanceController implements Initializable {
     private Label savingsMonth;
     @FXML
     private Label savingsYear;
+    @FXML
+    private ImageView gov1;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -444,6 +453,25 @@ public class FxmlFinanceController implements Initializable {
                 yearlyAmount += t.getAmount();
             }
         }
+
+        ScaleTransition scale3 = new ScaleTransition();
+        RotateTransition rotation3 = new RotateTransition();
+
+        scale3.setNode(gov1);
+        scale3.setDuration(Duration.millis(5000));
+        scale3.setCycleCount(TranslateTransition.INDEFINITE);
+        scale3.setByX(0.2);
+        scale3.setByY(0.2);
+        scale3.setAutoReverse(true);
+        scale3.play();
+        rotation3.setNode(gov1);
+        rotation3.setDuration(Duration.millis(7000));
+        rotation3.setCycleCount(TranslateTransition.INDEFINITE);
+        rotation3.setFromAngle(-10);
+        rotation3.setToAngle(10);
+        rotation3.setAutoReverse(true);
+        rotation3.play();
+
 
         savingsYear.setText(yearlyAmount + "");
 
@@ -599,6 +627,14 @@ public class FxmlFinanceController implements Initializable {
         Database database = new Database("upcomingActivities");
         ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
         LocalDate currentDate = LocalDate.now();
+
+        ArrayList<CalendarActivity> upcomingActivities = new ArrayList<>();
+        for (CalendarActivity activity : calendarActivityArrayList) {
+            if (!activity.getDate().isBefore(currentDate)) {
+                upcomingActivities.add(activity);
+            }
+        }
+
         LocalDate[] lastThreeMonths = new LocalDate[3];
         for (int i = 0; i < 3; i++) {
             lastThreeMonths[i] = currentDate.minusMonths(i);
@@ -621,11 +657,12 @@ public class FxmlFinanceController implements Initializable {
         upcomingActivityBox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 19px; -fx-font-weight: bold");
 
         // add the data to the table view
-        upcomingActivityBox.setItems(FXCollections.observableArrayList(calendarActivityArrayList));
+        upcomingActivityBox.setItems(FXCollections.observableArrayList(upcomingActivities));
 
 
-        LocalDate today = LocalDate.now();
-        todaysDate.setText(String.valueOf(today));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy");
+        String formattedDate = formatter.format(today);
+        todaysDate.setText(formattedDate);
 
     }
 
@@ -681,16 +718,23 @@ public class FxmlFinanceController implements Initializable {
         Map<Integer, List<CalendarActivity>> calendarActivityMap = new HashMap<>();
 
         for (CalendarActivity activity : calendarActivities) {
-            int activityDate = activity.getDate().getDayOfMonth();
-            if (!calendarActivityMap.containsKey(activityDate)) {
-                calendarActivityMap.put(activityDate, List.of(activity));
-            } else {
-                List<CalendarActivity> oldListByDate = calendarActivityMap.get(activityDate);
+            int activityMonth = activity.getDate().getMonthValue();
+            Date date = new Date();
+            LocalDate localDate = date. toInstant(). atZone(ZoneId. systemDefault()). toLocalDate();
+            int month = localDate. getMonthValue();
+            if (activityMonth == month){
+                int activityDate = activity.getDate().getDayOfMonth();
+                if (!calendarActivityMap.containsKey(activityDate)) {
+                    calendarActivityMap.put(activityDate, List.of(activity));
+                } else {
+                    List<CalendarActivity> oldListByDate = calendarActivityMap.get(activityDate);
 
-                List<CalendarActivity> newList = new ArrayList<>(oldListByDate);
-                newList.add(activity);
-                calendarActivityMap.put(activityDate, newList);
+                    List<CalendarActivity> newList = new ArrayList<>(oldListByDate);
+                    newList.add(activity);
+                    calendarActivityMap.put(activityDate, newList);
+                }
             }
+
         }
         return calendarActivityMap;
     }

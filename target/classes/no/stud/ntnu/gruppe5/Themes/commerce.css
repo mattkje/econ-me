@@ -1,5 +1,5 @@
 * {
-    -fx-primary-color: #0998ce;
+    -fx-primary-color: #007eb0;
     -fx-secondary-color: #57d3ec;
     -fx-custom-color: financeColorString;
 
@@ -22,7 +22,10 @@
 
 #accountInfo{
     -fx-background-color: #D6D6D6;
+    -fx-padding: 20px;
+    -fx-background-radius: 20px;
 }
+
 #savingsMonth{
     -fx-background-color: #D6D6D6;
 }
