@@ -3,8 +3,16 @@
 // Starting version: 0.1 - For every feature update add .1 (0.1 --> 0.2) - For every fix add .01 (0.1 --> 0.11)
 
 // Version 0.1
-    - 
+    - Added transaction object with the following parameters
+        - Date, Description,Amount,Category, Sender, IsIncome
+            - IsIncome categorises if the given transaction is an income or not
+    - Added a Database Class allowing for reading and writing of .txt database files and writing them as a list of transactions
+    - Completed first edition of a login screen
+
+// Version 0.2
+
     -
     -
     -
-    -
+    
+
