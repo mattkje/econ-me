@@ -1,17 +1,15 @@
 package no.stud.ntnu.gruppe5.logic;
 
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 
 public class FinancialHealth {
     private String date;
     private double value;
 
     public FinancialHealth(LocalDateTime date, double value){
-        this.date = getDateAndTime().toString();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        this.date = formatter.format(date);
         this.value = value;
     }
 
@@ -39,11 +37,6 @@ public class FinancialHealth {
         value = addedValue;
     }
 
-    public String getDateAndTime() {
-        LocalDateTime dateTime = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        return formatter.format(dateTime);
-    }
 
     /**
      * Converts the object to a string to be added to a database.
@@ -51,4 +44,5 @@ public class FinancialHealth {
     public String toDatabaseFormat() {
         return this.getDate() + "," + this.value;
     }
+
 }

@@ -273,7 +273,7 @@ public class Database {
     }
 
     public List<FinancialHealth> readFinancialHealthFromFile() {
-        List<FinancialHealth> financialHealthList = new ArrayList<>();
+        List<FinancialHealth> financialHealthList = new ArrayList<>(10);
         BufferedReader bufferedReader = null;
         try {
             // Sets file location

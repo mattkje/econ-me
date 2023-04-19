@@ -3,6 +3,7 @@ package no.stud.ntnu.gruppe5.ui;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Predicate;
@@ -42,6 +43,8 @@ import no.stud.ntnu.gruppe5.logic.*;
 public class FxmlCommerceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
+
+    private ObservableList<FinancialHealth> observableListFH;
 
     //
     ZonedDateTime dateFocus;
@@ -370,6 +373,106 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private Label savingsYear;
 
+    @FXML
+    private Label dateValue1;
+    @FXML
+    private DoubleField lastValue1;
+    @FXML
+    private Label dateValue2;
+    @FXML
+    private DoubleField lastValue2;
+    @FXML
+    private Label dateValue3;
+    @FXML
+    private DoubleField lastValue3;
+    @FXML
+    private Label dateValue4;
+    @FXML
+    private DoubleField lastValue4;
+    @FXML
+    private Label dateValue5;
+    @FXML
+    private DoubleField lastValue5;
+    @FXML
+    private Label dateValue6;
+    @FXML
+    private DoubleField lastValue6;
+    @FXML
+    private Label dateValue7;
+    @FXML
+    private DoubleField lastValue7;
+    @FXML
+    private Label dateValue8;
+    @FXML
+    private DoubleField lastValue8;
+    @FXML
+    private Label dateValue9;
+    @FXML
+    private DoubleField lastValue9;
+    @FXML
+    private Label dateValue10;
+    @FXML
+    private DoubleField lastValue10;
+
+    public void newFinancialHealth(ActionEvent event)throws IOException{
+
+        // Create a GridPane to hold the controls
+        GridPane gridPane = new GridPane();
+        gridPane.setPrefSize(350, 300);
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(10));
+
+        //Add an error message
+        Label errorMessage = new Label();
+        errorMessage.setText("");
+        errorMessage.setTextFill(Color.color(1, 0, 0));
+        gridPane.add(errorMessage, 1, 0);
+
+        // Add a DoubleField for amount.
+        DoubleField valueDoubleField = new DoubleField();
+        gridPane.add(new Label("Value:"), 0, 3);
+        gridPane.add(valueDoubleField, 1, 3);
+
+        // Create a button to submit the form
+        Button submitButton = new Button("Submit");
+        submitButton.setOnAction(event2 -> {
+            double value = 0.0;
+            if (!valueDoubleField.getText().isEmpty()) {
+                value = Double.parseDouble(valueDoubleField.getText());
+            }
+
+            if (value == 0.0) {
+                errorMessage.setText("All fields must be filled");
+            } else {
+                if (value < 0) {
+                    value = -value;
+                }
+                FinancialHealth financialHealth =
+                        new FinancialHealth(LocalDateTime.now(), value);
+                Database database = new Database("financialHealth");
+                database.writeFinancialHealthToFile(financialHealth);
+                observableListFH.add(financialHealth);
+                ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+            }
+        });
+
+        // Add the button to the GridPane
+        gridPane.add(submitButton, 1, 6);
+
+        // Create a new Scene with the GridPane as the root node
+        Scene scene = new Scene(gridPane);
+
+        // Create a new Stage to hold the Scene
+        Stage popupStage = new Stage();
+        popupStage.setScene(scene);
+
+        // Set the title of the Stage and show it
+        popupStage.setTitle("Add expense");
+        popupStage.setResizable(false);
+        popupStage.show();
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
@@ -387,6 +490,30 @@ public class FxmlCommerceController implements Initializable {
 
         Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
+
+        Database databaseFinancialHealth = new Database("financialHealth");
+        int size = databaseFinancialHealth.readFinancialHealthFromFile().size();
+        dateValue1.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-1).getDate());
+        lastValue1.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-1).getValue()));
+        dateValue2.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-2).getDate());
+        lastValue2.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-2).getValue()));
+        dateValue3.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-3).getDate());
+        lastValue3.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-3).getValue()));
+        dateValue4.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-4).getDate());
+        lastValue4.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-4).getValue()));
+        dateValue5.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-5).getDate());
+        lastValue5.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-5).getValue()));
+        dateValue6.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-6).getDate());
+        lastValue6.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-6).getValue()));
+        dateValue7.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-7).getDate());
+        lastValue7.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-7).getValue()));
+        dateValue8.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-8).getDate());
+        lastValue8.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-8).getValue()));
+        dateValue9.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-9).getDate());
+        lastValue9.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-9).getValue()));
+        dateValue10.setText(databaseFinancialHealth.readFinancialHealthFromFile().get(size-10).getDate());
+        lastValue10.setText(Double.toString(databaseFinancialHealth.readFinancialHealthFromFile().get(size-10).getValue()));
+
 
         this.observableList = FXCollections.observableArrayList();
         observableList.addAll(
