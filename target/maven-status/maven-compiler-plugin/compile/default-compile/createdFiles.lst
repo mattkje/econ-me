@@ -1,13 +1,14 @@
 no\stud\ntnu\gruppe5\ui\FxmlFinanceController.class
 no\stud\ntnu\gruppe5\ui\FxmlCommerceController.class
 no\stud\ntnu\gruppe5\logic\FinancialHealth.class
+no\stud\ntnu\gruppe5\ui\Main.class
 no\stud\ntnu\gruppe5\logic\Database.class
 no\stud\ntnu\gruppe5\logic\commerceInvoices.class
 no\stud\ntnu\gruppe5\ui\FxmlLoginController.class
 no\stud\ntnu\gruppe5\logic\CalendarActivity.class
 no\stud\ntnu\gruppe5\logic\DoubleField.class
 no\stud\ntnu\gruppe5\logic\Transaction.class
-no\stud\ntnu\gruppe5\Main.class
+no\stud\ntnu\gruppe5\MainLauncher.class
 no\stud\ntnu\gruppe5\ui\FxmlSettingsController.class
 no\stud\ntnu\gruppe5\ui\FxmlMainMenuController.class
 no\stud\ntnu\gruppe5\logic\TransactionList.class

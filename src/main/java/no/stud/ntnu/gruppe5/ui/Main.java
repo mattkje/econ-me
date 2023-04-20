@@ -1,4 +1,4 @@
-package no.stud.ntnu.gruppe5;
+package no.stud.ntnu.gruppe5.ui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

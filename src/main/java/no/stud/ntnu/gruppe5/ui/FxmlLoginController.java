@@ -20,7 +20,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import no.stud.ntnu.gruppe5.Main;
 
 /**
  * Controller for the login page of the application.

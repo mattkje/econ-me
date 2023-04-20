@@ -7,13 +7,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
-import java.time.format.TextStyle;
-import java.time.temporal.ChronoField;
 import java.util.*;
 import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
-import java.util.regex.Pattern;
 
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
@@ -41,11 +36,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.util.StringConverter;
-import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.*;
-
-import javax.swing.*;
 
 
 /**

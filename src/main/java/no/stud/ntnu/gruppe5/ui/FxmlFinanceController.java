@@ -1,7 +1,5 @@
 package no.stud.ntnu.gruppe5.ui;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
@@ -20,7 +18,6 @@ import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.fxml.LoadException;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -35,7 +32,6 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import no.stud.ntnu.gruppe5.Main;
 import no.stud.ntnu.gruppe5.logic.CalendarActivity;
 import no.stud.ntnu.gruppe5.logic.Database;
 import no.stud.ntnu.gruppe5.logic.DoubleField;
