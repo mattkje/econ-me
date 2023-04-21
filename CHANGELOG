@@ -11,8 +11,28 @@
 
 // Version 0.2
 
-    -
-    -
-    -
+    - Added new fxml files and database files for each account
+    - Added user login functionality with valid parameters
+    - Fixed error with scene switching
+
+// Version 0.3
+
+    - Changed database structure to only inclue ONE file per section
+    - Added transaction filtering functionality
+    - Added two more menu screens (Finance & me and Commerce & me)
+    - Updated GUI in financeMe.fxml
+
+// Version 0.4
+
+    - Updated JavaFX
+    - Added balance object with the following parameters
+        - Date, balance
+
+// Version 0.5
+
+    - Added Calendar
+    - Updated GUI financeMe.fxml and commerceMe.fxml
+    - Updated Login page
+    - Updated Main Menu GUI
     
 
