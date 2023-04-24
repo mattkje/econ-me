@@ -11,3 +11,5 @@
 2023-01-02,Husleie,6000.0,rent,Johan Hagen,false
 2023-04-03,Husleie,6000.0,Rent,Adolph H.,false
 2023-03-17,Haakons Bluse,1120.9,Personal care,HM,true
+2023-04-23,Lottery,3242034.0,Gifts,Norsk Tipping,true
+2023-04-10,323,213.0,Work,213,true

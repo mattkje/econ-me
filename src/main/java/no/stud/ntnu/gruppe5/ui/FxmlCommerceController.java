@@ -4,10 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Predicate;
@@ -23,6 +20,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.StackedBarChart;
@@ -30,6 +28,8 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -49,7 +49,7 @@ public class FxmlCommerceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
 
-    private String currencyAsString;
+    public String currencyAsString;
 
     //
     ZonedDateTime dateFocus;
@@ -71,8 +71,6 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private StackedBarChart<String, Double> editBudgetGraph;
 
-    @FXML
-    private StackedBarChart<String, Double> editBudgetGraph2;
 
 
     private boolean isDarkTheme = false;
@@ -103,15 +101,122 @@ public class FxmlCommerceController implements Initializable {
         m.selectEdition(new Stage());
     }
 
+
     @FXML
-    private Label currency;
+    private Label currency1;
+    @FXML
+    private Label currency2;
+    @FXML
+    private Label currency3;
+    @FXML
+    private Label currency4;
+    @FXML
+    private Label currency5;
+    @FXML
+    private Label currency6;
+    @FXML
+    private Label currency7;
+    @FXML
+    private Label currency8;
+    @FXML
+    private Label currency9;
+    @FXML
+    private Label currency10;
+    @FXML
+    private Label currency11;
+    @FXML
+    private Label currency12;
+    @FXML
+    private Label currency13;
+    @FXML
+    private Label currency14;
+    @FXML
+    private Label currency15;
+    @FXML
+    private Label currency16;
+    @FXML
+    private Label currency17;
+    @FXML
+    private Label currency18;
+    @FXML
+    private Label currency19;
+    @FXML
+    private Label currency20;
+    @FXML
+    private Label currency21;
+    @FXML
+    private Label currency22;
+    @FXML
+    private Label currency23;
+    @FXML
+    private Label currency24;
+    @FXML
+    private Label currency25;
+    @FXML
+    private Label currency26;
+    @FXML
+    private Label currency27;
+    @FXML
+    private Label currency28;
+    @FXML
+    private Label currency29;
+    @FXML
+    private Label currency30;
+    @FXML
+    private Label currency31;
+    @FXML
+    private Label currency32;
+    @FXML
+    private Label currency33;
+    @FXML
+    private Label currency34;
+    @FXML
+    private Label currency35;
+    @FXML
+    private Label currency36;
     public String setCurrency() throws IOException{
         Path filePath = Path.of("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
         byte[] fileBytes = Files.readAllBytes(filePath);
         String currencyAsString = new String(fileBytes);
-        currency.setText(currencyAsString);
+        currency1.setText(currencyAsString);
+        currency2.setText(currencyAsString);
+        currency3.setText(currencyAsString);
+        currency4.setText(currencyAsString);
+        currency5.setText(currencyAsString);
+        currency6.setText(currencyAsString);
+        currency7.setText(currencyAsString);
+        currency8.setText(currencyAsString);
+        currency9.setText(currencyAsString);
+        currency10.setText(currencyAsString);
+        currency11.setText(currencyAsString);
+        currency12.setText(currencyAsString);
+        currency13.setText(currencyAsString);
+        currency14.setText(currencyAsString);
+        currency15.setText(currencyAsString);
+        currency16.setText(currencyAsString);
+        currency17.setText(currencyAsString);
+        currency18.setText(currencyAsString);
+        currency19.setText(currencyAsString);
+        currency20.setText(currencyAsString);
+        currency21.setText(currencyAsString);
+        currency22.setText(currencyAsString);
+        currency23.setText(currencyAsString);
+        currency24.setText(currencyAsString);
+        currency25.setText(currencyAsString);
+        currency26.setText(currencyAsString);
+        currency27.setText(currencyAsString);
+        currency28.setText(currencyAsString);
+        currency29.setText(currencyAsString);
+        currency30.setText(currencyAsString);
+        currency31.setText(currencyAsString);
+        currency32.setText(currencyAsString);
+        currency33.setText(currencyAsString);
+        currency34.setText(currencyAsString);
+        currency35.setText(currencyAsString);
+        currency36.setText(currencyAsString);
         return currencyAsString;
     }
+
 
     /**
      * Allows the user to add income to the transactionList .
@@ -173,7 +278,6 @@ public class FxmlCommerceController implements Initializable {
         submitButton.setOnAction(event2 -> {
             Double amount = 0.0;
             LocalDate date = datePicker.getValue();
-            System.out.println(date);
             String description = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
                 amount = Double.valueOf(amountDoubleField.getText());
@@ -193,6 +297,8 @@ public class FxmlCommerceController implements Initializable {
                 Database database = new Database("commerceTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
+                populateBudget();
+                populateEditBudgetGraph();
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -255,8 +361,8 @@ public class FxmlCommerceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Rent", "Utilities", "Food", "Insurance"
-                , "Kindergarten", "Personal care", "Subscriptions", "Luxuries", "Savings", "Other");
+        comboBox.getItems().addAll("Rent", "Utilities", "Payments", "Insurance"
+                , "Employee", "Inventory", "Subscriptions", "Luxuries", "Savings", "Other");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
         gridPane.add(comboBox, 1, 4);
@@ -272,7 +378,6 @@ public class FxmlCommerceController implements Initializable {
         submitButton.setOnAction(event2 -> {
             Double amount = 0.0;
             LocalDate date = datePicker.getValue();
-            System.out.println(date);
             String description = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
                 amount = Double.valueOf(amountDoubleField.getText());
@@ -289,9 +394,11 @@ public class FxmlCommerceController implements Initializable {
                 }
                 Transaction transaction1 =
                         new Transaction(date, description, amount, category, sender, false);
-                Database database = new Database("personalTransactions");
+                Database database = new Database("commerceTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
+                populateBudget();
+                populateEditBudgetGraph();
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -345,13 +452,13 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private DoubleField utilities;
     @FXML
-    private DoubleField food;
+    private DoubleField payments;
     @FXML
     private DoubleField insurance;
     @FXML
-    private DoubleField kindergarten;
+    private DoubleField employee;
     @FXML
-    private DoubleField personal;
+    private DoubleField inventory;
     @FXML
     private DoubleField subscriptions;
     @FXML
@@ -365,13 +472,13 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private TextField lastUtilities;
     @FXML
-    private TextField lastFood;
+    private TextField lastPayments;
     @FXML
     private TextField lastInsurance;
     @FXML
-    private TextField lastKindergarten;
+    private TextField lastEmployee;
     @FXML
-    private TextField lastPersonal;
+    private TextField lastInventory;
     @FXML
     private TextField lastSubscriptions;
     @FXML
@@ -470,7 +577,7 @@ public class FxmlCommerceController implements Initializable {
                         new FinancialHealth(LocalDateTime.now(), value);
                 Database database = new Database("financialHealth");
                 database.writeFinancialHealthToFile(financialHealth);
-                //observableListFH.add(financialHealth);
+                updateFinancialHealth();
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -548,70 +655,7 @@ public class FxmlCommerceController implements Initializable {
         xAxis.setTickLabelsVisible(false);
 
         updateFinancialHealth();
-
-        Database database = new Database("commerceTransactions");
-        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
-
-        this.observableList = FXCollections.observableArrayList();
-        observableList.addAll(
-                database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
-        transaction.setItems(observableList);
-        transaction.getSortOrder().add(date);
-
-        // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
-
-        Database budgetDatabase = new Database("commerceBudget");
-        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
-        List<DoubleField> fieldList =
-                Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
-                        luxury, savings, other);
-        int index = 0;
-        for (DoubleField d : fieldList) {
-            d.setText(budgetList.get(index));
-            index++;
-        }
-        List<TextField> textFieldList = Arrays.asList(lastRent, lastUtilities, lastFood, lastInsurance
-                , lastKindergarten, lastPersonal, lastSubscriptions
-                , lastLuxury, lastSavings, lastOther);
-
-        index = 0;
-        for (TextField t : textFieldList) {
-            t.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getExpensesByCategory().get(index)));
-            t.setDisable(true);
-            index++;
-        }
-        List<TextField> incomeList = Arrays.asList(work, investments, gifts);
-        index = 0;
-        for (TextField f : incomeList) {
-            f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
-            index++;
-        }
-
-        double monthlyAmount = 0.0;
-        ArrayList<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
-        for (Transaction t : monthlyAmountList) {
-            monthlyAmount += t.getAmount();
-        }
-
-        savingsMonth.setText(monthlyAmount + "");
-        if (savingsMonth.getText().contains("-")){
-            savingsMonth.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
-        }
-
-        double yearlyAmount = 0.0;
-        TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
-        for (int i = 0; i < 12; i++) {
-            // TODO: Endre 2023 til noe mer dynamisk
-            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, 2023);
-            for (Transaction t : monthlyList) {
-                yearlyAmount += t.getAmount();
-            }
-        }
-
-        savingsYear.setText(yearlyAmount + "");
-        if (savingsYear.getText().contains("-")){
-            savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
-        }
+        populateBudget();
 
         TranslateTransition translate1 = new TranslateTransition();
         TranslateTransition translate2 = new TranslateTransition();
@@ -669,6 +713,89 @@ public class FxmlCommerceController implements Initializable {
 
     }
 
+    /**
+     * FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
+     */
+    public void populateBudget(){
+
+        Database database = new Database("commerceTransactions");
+        account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
+
+        this.observableList = FXCollections.observableArrayList();
+        observableList.addAll(
+                database.convertFiletoArrayListOfTransactions().getTransactionArrayList());
+        transaction.setItems(observableList);
+        transaction.getSortOrder().add(date);
+        Database budgetDatabase = new Database("commerceBudget");
+        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
+        List<DoubleField> fieldList =
+                Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions,
+                        luxury, savings, other);
+        int index = 0;
+        for (DoubleField d : fieldList) {
+            d.setText(budgetList.get(index));
+            index++;
+        }
+        List<TextField> textFieldList = Arrays.asList(lastRent, lastUtilities, lastPayments, lastInsurance
+                , lastEmployee, lastInventory, lastSubscriptions
+                , lastLuxury, lastSavings, lastOther);
+
+        index = 0;
+        for (TextField t : textFieldList) {
+            t.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getExpensesByCategory().get(index)));
+            t.setDisable(true);
+            index++;
+        }
+        List<TextField> incomeList = Arrays.asList(grossProfit, goods, revenue);
+        index = 0;
+        for (TextField f : incomeList) {
+            f.setText(String.valueOf(database.convertFiletoArrayListOfTransactions().getIncomesByCategory().get(index)));
+            index++;
+        }
+
+        double monthlyAmount = 0.0;
+        ArrayList<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
+        for (Transaction t : monthlyAmountList) {
+            monthlyAmount += t.getAmount();
+        }
+
+        savingsMonth.setText(monthlyAmount + "");
+        if (savingsMonth.getText().contains("-")){
+            savingsMonth.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
+
+        double yearlyAmount = 0.0;
+        TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
+        for (int i = 0; i < 12; i++) {
+            int currentYear = Year.now().getValue();
+            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, currentYear);
+            for (Transaction t : monthlyList) {
+                yearlyAmount += t.getAmount();
+            }
+        }
+
+        savingsYear.setText(yearlyAmount + "");
+        if (savingsYear.getText().contains("-")){
+            savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
+        ContextMenu contextMenu = new ContextMenu();
+        MenuItem deleteMenuItem = new MenuItem("Delete");
+        deleteMenuItem.setOnAction(event -> {
+            Database database1 = new Database("commerceTransactions");
+            // Get the selected item and remove it from the observable list
+            Transaction selectedItem = transaction.getSelectionModel().getSelectedItem();
+            observableList.remove(selectedItem);
+            System.out.println(selectedItem);
+
+            // Delete the item from the database
+            //database1.deleteTransaction(selectedItem);
+        });
+        contextMenu.getItems().add(deleteMenuItem);
+
+        // Set the context menu on the table view
+        transaction.setContextMenu(contextMenu);
+    }
+
     @FXML
     private DoubleField grossIncome;
     @FXML
@@ -676,7 +803,7 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private DoubleField currentTax;
     @FXML
-    private DoubleField netIncome;
+    private Label netIncome;
 
 
     public void refresh(){
@@ -697,8 +824,21 @@ public class FxmlCommerceController implements Initializable {
         }
         currentTax.setText(Double.toString(gross/100*percent));
         netIncome.setText(Double.toString(gross-currentTax.getDouble()));
-        System.out.println(currentTax.getText() + netIncome.getText()  + grossIncome.getText() );
+
+        ContextMenu contextMenu = new ContextMenu();
+        MenuItem copyMenuItem = new MenuItem("Copy");
+        copyMenuItem.setOnAction(event -> {
+            String netIncomeText = netIncome.getText();
+            Clipboard clipboard = Clipboard.getSystemClipboard();
+            ClipboardContent content = new ClipboardContent();
+            content.putString(netIncomeText);
+            clipboard.setContent(content);
+        });
+        contextMenu.getItems().add(copyMenuItem);
+        // set the context menu to the TextField or any other node you want to attach it to
+        netIncome.setContextMenu(contextMenu);
     }
+
 
 
     public void populateEditBudgetGraph() {
@@ -712,7 +852,6 @@ public class FxmlCommerceController implements Initializable {
         }
 
         editBudgetGraph.getData().clear();
-        //editBudgetGraph2.getData().clear();
         String expensesCategory = "Expenses";
         String incomeCategory = "Income";
 
@@ -723,14 +862,13 @@ public class FxmlCommerceController implements Initializable {
             for (Transaction t : tl) {
                 filteredTransactions.addTransactions(t);
             }
-            //System.out.println(filteredTransactions.getTransactionArrayList());
+
             ArrayList<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
             ArrayList<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
 
 
             double totalIncome = monthlyIncome.stream().mapToDouble(Transaction::getAmount).sum();
             double totalExpenses = monthlyExpenses.stream().mapToDouble(Transaction::getAmount).sum();
-            //System.out.println(month.getMonth() + " " + totalIncome + " " + totalExpenses);
 
             XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
             expensesSeries.setName(expensesCategory + " " + month.getMonth());
@@ -742,7 +880,6 @@ public class FxmlCommerceController implements Initializable {
             incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + month.getMonth(), totalIncome));
 
             editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
-            //editBudgetGraph2.getData().addAll(expensesSeries, incomeSeries);
 
         }
     }
@@ -825,7 +962,6 @@ public class FxmlCommerceController implements Initializable {
                         dateBox.getChildren().add(date);
                         stackPane.getChildren().add(dateBox);
 
-                        System.out.println(currentDate);
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
                         if (calendarActivities != null) {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
@@ -969,7 +1105,7 @@ public class FxmlCommerceController implements Initializable {
 
         List<CalendarActivity> calendarActivities = new ArrayList<>();
 
-        Database activities = new Database("upcomingActivities");
+        Database activities = new Database("upcomingCommerceActivities");
 
         calendarActivities = activities.convertFiletoArrayListOfActivities();
 
@@ -980,8 +1116,8 @@ public class FxmlCommerceController implements Initializable {
 
 
     public void setBudget(ActionEvent actionEvent) {
-        Database budgetDatabase = new Database("budget");
-        List<DoubleField> fieldList = Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions, luxury, savings, other);
+        Database budgetDatabase = new Database("commerceBudget");
+        List<DoubleField> fieldList = Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions, luxury, savings, other);
         int index = 0;
         ArrayList<String> stringArrayList = new ArrayList<String>();
 
@@ -1038,11 +1174,12 @@ public class FxmlCommerceController implements Initializable {
                 errorMessage.setText("All fields must be filled");
             } else {
                 CalendarActivity calendarActivity1 = new CalendarActivity(date, activityTitle, activityText);
-                Database database = new Database("upcomingActivities");
+                Database database = new Database("upcomingCommerceActivities");
                 database.writeActivityToFile(calendarActivity1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
+
 
         // Add the button to the GridPane
         gridPane.add(submitButton, 1, 6);

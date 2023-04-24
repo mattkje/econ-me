@@ -15,11 +15,18 @@
     -fx-background-radius: 20px;
 }
 #savingsMonth{
-    -fx-background-color: #5e5e5e;
+    -fx-background-color: #918f8f;
 }
 
 #savingsYear{
+    -fx-background-color: #918f8f;
+}
+
+#budgetGrid{
     -fx-background-color: #5e5e5e;
+    -fx-background-radius: 40px;
+    -fx-padding: 20;
+    -fx-vgap: 10;
 }
 
 .tool-bar{

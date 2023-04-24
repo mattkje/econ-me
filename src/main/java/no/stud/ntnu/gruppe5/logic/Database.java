@@ -308,4 +308,5 @@ public class Database {
         writer.write(currency);
         writer.close();
     }
+
 }

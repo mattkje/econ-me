@@ -1,0 +1,133 @@
+
+h	java:S112Š"FDefine and throw a dedicated exception instead of using a generic one.(Ò‚Òéüÿÿÿÿ8ÅÇĞšû0
+|
+java:S2293ÿ"YReplace the type specification in this constructor call with the diamond operator ("<>").(ê–‹¦ıÿÿÿÿ8¹Üîšû0
+w
+java:S2293€"YReplace the type specification in this constructor call with the diamond operator ("<>").(ÛñèÃ8ºÜîšû0
+w
+java:S2293"YReplace the type specification in this constructor call with the diamond operator ("<>").(û‰®„8»Üîšû0
+w
+java:S2293‚"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ö­•ø8¼Üîšû0
+w
+java:S2293ƒ"YReplace the type specification in this constructor call with the diamond operator ("<>").(©µÛ¥8¼Üîšû0
+|
+java:S2293â"YReplace the type specification in this constructor call with the diamond operator ("<>").(õâ©•úÿÿÿÿ8ÉÇĞšû0
+~
+java:S1192İ"[Define a constant instead of duplicating this literal "upcomingCommerceActivities" 3 times.(À§ÚÏùÿÿÿÿ8ËÇĞšû0
+p
+java:S1192ÿ"MDefine a constant instead of duplicating this literal "Description:" 4 times.(øè’şÿÿÿÿ8ËÇĞšû0
+‹
+java:S1192¬"mDefine a constant instead of duplicating this literal "/no/stud/ntnu/gruppe5/Themes/financeDark.css" 3 times.(§³İ¡8ËÇĞšû0
+x
+java:S1192©"UDefine a constant instead of duplicating this literal "commerceTransactions" 5 times.(¼¾Ì–øÿÿÿÿ8ËÇĞšû0
+d
+java:S1192ù"FDefine a constant instead of duplicating this literal "Date:" 3 times.(¾ÿÑ8ËÇĞšû0
+o
+java:S1192ş"LDefine a constant instead of duplicating this literal "Description" 4 times.(˜„© üÿÿÿÿ8ËÇĞšû0
+}
+java:S1192¢"ZDefine a constant instead of duplicating this literal "All fields must be filled" 4 times.(¢ã‰ƒûÿÿÿÿ8ËÇĞšû0
+j
+java:S1192•"GDefine a constant instead of duplicating this literal "Submit" 4 times.(ûşšçûÿÿÿÿ8ÌÇĞšû0
+y
+java:S11044"\Make currencyAsString a static final constant or non-public and provide accessors if needed.(İ ˜ 8ÔÇĞšû0
+N
+java:S1172\",Remove this unused method parameter "event".(‰·†ûÿÿÿÿ8œúÓšû0
+I
+java:S1172a",Remove this unused method parameter "event".(åœ˜½8œúÓšû0
+g
+java:S1117´"DRename "currencyAsString" which hides the field declared at line 52.(ùóôüûÿÿÿÿ8úÓšû0
+Y
+java:S1117—";Rename "amount" which hides the field declared at line 442.(Ë™õİ8ÊÌĞšû0
+W
+java:S1117˜"9Rename "date" which hides the field declared at line 438.(Òñä¹8ÊÌĞšû0
+c
+java:S1117™"@Rename "description" which hides the field declared at line 440.(§éåÁûÿÿÿÿ8¦úÓšû0
+`
+java:S1117"=Rename "category" which hides the field declared at line 444.(ƒï“úüÿÿÿÿ8ÊÌĞšû0
+Y
+java:S1117";Rename "sender" which hides the field declared at line 446.(¤ÃâŠ8§úÓšû0
+Y
+java:S1117û";Rename "amount" which hides the field declared at line 442.(Ë™õİ8ÕÌĞšû0
+W
+java:S1117ü"9Rename "date" which hides the field declared at line 438.(Òñä¹8ÕÌĞšû0
+c
+java:S1117ı"@Rename "description" which hides the field declared at line 440.(§éåÁûÿÿÿÿ8­úÓšû0
+`
+java:S1117"=Rename "category" which hides the field declared at line 444.(ƒï“úüÿÿÿÿ8ÕÌĞšû0
+Y
+java:S1117‚";Rename "sender" which hides the field declared at line 446.(¤ÃâŠ8®úÓšû0
+
+java:S1130"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(œ“æØıÿÿÿÿ8ÛúÓšû0
+O
+java:S1172",Remove this unused method parameter "event".(œ“æØıÿÿÿÿ8±úÓšû0
+c
+java:S3252"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ƒèÎÇ8»úÓšû0
+c
+java:S3252£"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ÏÚòÈ8¼úÓšû0
+h
+java:S3252©"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(ĞÛäãùÿÿÿÿ8¼úÓšû0
+h
+java:S3252¯"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(åÍ›ãûÿÿÿÿ8½úÓšû0
+h
+java:S3252¶"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(¼å½·øÿÿÿÿ8½úÓšû0
+c
+java:S3252½"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(¢¿Å‚8½úÓšû0
+c
+java:S3252Ä"EUse static access with "javafx.animation.Animation" for "INDEFINITE".(µØÏº8¾úÓšû0
+L
+java:S1481".Remove this unused "database1" local variable.(Úàá8¥¯Å›û0
+V	java:S106”"9Replace this use of System.out or System.err by a logger.(¢Ã¡Œ8ÃúÓšû0
+Y	java:S125—"<This block of commented-out lines of code should be removed.(­¡Ó8¦¯Å›û0
+V
+java:S1117Û"9Rename "month" which hides the field declared at line 62.(‘ó¿\8ÆúÓšû0
+^
+java:S1117‚"@Rename "transaction" which hides the field declared at line 436.(†ûö¸8ÉúÓšû0
+p
+java:S3776‰"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(Ê¿éª8ÊúÓšû0
+\
+java:S1117´"9Rename "date" which hides the field declared at line 438.(Ùª‘Âùÿÿÿÿ8ÍúÓšû0
+^	java:S125·"<This block of commented-out lines of code should be removed.(Íéôçûÿÿÿÿ8ÎúÓšû0
+Y	java:S125¾"<This block of commented-out lines of code should be removed.(µ©Ø€8ÏúÓšû0
+Z
+java:S1117â"<Rename "activity" which hides the field declared at line 78.(‡€°Ù8ÑúÓšû0
+\
+java:S1117"9Rename "today" which hides the field declared at line 57.(ô“æÚşÿÿÿÿ8ÓúÓšû0
+X	java:S125œ"<This block of commented-out lines of code should be removed.(ˆ¤a8ÕúÓšû0
+O
+java:S1602",Remove useless curly braces around statement(¸‘­•úÿÿÿÿ8ÕúÓšû0
+J
+java:S1602¡",Remove useless curly braces around statement(‹´µ¬8ÕúÓšû0
+J
+java:S1481­",Remove this unused "respons" local variable.(ÔÔæï8×úÓšû0
+_
+java:S1117º"<Rename "activity" which hides the field declared at line 78.(¥ÁÌùÿÿÿÿ8ØúÓšû0
+\
+java:S1117¼"9Rename "date" which hides the field declared at line 438.(”Ç©šùÿÿÿÿ8ØúÓšû0
+\
+java:S1117¾"9Rename "month" which hides the field declared at line 62.(Öì””şÿÿÿÿ8ÙúÓšû0
+d
+java:S1854Ò"FRemove this useless assignment to local variable "calendarActivities".(Ûµñ8ÚúÓšû0
+U
+java:S1172Ş"2Remove this unused method parameter "actionEvent".(¿Ê°•ùÿÿÿÿ8ÚúÓšû0
+H
+java:S1481á"*Remove this unused "index" local variable.(ìüà·8ÛúÓšû0
+
+java:S1130î"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(öÚß´ùÿÿÿÿ8£çîšû0
+O
+java:S1172î",Remove this unused method parameter "event".(öÚß´ùÿÿÿÿ8ÛúÓšû0
+W
+java:S1117‘	"9Rename "date" which hides the field declared at line 438.(Òñä¹8ÍĞšû0
+a
+java:S1117’	"CRename "activityTitle" which hides the field declared at line 1132.(ìó8ÍĞšû0
+e
+java:S1117“	"BRename "activityText" which hides the field declared at line 1130.(à†Âèşÿÿÿÿ8İúÓšû0
+Q
+java:S1068L"/Remove this unused "isDarkTheme" private field.(âË¢úúÿÿÿÿ8ÍĞšû0
+Q
+java:S1068M"/Remove this unused "newActivity" private field.(ÏÔëóøÿÿÿÿ8ÍĞšû0
+I
+java:S1068N",Remove this unused "activity" private field.(Ù¸¹‘8ßúÓšû0
+S
+java:S1068ê"0Remove this unused "activityText" private field.(Ş¡šúÿÿÿÿ8ßúÓšû0
+T
+java:S1068ì"1Remove this unused "activityTitle" private field.(Ê¤¹¤ıÿÿÿÿ8ßúÓšû0

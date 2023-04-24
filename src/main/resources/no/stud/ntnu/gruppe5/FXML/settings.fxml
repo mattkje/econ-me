@@ -110,11 +110,11 @@
    <top>
       <ToolBar fx:id="toolBar" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <items>
-            <Label style="-fx-text-fill: white;" text="Settings" textFill="WHITE">
-               <font>
-                  <Font name="Segoe UI Semibold" size="20.0" />
-               </font>
-            </Label>
+            <ImageView fitHeight="26.0" fitWidth="127.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Media/Settings.png" />
+               </image>
+            </ImageView>
             <HBox HBox.hgrow="ALWAYS" />
           <Button mnemonicParsing="false" onAction="#back" style="-fx-background-color: transparent;">
                <graphic>

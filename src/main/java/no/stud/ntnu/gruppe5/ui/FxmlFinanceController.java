@@ -2,7 +2,10 @@ package no.stud.ntnu.gruppe5.ui;
 
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -99,6 +102,66 @@ public class FxmlFinanceController implements Initializable {
         m.selectEdition(new Stage());
     }
 
+    @FXML private Label currency1;
+    @FXML private Label currency2;
+    @FXML private Label currency3;
+    @FXML private Label currency4;
+    @FXML private Label currency5;
+    @FXML private Label currency6;
+    @FXML private Label currency7;
+    @FXML private Label currency8;
+    @FXML private Label currency9;
+    @FXML private Label currency10;
+    @FXML private Label currency11;
+    @FXML private Label currency12;
+    @FXML private Label currency13;
+    @FXML private Label currency14;
+    @FXML private Label currency15;
+    @FXML private Label currency16;
+    @FXML private Label currency17;
+    @FXML private Label currency18;
+    @FXML private Label currency19;
+    @FXML private Label currency20;
+    @FXML private Label currency21;
+    @FXML private Label currency22;
+    @FXML private Label currency23;
+    @FXML private Label currency24;
+    @FXML private Label currency25;
+    @FXML private Label currency26;
+
+    public String setCurrency() throws IOException{
+        Path filePath = Path.of("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
+        byte[] fileBytes = Files.readAllBytes(filePath);
+        String currencyAsString = new String(fileBytes);
+        currency1.setText(currencyAsString);
+        currency2.setText(currencyAsString);
+        currency3.setText(currencyAsString);
+        currency4.setText(currencyAsString);
+        currency5.setText(currencyAsString);
+        currency6.setText(currencyAsString);
+        currency7.setText(currencyAsString);
+        currency8.setText(currencyAsString);
+        currency9.setText(currencyAsString);
+        currency10.setText(currencyAsString);
+        currency11.setText(currencyAsString);
+        currency12.setText(currencyAsString);
+        currency13.setText(currencyAsString);
+        currency14.setText(currencyAsString);
+        currency15.setText(currencyAsString);
+        currency16.setText(currencyAsString);
+        currency17.setText(currencyAsString);
+        currency18.setText(currencyAsString);
+        currency19.setText(currencyAsString);
+        currency20.setText(currencyAsString);
+        currency21.setText(currencyAsString);
+        currency22.setText(currencyAsString);
+        currency23.setText(currencyAsString);
+        currency24.setText(currencyAsString);
+        currency25.setText(currencyAsString);
+        currency26.setText(currencyAsString);
+        return currencyAsString;
+    }
+
     /**
      * Allows the user to add income to the transactionList .
      * This represents both the popupwindow and the action that adds it to the txt database and list
@@ -179,6 +242,8 @@ public class FxmlFinanceController implements Initializable {
                 Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
+                populateBudget();
+                populateEditBudgetGraph();
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -278,6 +343,8 @@ public class FxmlFinanceController implements Initializable {
                 Database database = new Database("personalTransactions");
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
+                populateBudget();
+                populateEditBudgetGraph();
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }
         });
@@ -389,11 +456,39 @@ public class FxmlFinanceController implements Initializable {
         dateFocus = ZonedDateTime.now();
         today = ZonedDateTime.now();
         drawCalendar();
+        try {
+            setCurrency();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         populateEditBudgetGraph();
         populateActivityNotification();
         CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
         xAxis.setTickLabelsVisible(false);
+        populateBudget();
 
+        ScaleTransition scale3 = new ScaleTransition();
+        RotateTransition rotation3 = new RotateTransition();
+
+        scale3.setNode(gov1);
+        scale3.setDuration(Duration.millis(5000));
+        scale3.setCycleCount(TranslateTransition.INDEFINITE);
+        scale3.setByX(0.2);
+        scale3.setByY(0.2);
+        scale3.setAutoReverse(true);
+        scale3.play();
+        rotation3.setNode(gov1);
+        rotation3.setDuration(Duration.millis(7000));
+        rotation3.setCycleCount(TranslateTransition.INDEFINITE);
+        rotation3.setFromAngle(-10);
+        rotation3.setToAngle(10);
+        rotation3.setAutoReverse(true);
+        rotation3.play();
+
+
+    }
+
+    public void populateBudget(){
         Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
 
@@ -447,38 +542,16 @@ public class FxmlFinanceController implements Initializable {
         double yearlyAmount = 0.0;
         TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
         for (int i = 0; i < 12; i++) {
-            // TODO: Endre 2023 til noe mer dynamisk
-            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, 2023);
+            int currentYear = Year.now().getValue();
+            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, currentYear);
             for (Transaction t : monthlyList) {
                 yearlyAmount += t.getAmount();
             }
         }
-
-        ScaleTransition scale3 = new ScaleTransition();
-        RotateTransition rotation3 = new RotateTransition();
-
-        scale3.setNode(gov1);
-        scale3.setDuration(Duration.millis(5000));
-        scale3.setCycleCount(TranslateTransition.INDEFINITE);
-        scale3.setByX(0.2);
-        scale3.setByY(0.2);
-        scale3.setAutoReverse(true);
-        scale3.play();
-        rotation3.setNode(gov1);
-        rotation3.setDuration(Duration.millis(7000));
-        rotation3.setCycleCount(TranslateTransition.INDEFINITE);
-        rotation3.setFromAngle(-10);
-        rotation3.setToAngle(10);
-        rotation3.setAutoReverse(true);
-        rotation3.play();
-
-
         savingsYear.setText(yearlyAmount + "");
         if (savingsYear.getText().contains("-")){
             savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
         }
-
-
     }
 
 
@@ -503,14 +576,13 @@ public class FxmlFinanceController implements Initializable {
             for (Transaction t : tl) {
                 filteredTransactions.addTransactions(t);
             }
-            //System.out.println(filteredTransactions.getTransactionArrayList());
+
             ArrayList<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
             ArrayList<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
 
 
             double totalIncome = monthlyIncome.stream().mapToDouble(Transaction::getAmount).sum();
             double totalExpenses = monthlyExpenses.stream().mapToDouble(Transaction::getAmount).sum();
-            //System.out.println(month.getMonth() + " " + totalIncome + " " + totalExpenses);
 
             XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
             expensesSeries.setName(expensesCategory + " " + month.getMonth());
@@ -603,7 +675,6 @@ public class FxmlFinanceController implements Initializable {
                         dateBox.getChildren().add(date);
                         stackPane.getChildren().add(dateBox);
 
-                        System.out.println(currentDate);
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
                         if (calendarActivities != null) {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
@@ -683,15 +754,13 @@ public class FxmlFinanceController implements Initializable {
                 moreActivities.setId("moreActivities");
                 calendarActivityBox.getChildren().add(moreActivities);
                 moreActivities.setOnMouseClicked(mouseEvent -> {
-                    //On ... click print all activities for given date
-                    System.out.println(calendarActivities);
+
                 });
                 break;
             }
             Text title = new Text(calendarActivities.get(k).getActivityTitle());
             Text text = new Text(calendarActivities.get(k).getActivity());
             calendarActivityBox.getChildren().add(title);
-            //upcomingActivityBox.getChildren().add(title);
 
             title.setOnMouseEntered(mouseEvent -> {
                 title.setFill(Color.DARKCYAN);

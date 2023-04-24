@@ -9,11 +9,14 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
@@ -40,12 +43,6 @@ public class FxmlMainMenuController implements Initializable {
     private ImageView cloud2;
     @FXML
     private ImageView cloud3;
-
-    @FXML
-    private Button logout;
-    @FXML
-    private Button about;
-    private ImageView finance;
 
     public void initialize(URL location, ResourceBundle resourceBundle) {
         TranslateTransition translate = new TranslateTransition();
@@ -131,11 +128,27 @@ public class FxmlMainMenuController implements Initializable {
 
         Text version = new Text();
         version.setText("Version: Preview v1 \n \n Created by:");
+        version.setFill(Color.WHITE);
         version.setTextAlignment(TextAlignment.CENTER);
         version.setFont(Font.font("Segue UI", 25));
         ImageView logo = new ImageView("/no/stud/ntnu/gruppe5/Media/gruppe5.png");
-        borderPane.setCenter(version);
-        borderPane.setBottom(logo);
+        VBox vbox = new VBox();
+        vbox.setAlignment(Pos.CENTER);
+        vbox.getChildren().addAll(version, logo);
+        borderPane.setCenter(vbox);
+        Label text = new Label(
+                "Attribution to icons used in the project: \n\n" +
+                "https://www.flaticon.com/free-icons/skyscraper      | Skyscraper icons created by itim2101    | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/money           | Money icons created by Freepik          | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/tax             | Tax icons created by Freepik            | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/home-button     | Home button icons created by Freepik    | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/info            | Info icons created by Freepik           | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/logout          | Logout icons created by Pixel perfect   | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/setting         | Setting icons created by Phoenix Group  | Flaticon\n" +
+                "https://www.flaticon.com/free-icons/moon            | Moon icons created by Good Ware         | Flaticon");
+        text.setTextFill(Color.WHITE);
+        borderPane.setBottom(text);
+        borderPane.setStyle("-fx-background-color: #4f4f4f");
 
         // Create a new Scene with the GridPane as the root node
         Scene scene = new Scene(borderPane);
@@ -182,24 +195,6 @@ public class FxmlMainMenuController implements Initializable {
         Main m = new Main();
         m.reset();
         m.changeCommerce(new Stage());
-    }
-
-    public void underDev(ActionEvent event) throws IOException {
-        BorderPane borderPane = new BorderPane();
-        borderPane.setPrefSize(300, 300);
-        borderPane.setPadding(new Insets(10));
-
-        Alert alertDialog = new Alert(Alert.AlertType.INFORMATION);
-        ImageView logo = new ImageView("/no/stud/ntnu/gruppe5/Media/building.png");
-        logo.setFitWidth(150);
-        logo.setFitHeight(150);
-        alertDialog.setTitle("Commerce&Me");
-        alertDialog.setHeaderText("Commerce&Me is still under development \n Please check again later.");
-        alertDialog.setGraphic(logo);
-
-
-        alertDialog.show();
-
     }
 
 }

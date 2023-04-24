@@ -1,27 +1,27 @@
 
-‹
-java:S1319D"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(‘ ä˜úÿÿÿÿ
-‹
-java:S1319Y"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(‡¤Ëïúÿÿÿÿ
-†
-java:S1319n"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Ş›—á
-†
-java:S1319~"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÿ³½ƒ
-‡
-java:S1319¢"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(’Ğ¯Æ
-“
-java:S1319­"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(˜´ÿÿÿÿÿ8§ùœÉñ0
-“
-java:S1319Ã"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Á› ”ûÿÿÿÿ8¨ùœÉñ0
+’
+java:S1319E"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(‘ ä˜úÿÿÿÿ8·“”šû0
+’
+java:S1319Z"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(‡¤Ëïúÿÿÿÿ8¸“”šû0
+
+java:S1319o"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Ş›—á8¸“”šû0
+
+java:S1319"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÿ³½ƒ8¸“”šû0
 
-java:S1319…"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÖèÄ¬8©ùœÉñ0
+java:S1319£"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(’Ğ¯Æ8¸“”šû0
 “
-java:S1319¡"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(›è©Şûÿÿÿÿ8ªùœÉñ0
-q
-java:S2159G"VRemove this call to "equals"; comparisons between unrelated types always return false.(²¯üÿÿÿÿÿ
-P
-java:S1117o":Rename "income" which hides the field declared at line 17.(°ÑÕ¸
+java:S1319®"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(˜´ÿÿÿÿÿ8¸“”šû0
+“
+java:S1319Ä"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Á› ”ûÿÿÿÿ8¸“”šû0
+
+java:S1319†"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÖèÄ¬8¸“”šû0
+“
+java:S1319¢"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(›è©Şûÿÿÿÿ8¸“”šû0
+x
+java:S2159H"VRemove this call to "equals"; comparisons between unrelated types always return false.(²¯üÿÿÿÿÿ8ò—”šû0
+W
+java:S1117p":Rename "income" which hides the field declared at line 17.(°ÑÕ¸8ô—”šû0
 u
-java:S3776Ã"RRefactor this method to reduce its Cognitive Complexity from 24 to the 15 allowed.(Á› ”ûÿÿÿÿ8ĞıœÉñ0
-@
-java:S1068"*Remove this unused "income" private field.(‰”ùù
+java:S3776Ä"RRefactor this method to reduce its Cognitive Complexity from 24 to the 15 allowed.(Á› ”ûÿÿÿÿ8ø—”šû0
+G
+java:S1068"*Remove this unused "income" private field.(‰”ùù8ı—”šû0

@@ -33,6 +33,13 @@
     -fx-background-color: #D6D6D6;
 }
 
+#budgetGrid{
+    -fx-background-color: #c1c1c1;
+    -fx-background-radius: 40px;
+    -fx-padding: 20;
+    -fx-vgap: 10;
+}
+
 #darkModeButtonImage {
     -fx-image: url('/no/stud/ntnu/gruppe5/Media/moon.png');
 }
