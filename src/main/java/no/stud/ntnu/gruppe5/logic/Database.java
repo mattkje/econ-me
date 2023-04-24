@@ -64,6 +64,48 @@ public class Database {
         }
     }
 
+    public void replaceFile(TransactionList transaction){
+        FileWriter fileWriter = null;
+        try {
+            // Sets file location
+            fileWriter =
+                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                            false);
+            // Writes the object as a string using toDatabaseFormat()
+            for(Transaction transaction1 : transaction.getTransactionArrayList()){
+                fileWriter.write(transaction1.toDatabaseFormat());
+                fileWriter.write("\n");
+                fileWriter.flush();
+            }
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        } finally {
+            try {
+                // Checks if the writes is empty and if not it removes it contents
+                if (fileWriter != null) {
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void deleteTransaction(Transaction transaction){
+        TransactionList newTransactionList = new TransactionList();
+        for(Transaction transaction1 : convertFiletoArrayListOfTransactions().getTransactionArrayList()) {
+            if (!transaction1.getCategory().equals(transaction.getCategory()) &&
+                    transaction1.getDate() != transaction.getDate() && !transaction1.getDescription().equals(transaction.getDescription())) {
+                newTransactionList.addTransactions(transaction1);
+            }else{
+                convertFiletoArrayListOfTransactions().getTransactionArrayList().remove(transaction1);
+            }
+        }
+        replaceFile(newTransactionList);
+    }
+
 
     /*
     public void deleteTransaction(Transaction transaction){
