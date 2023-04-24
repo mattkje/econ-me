@@ -113,7 +113,7 @@ public class Main extends Application {
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
         stage.setResizable(false);
         stage.setScene(scene);
-        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/finance.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(this.getClass().getResource("/no/stud/ntnu/gruppe5/Themes/settings.css")).toExternalForm());
         stage.getIcons().add(new Image("/no/stud/ntnu/gruppe5/Media/icon.png"));
         stage.show();
     }

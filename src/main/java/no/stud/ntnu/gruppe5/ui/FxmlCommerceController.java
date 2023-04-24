@@ -2,6 +2,8 @@ package no.stud.ntnu.gruppe5.ui;
 
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -46,6 +48,8 @@ import no.stud.ntnu.gruppe5.logic.*;
 public class FxmlCommerceController implements Initializable {
     // ObservableList to populate table in transactions tab
     private ObservableList<Transaction> observableList;
+
+    private String currencyAsString;
 
     //
     ZonedDateTime dateFocus;
@@ -97,6 +101,16 @@ public class FxmlCommerceController implements Initializable {
         m.reset();
         m.start(new Stage());
         m.selectEdition(new Stage());
+    }
+
+    @FXML
+    private Label currency;
+    public String setCurrency() throws IOException{
+        Path filePath = Path.of("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
+        byte[] fileBytes = Files.readAllBytes(filePath);
+        String currencyAsString = new String(fileBytes);
+        currency.setText(currencyAsString);
+        return currencyAsString;
     }
 
     /**
@@ -523,6 +537,11 @@ public class FxmlCommerceController implements Initializable {
         dateFocus = ZonedDateTime.now();
         today = ZonedDateTime.now();
         drawCalendar();
+        try {
+            setCurrency();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         populateEditBudgetGraph();
         populateActivityNotification();
         CategoryAxis xAxis = (CategoryAxis) editBudgetGraph.getXAxis();
@@ -575,6 +594,9 @@ public class FxmlCommerceController implements Initializable {
         }
 
         savingsMonth.setText(monthlyAmount + "");
+        if (savingsMonth.getText().contains("-")){
+            savingsMonth.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
 
         double yearlyAmount = 0.0;
         TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
@@ -587,6 +609,9 @@ public class FxmlCommerceController implements Initializable {
         }
 
         savingsYear.setText(yearlyAmount + "");
+        if (savingsYear.getText().contains("-")){
+            savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
 
         TranslateTransition translate1 = new TranslateTransition();
         TranslateTransition translate2 = new TranslateTransition();

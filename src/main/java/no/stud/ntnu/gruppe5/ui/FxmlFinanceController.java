@@ -439,6 +439,10 @@ public class FxmlFinanceController implements Initializable {
         }
 
         savingsMonth.setText(monthlyAmount + "");
+        if (savingsMonth.getText().contains("-")){
+            savingsMonth.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
+
 
         double yearlyAmount = 0.0;
         TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
@@ -470,6 +474,10 @@ public class FxmlFinanceController implements Initializable {
 
 
         savingsYear.setText(yearlyAmount + "");
+        if (savingsYear.getText().contains("-")){
+            savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
+        }
+
 
     }
 

@@ -28,13 +28,7 @@ Q.idea/sonarlint/securityhotspotstore/b/b/bb2e83fc07b6107fa1792ea16b1f0215c44cdd
 
 Q.idea/sonarlint/securityhotspotstore/b/f/bf071fc71317c58220dde3d658aef75d2207002f,2\e\2ef63895cf00f48592837d98355f0ef0c67a05c8
 n
->src/main/java/no/stud/ntnu/gruppe5/logic/commerceInvoices.java,e\3\e3fcecce61f98caa3e893b5d5356db6d71c4b973
-n
 >src/main/java/no/stud/ntnu/gruppe5/ui/FxmlLoginController.java,6\f\6f14d2b5591f573a5232abbbdeb35a749b0fc5fa
-
-Q.idea/sonarlint/securityhotspotstore/1/0/10b6e62f803b60dec6d4c371f7933b9c83dc1a1b,1\8\18ba8e71ac934a3ee767d626ba62700fcd19d23b
-q
-Asrc/main/java/no/stud/ntnu/gruppe5/ui/FxmlSettingsController.java,e\4\e423e61ab295ae2be21556ebd6cc189e6708cc06
 
 Q.idea/sonarlint/securityhotspotstore/6/f/6f14d2b5591f573a5232abbbdeb35a749b0fc5fa,8\4\841a5a4b000f09efd678c0291beffde50e311317
 
@@ -47,11 +41,7 @@ k
 ;src/test/java/no/stud/ntnu/gruppe5/TransactionListTest.java,5\c\5c01a52ee586416aff2556d20143ded898d98a3d
 q
 Asrc/main/java/no/stud/ntnu/gruppe5/ui/FxmlMainMenuController.java,a\d\adc0696bc7ce9ff5e114112bbf5b6bcd20db4ab8
-\
-,src/main/java/no/stud/ntnu/gruppe5/Main.java,c\8\c8259464ad3c9b088607d6ffe19043a7ced20674
-i
-9src/main/java/no/stud/ntnu/gruppe5/logic/DoubleField.java,1\c\1c2e270b933fdf79eb983823cd1e30c0a15c5d21
 n
 >src/main/java/no/stud/ntnu/gruppe5/logic/CalendarActivity.java,6\d\6d75c59bc769bbaabc7565a7ee981a06ad24b104
-f
-6src/main/java/no/stud/ntnu/gruppe5/logic/Database.java,1\c\1c73944539dff8d85e77bf882fded7f9babdfc8a
+9
+	README.md,8\e\8ec9a00bfd09b3190ac6b22251dbb1aa95a0579d

@@ -5,12 +5,17 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import no.stud.ntnu.gruppe5.logic.Database;
+import no.stud.ntnu.gruppe5.logic.Transaction;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 
 public class FxmlSettingsController implements Initializable {
@@ -88,5 +93,24 @@ public class FxmlSettingsController implements Initializable {
             e.printStackTrace();
         }
         Platform.exit();
+    }
+
+
+    @FXML
+    private TextField currencyTextField;
+
+    @FXML
+    private void setCurrency(){
+        String currency = currencyTextField.getText();
+        if (currencyTextField.getText().isEmpty()) {
+            currency = "NOK";
+        } else {
+            Database database = new Database("currency");
+            try {
+                database.writeCurrencyToFile(currency);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

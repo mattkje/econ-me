@@ -301,4 +301,11 @@ public class Database {
         }
         return financialHealthList;
     }
+
+    public void writeCurrencyToFile(String currency) throws IOException {
+        FileWriter writer = null;
+        writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
+        writer.write(currency);
+        writer.close();
+    }
 }
