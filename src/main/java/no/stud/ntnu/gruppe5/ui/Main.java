@@ -14,6 +14,7 @@ import java.util.Objects;
 public class Main extends Application {
 
     private static Stage stg;
+    private static Stage stg2;
 
     private static Scene mainScene;
     String cssFilePath = "/no/stud/ntnu/gruppe5/Themes/finance.css";
@@ -31,7 +32,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         stg = stage;
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/fxmlLogin.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/fxmlLogin.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 630, 720);
         stage.setTitle("Econ&Me");
         stage.setScene(scene);
@@ -49,7 +50,7 @@ public class Main extends Application {
     public void selectEdition(Stage stage) throws IOException{
         stg.close();
         stage = stg;
-        FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/FxmlMainMenu.fxml"));
+        FXMLLoader fxmlLoaderMain = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/FxmlMainMenu.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
         stg.setScene(scene);
         stg.setResizable(false);
@@ -62,7 +63,7 @@ public class Main extends Application {
     public void changeWindow(Stage stage) throws IOException{
         stg.close();
         stage = stg;
-        FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/financeMe.fxml"));
+        FXMLLoader fxmlLoaderMain = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/financeMe.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
         stg.setHeight(750);
         stg.setMinHeight(750);
@@ -86,7 +87,7 @@ public class Main extends Application {
     public void changeCommerce(Stage stage) throws IOException{
         stg.close();
         stage = stg;
-        FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/commerceMe.fxml"));
+        FXMLLoader fxmlLoaderMain = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/commerceMe.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
         stg.setHeight(750);
         stg.setMinHeight(750);
@@ -109,7 +110,7 @@ public class Main extends Application {
 
 
     public void openSettings(Stage stage) throws IOException{
-        FXMLLoader fxmlLoaderMain = new FXMLLoader(Main.class.getResource("/no/stud/ntnu/gruppe5/FXML/settings.fxml"));
+        FXMLLoader fxmlLoaderMain = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/settings.fxml"));
         Scene scene = new Scene(fxmlLoaderMain.load(), 630, 720);
         stage.setResizable(false);
         stage.setScene(scene);

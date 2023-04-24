@@ -2,6 +2,9 @@ package no.stud.ntnu.gruppe5.logic;
 
 
 import java.io.*;
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -40,8 +43,7 @@ public class Database {
         try {
             // Sets file location
             fileWriter =
-                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
-                    true);
+                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(transaction.toDatabaseFormat());
             // Jumps to next line

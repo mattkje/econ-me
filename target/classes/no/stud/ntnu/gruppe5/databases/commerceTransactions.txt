@@ -13,3 +13,8 @@
 2023-03-17,Haakons Bluse,1120.9,Personal care,HM,true
 2023-04-23,Lottery,3242034.0,Gifts,Norsk Tipping,true
 2023-04-10,323,213.0,Work,213,true
+2023-03-30,asf,2343.0,Gross Profit,asfd,true
+2023-04-24,sdfffffffffffffffffffffffffff,2.34444444444444448E17,Utilities,2344444444444444,false
+2023-04-24,sadasdfsdfs<dg<sdg<sgd,3.4345245E7,Gross Profit,cvfsf,true
+2023-04-10,dfasadddddds,33.0,Costs of Goods Sold,sdf,true
+2023-04-26,sdfsdfsfsdfsdfsd,2232.0,Costs of Goods Sold,sdsd,true
