@@ -104,7 +104,17 @@ public class Database {
     }
      */
 
-
+    public void deleteTransaction(Transaction transaction){
+        TransactionList transactionList = convertFiletoArrayListOfTransactions();
+        for(Transaction transaction1 : transactionList.getTransactionArrayList()) {
+            if (transaction1.getIsIncome() == transaction.getIsIncome() && transaction1.getCategory().equals(transaction.getCategory()) &&
+            transaction1.getAmount() == transaction.getAmount() && transaction1.getSender().equals(transaction.getSender()) &&
+            transaction1.getDate() == transaction.getDate() && transaction1.getDescription().equals(transaction.getDescription())) {
+                transactionList.deleteTransaction(transaction);
+            }
+        }
+        System.out.println(transactionList.getTransactionArrayList().toString());
+    }
 
     /**
      * Takes each line from a database and converts to object of type Transaction.

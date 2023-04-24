@@ -23,6 +23,10 @@ public class TransactionList {
         this.transactionArrayList = new ArrayList<>();
     }
 
+    public void deleteTransaction(Transaction transaction){
+        transactionArrayList.remove(transaction);
+    }
+
 
     /**
      * Returns a String of all the Transaction objects in the TransactionList.

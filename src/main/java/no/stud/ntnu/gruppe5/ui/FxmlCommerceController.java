@@ -788,7 +788,7 @@ public class FxmlCommerceController implements Initializable {
             System.out.println(selectedItem);
 
             // Delete the item from the database
-            //database1.deleteTransaction(selectedItem);
+            database1.deleteTransaction(selectedItem);
         });
         contextMenu.getItems().add(deleteMenuItem);
 
