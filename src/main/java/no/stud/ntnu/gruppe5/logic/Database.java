@@ -106,58 +106,6 @@ public class Database {
         replaceFile(newTransactionList);
     }
 
-
-    /*
-    public void deleteTransaction(Transaction transaction){
-        BufferedReader bufferedReader = null;
-        BufferedWriter bufferedWriter = null;
-        try {
-            // Sets file location
-            bufferedReader =
-                    new BufferedReader(new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
-            bufferedWriter =
-                    new BufferedWriter(new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName() + ".new"));
-            // Writes the object as a string using toDatabaseFormat()
-            TransactionList transactionList = convertFiletoArrayListOfTransactions();
-            Transaction transaction3 = new Transaction(LocalDate.now(), null, 0, null, null, false);
-            Transaction transaction2 = transaction3;
-            for(Transaction transaction1 : transactionList.getTransactionArrayList()){
-                if(transaction1.equals(transaction)){
-                    transaction2 = transaction1;
-                }
-            }
-            String transactionString = transaction2.toDatabaseFormat();
-            String line;
-            while((line = bufferedReader.readLine()) != null){
-                String[] parts = line.split("\n");
-                for(String part : parts){
-                    if(!part.equals(transactionString)) {
-                        bufferedWriter.write(line.trim() + System.lineSeparator());
-                    }
-                }
-            }
-
-            File newFile = new File("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName() + ".new");
-
-        } catch (IOException e) {
-            System.out.println("An error occured");
-            e.printStackTrace();
-        }
-    }
-     */
-
-    public void deleteTransaction(Transaction transaction){
-        TransactionList transactionList = convertFiletoArrayListOfTransactions();
-        for(Transaction transaction1 : transactionList.getTransactionArrayList()) {
-            if (transaction1.getIsIncome() == transaction.getIsIncome() && transaction1.getCategory().equals(transaction.getCategory()) &&
-            transaction1.getAmount() == transaction.getAmount() && transaction1.getSender().equals(transaction.getSender()) &&
-            transaction1.getDate() == transaction.getDate() && transaction1.getDescription().equals(transaction.getDescription())) {
-                transactionList.deleteTransaction(transaction);
-            }
-        }
-        System.out.println(transactionList.getTransactionArrayList().toString());
-    }
-
     /**
      * Takes each line from a database and converts to object of type Transaction.
      */
