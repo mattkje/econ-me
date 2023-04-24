@@ -262,7 +262,7 @@ public class FxmlCommerceController implements Initializable {
 
         // Add a ChoiceBox for category
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll("Work", "Investments", "Gifts");
+        comboBox.getItems().addAll("Gross Profit", "Costs of Goods Sold", "Revenue");
         comboBox.setPromptText("Select Category");
         gridPane.add(new Label("Category:"), 0, 4);
         gridPane.add(comboBox, 1, 4);
@@ -488,11 +488,11 @@ public class FxmlCommerceController implements Initializable {
     @FXML
     private TextField lastOther;
     @FXML
-    private TextField work;
+    private TextField grossProfit;
     @FXML
-    private TextField investments;
+    private TextField goods;
     @FXML
-    private TextField gifts;
+    private TextField revenue;
     @FXML
     private Label savingsMonth;
     @FXML
