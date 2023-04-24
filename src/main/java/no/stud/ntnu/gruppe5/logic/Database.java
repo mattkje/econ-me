@@ -1,10 +1,7 @@
 package no.stud.ntnu.gruppe5.logic;
 
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -64,6 +61,48 @@ public class Database {
             }
         }
     }
+
+
+    /*
+    public void deleteTransaction(Transaction transaction){
+        BufferedReader bufferedReader = null;
+        BufferedWriter bufferedWriter = null;
+        try {
+            // Sets file location
+            bufferedReader =
+                    new BufferedReader(new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            bufferedWriter =
+                    new BufferedWriter(new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName() + ".new"));
+            // Writes the object as a string using toDatabaseFormat()
+            TransactionList transactionList = convertFiletoArrayListOfTransactions();
+            Transaction transaction3 = new Transaction(LocalDate.now(), null, 0, null, null, false);
+            Transaction transaction2 = transaction3;
+            for(Transaction transaction1 : transactionList.getTransactionArrayList()){
+                if(transaction1.equals(transaction)){
+                    transaction2 = transaction1;
+                }
+            }
+            String transactionString = transaction2.toDatabaseFormat();
+            String line;
+            while((line = bufferedReader.readLine()) != null){
+                String[] parts = line.split("\n");
+                for(String part : parts){
+                    if(!part.equals(transactionString)) {
+                        bufferedWriter.write(line.trim() + System.lineSeparator());
+                    }
+                }
+            }
+
+            File newFile = new File("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName() + ".new");
+
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        }
+    }
+     */
+
+
 
     /**
      * Takes each line from a database and converts to object of type Transaction.

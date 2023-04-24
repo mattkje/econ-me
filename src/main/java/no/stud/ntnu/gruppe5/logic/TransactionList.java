@@ -23,6 +23,7 @@ public class TransactionList {
         this.transactionArrayList = new ArrayList<>();
     }
 
+
     /**
      * Returns a String of all the Transaction objects in the TransactionList.
      *
