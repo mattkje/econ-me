@@ -33,9 +33,10 @@ public class Database {
 
     /**
      * Allows for adding object as string to the database file.
-     * Find the working directory and rewrites the file
+     * Find the working directory and rewrites the file, this method only works
+     * for objects of Transaction.
      *
-     * @param transaction transaction as string to be added
+     * @param transaction transaction that will be written as String to the designated txt file.
      */
 
     public void writeObjectToFile(Transaction transaction) {
@@ -43,7 +44,7 @@ public class Database {
         try {
             // Sets file location
             fileWriter =
-                new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(), true);
+                new FileWriter("Data/DataFiles/" + this.getFileName(), true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(transaction.toDatabaseFormat());
             // Jumps to next line
@@ -64,12 +65,20 @@ public class Database {
         }
     }
 
+    /**
+     * Allows for rewriting a txt file to an object of TransactionList.
+     * First it finds the location to be replaced, then writes a line of each Transaction
+     * from TransactionList.
+     *
+     * @param transaction Object of TransactionList to replace the old TransactionList
+     *                    in the chosen txt file
+     */
     public void replaceFile(TransactionList transaction){
         FileWriter fileWriter = null;
         try {
             // Sets file location
             fileWriter =
-                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    new FileWriter("Data/DataFiles/" + this.getFileName(),
                             false);
             // Writes the object as a string using toDatabaseFormat()
             for(Transaction transaction1 : transaction.getTransactionArrayList()){
@@ -106,6 +115,20 @@ public class Database {
         replaceFile(newTransactionList);
     }
 
+    public void deleteActivity(CalendarActivity calendarActivity){
+        ArrayList<CalendarActivity> calendarActivityArrayList = new ArrayList<>();
+        for(CalendarActivity calendarActivity1 : convertFiletoArrayListOfActivities()){
+            if(!calendarActivity1.getActivityTitle().equals(calendarActivity.getActivityTitle()) &&
+            !calendarActivity1.getActivity().equals(calendarActivity.getActivity()) &&
+            !calendarActivity1.getDate().equals(calendarActivity.getDate())){
+                calendarActivityArrayList.add(calendarActivity1);
+            }else{
+                convertFiletoArrayListOfActivities().remove(calendarActivity1);
+            }
+        }
+        replaceActivity(calendarActivityArrayList);
+    }
+
     /**
      * Takes each line from a database and converts to object of type Transaction.
      */
@@ -114,7 +137,7 @@ public class Database {
         try {
             BufferedReader reader = new BufferedReader(
                 new FileReader(
-                    "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                        "Data/DataFiles/" + this.getFileName()));
             String line = reader.readLine();
 
             while (line != null) {
@@ -190,7 +213,7 @@ public class Database {
         try {
             BufferedReader reader = new BufferedReader(
                     new FileReader(
-                            "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                            "Data/DataFiles/" + this.getFileName()));
             String line = reader.readLine();
             String[] fields = line.split(",");
             for (String f: fields) {
@@ -209,7 +232,7 @@ public class Database {
         try {
             // Sets file location
             fileWriter =
-                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    new FileWriter("Data/DataFiles/" + this.getFileName(),
                             false);
             // Writes the object as a string using toDatabaseFormat()
             for (String s : budgetList){
@@ -238,7 +261,7 @@ public class Database {
         try {
             BufferedReader reader = new BufferedReader(
                     new FileReader(
-                            "src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+                            "Data/DataFiles/" + this.getFileName()));
             String line = reader.readLine();
 
             while (line != null) {
@@ -259,12 +282,37 @@ public class Database {
         return activityList;
     }
 
+    public void replaceActivity(ArrayList<CalendarActivity> calendarActivities){
+        FileWriter fileWriter = null;
+        try {
+            fileWriter = new FileWriter("Data/DataFiles/" + this.getFileName(), false);
+            for(CalendarActivity calendarActivity : calendarActivities){
+                fileWriter.write(calendarActivity.getDate()+"," +calendarActivity.getActivityTitle()+","+calendarActivity.getActivity());
+                fileWriter.write("\n");
+            }
+
+        } catch (IOException e) {
+            System.out.println("An error occured");
+            e.printStackTrace();
+        }finally{
+            try{
+                if(fileWriter != null){
+                    fileWriter.flush();
+                    fileWriter.close();
+                }
+            }catch(IOException e){
+                e.printStackTrace();
+            }
+        }
+
+    }
+
     public void writeActivityToFile(CalendarActivity calendarActivity) {
         FileWriter fileWriter = null;
         try {
             // Sets file location
             fileWriter =
-                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    new FileWriter("Data/DataFiles/" + this.getFileName(),
                             true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(calendarActivity.getDate()+"," +calendarActivity.getActivityTitle()+","+calendarActivity.getActivity());
@@ -291,7 +339,7 @@ public class Database {
         try {
             // Sets file location
             fileWriter =
-                    new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName(),
+                    new FileWriter("Data/DataFiles/" + this.getFileName(),
                             true);
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(financialHealth.toDatabaseFormat());
@@ -318,7 +366,7 @@ public class Database {
         BufferedReader bufferedReader = null;
         try {
             // Sets file location
-            bufferedReader = new BufferedReader(new FileReader("src/main/resources/no/stud/ntnu/gruppe5/databases/" + this.getFileName()));
+            bufferedReader = new BufferedReader(new FileReader("Data/DataFiles/" + this.getFileName()));
             String line = bufferedReader.readLine();
             while (line != null) {
                 // Converts the line read from the file to a FinancialHealth object
@@ -345,7 +393,7 @@ public class Database {
 
     public void writeCurrencyToFile(String currency) throws IOException {
         FileWriter writer = null;
-        writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
+        writer = new FileWriter("Data/DataFiles/currency.txt");
         writer.write(currency);
         writer.close();
     }

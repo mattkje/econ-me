@@ -196,7 +196,7 @@
                      <Image url="@../Media/wallet2.png" />
                   </image>
                </ImageView>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fitHeight="150.0" fitWidth="155.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet1.png" />
                   </image>

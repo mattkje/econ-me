@@ -43,7 +43,7 @@ public class FxmlSettingsController implements Initializable {
         String themePath;
         switch (selectedTheme) {
             case "Green":
-                themePath = "/no/stud/ntnu/gruppe5/Themes/finance.css";
+                themePath = "/Data/Themes/finance.css";
                 break;
             case "Blue":
                 themePath = "/no/stud/ntnu/gruppe5/Themes/financeBlue.css";
@@ -60,7 +60,7 @@ public class FxmlSettingsController implements Initializable {
         }
 
         try {
-            FileWriter writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/Themes/theme.txt");
+            FileWriter writer = new FileWriter("Data/Themes/theme.txt");
             writer.write(themePath);
             writer.close();
         } catch (IOException e) {
@@ -86,10 +86,10 @@ public class FxmlSettingsController implements Initializable {
         }
 
         try {
-            FileWriter writer = new FileWriter("src/main/resources/no/stud/ntnu/gruppe5/Themes/commerceTheme.txt");
+            FileWriter writer = new FileWriter("Data/Themes/commerceTheme.txt");
             writer.write(themePath);
             writer.close();
-        } catch (IOException e) {
+} catch (IOException e) {
             e.printStackTrace();
         }
         Platform.exit();

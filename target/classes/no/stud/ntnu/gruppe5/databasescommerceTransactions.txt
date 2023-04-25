@@ -1,3 +1,0 @@
-2023-04-12,fgs,2.0,Gross Profit,sd,true
-2023-04-14,asd,1234.0,Gross Profit,df<,true
-2023-04-10,asffffffffffffffffffff,2323.0,Costs of Goods Sold,asd,true

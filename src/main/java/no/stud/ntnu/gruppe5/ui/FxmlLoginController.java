@@ -90,7 +90,7 @@ public class FxmlLoginController implements Initializable {
         try {
             reader = new BufferedReader(
                     new FileReader(
-                            "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
+                            "Data/DataFiles/accountsAndPasswords.txt"));
             String line = reader.readLine();
             boolean userExist = false;
 
@@ -158,7 +158,7 @@ public class FxmlLoginController implements Initializable {
             try {
                 reader = new BufferedReader(
                         new FileReader(
-                                "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt"));
+                                "Data/DataFiles/accountsAndPasswords.txt"));
                 String line = reader.readLine();
                 boolean userExist = false;
 
@@ -171,7 +171,7 @@ public class FxmlLoginController implements Initializable {
                 }
                 if (!userExist) {
                     FileWriter fileWriter = new FileWriter(
-                            "src/main/resources/no/stud/ntnu/gruppe5/databases/accountsAndPasswords.txt", true);
+                            "Data/DataFiles/accountsAndPasswords.txt", true);
                     // Jumps to next line
                     fileWriter.write("\n");
                     // Writes the object as a string using toDatabaseFormat()

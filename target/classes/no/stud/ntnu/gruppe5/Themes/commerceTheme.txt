@@ -1,1 +1,1 @@
-/no/stud/ntnu/gruppe5/Themes/commerce.css
+/no/stud/ntnu/gruppe5/Themes/commerceGray.css

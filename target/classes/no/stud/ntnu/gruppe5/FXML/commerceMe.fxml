@@ -623,7 +623,7 @@
                               <font>
                                  <Font size="20.0" />
                               </font></Label>
-                            <Label fx:id="netIncome" prefHeight="71.0" prefWidth="157.0" style="-fx-opacity: 1; -fx-background-color: transparent;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                            <Label fx:id="netIncome" prefHeight="70.0" prefWidth="288.0" style="-fx-opacity: 1; -fx-background-color: transparent;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="7">
                               <font>
                                  <Font size="33.0" />
                               </font></Label>
