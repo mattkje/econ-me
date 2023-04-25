@@ -4,41 +4,37 @@ import java.time.LocalDate;
 
 /**
  * Creates one transaction with the following information.
- * Date - Amount - Sender information - Description - Category
+ * Date - Amount - Sender information - Description - Category - Income or expense
  * All fields are required to be filled
- * This is a multi-purpose transaction meant to be used as
- * an expense and an income object
+ * This is a multipurpose transaction meant to be used as
+ * an expense or an income object
  */
 public class Transaction {
-    // Date of transaction
-    // TODO: Finn ut om denne kan byttes ut med noe mer interaktivt. De kan faktisk skrive dato feil.
-    // TODO: Eventuelt løses dette i GUI --> Bruk date picker
-    private LocalDate date;
+    // Date of transaction as LocalDate
+    private final LocalDate date;
     // Description of transaction
-    private String description;
-    // Amount in NOK - Does not need to be negative if negative
+    private final String description;
+    // Amount of the transaction as double
     private double amount;
     // Category of the transaction as string
-    // TODO: Finn ut om denne skal være streng eller en arraylist av kategorier
-    // TODO: Kanskje bruke double istedet?
-    private String category;
+    private final String category;
     // Name of sender - Company or person
-    private String sender;
+    private final String sender;
     // Checks if the value is positive or negative for the account
-    private boolean isIncome;
+    private final boolean isIncome;
 
     /**
      * Constructor for a single Transaction.
      *
-     * @param date        Date as string
+     * @param date        Date as LocalDate
      * @param description Description as string
-     * @param amount      Amount as whole number
+     * @param amount      Amount as double value
      * @param category    Category of item as string
      * @param sender      Name of sender as string
+     * @param isIncome    true if income, false if expense
      */
     public Transaction(LocalDate date, String description, double amount, String category,
                        String sender, boolean isIncome) {
-        // TODO: Add exception handling
         this.date = date;
         this.description = description;
         this.amount = amount;
@@ -50,12 +46,17 @@ public class Transaction {
     /**
      * Getter method for date.
      *
-     * @return date as String
+     * @return date as LocalDate
      */
     public LocalDate getDate() {
         return this.date;
     }
 
+    /**
+     * Getter method for date to String.
+     *
+     * @return date as String
+     */
     public String getDateAsString() {
         return this.date.toString();
     }
@@ -70,18 +71,18 @@ public class Transaction {
     }
 
     /**
-     * Returns a boolean value indicating whether transactionen is a income or not.
+     * Returns a boolean value indicating whether the transaction is an income or not.
      *
-     * @return true if the transaction is an income, false otherwise
+     * @return true if the transaction is an income, false if the transaction is an expense
      */
     public boolean getIsIncome() {
         return this.isIncome;
     }
 
     /**
-     * Getter method for amount. Returns negative if isIncome is false
+     * Getter method for amount. Returns negative if isIncome is false.
      *
-     * @return amount as int
+     * @return amount as double
      */
     public double getAmount() {
         if (!isIncome) {
@@ -90,30 +91,13 @@ public class Transaction {
         return this.amount;
     }
 
+    /**
+     * Getter method for amount. Returns the true amount of the amount double value.
+     *
+     * @return amount as double
+     */
     public double getAmountForDatabase() {
         return this.amount;
-    }
-
-    /**
-     * Allows for amount to increase, addedAmount can only be positive.
-     *
-     * @param addedAmount amount to add
-     */
-    public void addAmount(double addedAmount) {
-        if (addedAmount >= 0) {
-            this.amount += addedAmount;
-        }
-    }
-
-    /**
-     * Allows for amount to decrease, reducedAmount can only be positive.
-     *
-     * @param reducedAmount amount to decrease
-     */
-    public void reduceAmount(double reducedAmount) {
-        if (reducedAmount >= 0) {
-            this.amount -= reducedAmount;
-        }
     }
 
     /**
@@ -136,6 +120,8 @@ public class Transaction {
 
     /**
      * Converts the object to a string to be added to a database.
+     *
+     * @return returns the object as a String into database format
      */
     public String toDatabaseFormat() {
         return this.getDateAsString() + "," + this.getDescription() + ","

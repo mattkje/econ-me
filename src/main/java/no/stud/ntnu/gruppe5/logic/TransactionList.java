@@ -1,7 +1,7 @@
 package no.stud.ntnu.gruppe5.logic;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.List;
 import java.time.LocalDate;
 
 /**
@@ -13,8 +13,7 @@ import java.time.LocalDate;
  */
 public class TransactionList {
     // List of transactions
-    private ArrayList<Transaction> transactionArrayList;
-    private ArrayList<Transaction> income;
+    private final ArrayList<Transaction> transactionArrayList;
 
     /**
      * Constructs an empty arrayList of type Transaction.
@@ -23,13 +22,11 @@ public class TransactionList {
         this.transactionArrayList = new ArrayList<>();
     }
 
-    public void deleteTransaction(Transaction transaction){
-        transactionArrayList.remove(transaction);
-    }
-
-
     /**
      * Returns a String of all the Transaction objects in the TransactionList.
+     * The method takes the size of the list and converts every single Transaction
+     * object in the TransactionList as a String which is added to a StringBuilder.
+     * For each Transaction object, there is a "\n" to return it in a "list" format.
      *
      * @return a String that presents all transactions
      */
@@ -63,56 +60,12 @@ public class TransactionList {
     }
 
     /**
-     * Returns all Transaction objects.
-     * that have the same date as inserted parameter and puts it in an ArrayList of
-     * matchingTransactions
-     *
-     * @param date the date you want to check for transactions
-     * @return returns an ArrayList of matchingTransactions
-     */
-    public ArrayList<Transaction> getTransactionsByDate(String date) {
-        ArrayList<Transaction> matchingTransactions = new ArrayList<>();
-        for (Transaction transaction : transactionArrayList) {
-            if (transaction.getDate().equals(date)) {
-                matchingTransactions.add(transaction);
-            }
-        }
-        return matchingTransactions;
-    }
-
-    /**
-     * Two int parameters that returns all the Transaction objects in the ArrayList of Transaction.
-     * between those values.
-     * Checks if given values are matching
-     * what is required to prevent errors from happening. This returns an
-     * ArrayList of Transaction objects.
-     *
-     * @param startValue the starting value of the range
-     * @param endValue   the ending value of the range
-     * @return an ArrayList of Transaction object that falls within the specified range, in reverse
-     */
-    public ArrayList<Transaction> getTransactionsInSpecificArea(int startValue, int endValue) {
-        ArrayList<Transaction> areaOfTransactions = new ArrayList<>();
-        int n = endValue - startValue;
-        if (n >= 0) {
-            if (n >= transactionArrayList.size()) {
-                n = transactionArrayList.size() - 1;
-            }
-            for (int i = n; i >= 0; i--) {
-                areaOfTransactions.add(transactionArrayList.get(i));
-            }
-        }
-        Collections.reverse(areaOfTransactions);
-        return areaOfTransactions;
-    }
-
-    /**
      * checks if the Transaction objects inside transactionArrayList has a true isIncome field.
      * adds that Transaction to a list of Transactions that are income.
      *
-     * @return returns the list of income
+     * @return returns an ArrayList of Transaction objects that are income
      */
-    public ArrayList<Transaction> getTransactionsIncome() {
+    public List<Transaction> getTransactionsIncome() {
         ArrayList<Transaction> income = new ArrayList<>();
         for (Transaction transaction : transactionArrayList) {
             if (transaction.getIsIncome()) {
@@ -126,9 +79,9 @@ public class TransactionList {
      * checks if the Transaction objects inside transactionArrayList has a false isIncome field.
      * then adds that Transaction to a list of Transactions that are expenses.
      *
-     * @return returns the list of expenses
+     * @return returns an ArrayList of Transaction objects that are expenses
      */
-    public ArrayList<Transaction> getTransactionsExpenses() {
+    public List<Transaction> getTransactionsExpenses() {
         ArrayList<Transaction> expense = new ArrayList<>();
         for (Transaction transaction : transactionArrayList) {
             if (!transaction.getIsIncome()) {
@@ -141,14 +94,17 @@ public class TransactionList {
     /**
      * returns the newest Transaction object added to the ArrayList.
      *
-     * @return returns a Transaction
+     * @return returns the newest Transaction
      */
     public Transaction getLatestTransaction() {
-        return this.getTransactionArrayList().get(-1);
+        if(transactionArrayList.isEmpty()){
+            return null;
+        }
+        return transactionArrayList.get(transactionArrayList.size()-1);
     }
 
     /**
-     * Makes a String of an object of Transaction so that it is readable.
+     * Makes a String of an object of Transaction so that it can be used in a database.
      *
      * @param transaction object of Transaction to make into String
      * @return returns a String with info of a Transaction
@@ -162,9 +118,9 @@ public class TransactionList {
     /**
      * returns the ArrayList of transactionArrayList.
      *
-     * @return the transactionArrayList
+     * @return returns the ArrayList of Transaction objects
      */
-    public ArrayList<Transaction> getTransactionArrayList() {
+    public List<Transaction> getTransactionArrayList() {
         return transactionArrayList;
     }
 
@@ -175,7 +131,7 @@ public class TransactionList {
      * @param year year value
      * @return returns an ArrayList of Transaction with the matching given conditions
      */
-    public ArrayList<Transaction> getTransactionsByMonth(int month, int year) {
+    public List<Transaction> getTransactionsByMonth(int month, int year) {
         ArrayList<Transaction> matchingTransactions = new ArrayList<>();
         for (Transaction transaction : transactionArrayList) {
             if(month < 1 || month > 12){
@@ -195,9 +151,10 @@ public class TransactionList {
      * put inside an ArrayList of Doubles that will be able to show the user what he/she has
      * spent their money on last month. If the category does not match any of the given categories,
      * the expense will be put in other.
+     *
      * @return returns an ArrayList of Double with all expenses of each category.
      */
-    public ArrayList<Double> getExpensesByCategory() {
+    public List<Double> getExpensesByCategory() {
         double other = 0;
         double savings = 0;
         double rent = 0;
@@ -211,12 +168,12 @@ public class TransactionList {
         ArrayList<Double> expensesByCategory = new ArrayList<>();
         for (Transaction transaction : getLastMonthExpensesAndIncome()) {
             if (transaction.getCategory().equalsIgnoreCase("rent") && !transaction.getIsIncome()) {
-                rent = transaction.getAmount();
+                rent += transaction.getAmount();
             }else if (transaction.getCategory().equalsIgnoreCase("utilities") &&
                     !transaction.getIsIncome()) {
                 utilities += transaction.getAmount();
             } else if (transaction.getCategory().equalsIgnoreCase("food") && !transaction.getIsIncome()) {
-                food = transaction.getAmount();
+                food += transaction.getAmount();
             }else if (transaction.getCategory().equalsIgnoreCase("insurance") &&
                     !transaction.getIsIncome()) {
                 insurance += transaction.getAmount();
@@ -261,9 +218,10 @@ public class TransactionList {
      * put inside an ArrayList of Doubles that will be able to show the user what he/she has
      * earned last month. If the category does not match any of the given categories,
      * the income will be put in other.
+     *
      * @return returns an ArrayList of Double with all incomes of each category.
      */
-    public ArrayList<Double> getIncomesByCategory() {
+    public List<Double> getIncomesByCategory() {
         ArrayList<Double> incomeByCategory = new ArrayList<>();
         double salary = 0;
         double investments = 0;
@@ -288,10 +246,11 @@ public class TransactionList {
 
     /**
      * Checks for internal month and year on personal PC to be used to calculate the users last
-     * month budgeting. The method returns all Transactions within these limitations
+     * month budgeting. The method returns all Transactions within these limitations.
+     *
      * @return returns an ArrayList of Transaction with the given month and year from user PC.
      */
-    public ArrayList<Transaction> getLastMonthExpensesAndIncome() {
+    public List<Transaction> getLastMonthExpensesAndIncome() {
         int year = 0;
         int month = 0;
         if (LocalDate.now().getMonth().getValue() - 1 == 0) {

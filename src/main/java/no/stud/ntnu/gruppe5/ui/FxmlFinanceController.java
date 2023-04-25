@@ -130,7 +130,7 @@ public class FxmlFinanceController implements Initializable {
     @FXML private Label currency26;
 
     public String setCurrency() throws IOException{
-        Path filePath = Path.of("src/main/resources/no/stud/ntnu/gruppe5/databases/currency.txt");
+        Path filePath = Path.of("Data/DataFiles/currency.txt");
         byte[] fileBytes = Files.readAllBytes(filePath);
         String currencyAsString = new String(fileBytes);
         currency1.setText(currencyAsString);
@@ -528,7 +528,7 @@ public class FxmlFinanceController implements Initializable {
         }
 
         double monthlyAmount = 0.0;
-        ArrayList<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
+        List<Transaction> monthlyAmountList = database.convertFiletoArrayListOfTransactions().getLastMonthExpensesAndIncome();
         for (Transaction t : monthlyAmountList) {
             monthlyAmount += t.getAmount();
         }
@@ -543,7 +543,7 @@ public class FxmlFinanceController implements Initializable {
         TransactionList yearlyAmountList = database.convertFiletoArrayListOfTransactions();
         for (int i = 0; i < 12; i++) {
             int currentYear = Year.now().getValue();
-            ArrayList<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, currentYear);
+            List<Transaction> monthlyList = yearlyAmountList.getTransactionsByMonth(i, currentYear);
             for (Transaction t : monthlyList) {
                 yearlyAmount += t.getAmount();
             }
@@ -552,6 +552,45 @@ public class FxmlFinanceController implements Initializable {
         if (savingsYear.getText().contains("-")){
             savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
         }
+
+        ContextMenu contextMenu = new ContextMenu();
+        MenuItem editMenuItem = new MenuItem("Edit");
+        MenuItem deleteMenuItem = new MenuItem("Delete");
+        deleteMenuItem.setOnAction(event -> {
+            Database database1 = new Database("personalTransactions");
+            // Get the selected item and remove it from the observable list
+            Transaction selectedItem = transaction.getSelectionModel().getSelectedItem();
+            observableList.remove(selectedItem);
+
+            // Delete the item from the database
+            database1.deleteTransaction(selectedItem);
+        });
+        editMenuItem.setOnAction(event -> {
+            Database database1 = new Database("personalTransactions");
+            // Get the selected item and remove it from the observable list
+            Transaction selectedItem = transaction.getSelectionModel().getSelectedItem();
+            observableList.remove(selectedItem);
+
+            // Delete the item from the database
+            database1.deleteTransaction(selectedItem);
+            if(selectedItem.getIsIncome() == true){
+                try {
+                    addIncome(new ActionEvent());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }else{
+                try {
+                    addExpense(new ActionEvent());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+        contextMenu.getItems().addAll(editMenuItem, deleteMenuItem);
+
+        // Set the context menu on the table view
+        transaction.setContextMenu(contextMenu);
     }
 
 
@@ -571,14 +610,14 @@ public class FxmlFinanceController implements Initializable {
 
         // Iterate through the last 3 months and accumulate the transactions
         for (LocalDate month : lastThreeMonths) {
-            ArrayList<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
+            List<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
             TransactionList filteredTransactions = new TransactionList();
             for (Transaction t : tl) {
                 filteredTransactions.addTransactions(t);
             }
 
-            ArrayList<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
-            ArrayList<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
+            List<Transaction> monthlyIncome = filteredTransactions.getTransactionsIncome();
+            List<Transaction> monthlyExpenses = filteredTransactions.getTransactionsExpenses();
 
 
             double totalIncome = monthlyIncome.stream().mapToDouble(Transaction::getAmount).sum();
