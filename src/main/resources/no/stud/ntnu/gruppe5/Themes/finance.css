@@ -16,24 +16,24 @@
 }
 
 #accountName{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
 }
 
 #accountInfo{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
     -fx-padding: 20px;
     -fx-background-radius: 20px;
 }
 #savingsMonth{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
 }
 
 #savingsYear{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
 }
 
 #budgetGrid{
-    -fx-background-color: #c1c1c1;
+    -fx-background-color: #ffffff;
     -fx-background-radius: 40px;
     -fx-padding: 20px;
     -fx-vgap: 10;
@@ -141,7 +141,7 @@
 
 #calendarRectangle {
     -fx-stroke: transparent;
-    -fx-fill: #D6D6D6;
+    -fx-fill: #ffffff;
     -fx-background-radius: 20px;
 }
 
@@ -255,23 +255,28 @@
 .table-view > .virtual-flow > .scroll-bar > .decrement-button {
     -fx-opacity: 0;
 }
+#upcomingActivityBox:selected{
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
 
 #dateCol{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
     -fx-border-color: transparent;
     -fx-font-size: 14px;
     -fx-font-weight: bold
 }
 
 #textCol{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
     -fx-border-color: transparent;
     -fx-font-size: 14px;
     -fx-font-weight: bold
 }
 
 #titleCol{
-    -fx-background-color: #D6D6D6;
+    -fx-background-color: #ffffff;
     -fx-border-color: transparent;
     -fx-font-size: 14px;
     -fx-font-weight: bold

@@ -11,9 +11,11 @@ import java.net.URL;
 import java.util.Objects;
 
 /**
- * This class represents ...
+ * EconMeApplication is a JavaFX application that serves as the user interface for Econ&Me,
+ * a finance and commerce management software. It contains methods for changing
+ * the scene, opening new stages, and setting stylesheets for different themes.
  */
-public class MainUI extends Application {
+public class EconMeApplication extends Application {
 
     private static Stage stg;
 

@@ -47,7 +47,7 @@ import javafx.scene.chart.CategoryAxis;
 
 /**
  * Controller class for all  finance&me related tabs. Each section is under the same java file
- * This includes: Overview, Transactions, Budget and Financial Help
+ * This includes: Overview, Transactions and Budget
  */
 public class FinanceController implements Initializable {
     // ObservableList to populate table in transactions tab
@@ -85,23 +85,34 @@ public class FinanceController implements Initializable {
      * @throws IOException Expection
      */
     public void logOut(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
     }
 
+    /**
+     * Opens the settings stage.
+     * @param event
+     * @throws IOException
+     */
     public void settings(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.openSettings(new Stage());
     }
 
+    /**
+     * Returns to the main menu stage.
+     * @param event
+     * @throws IOException
+     */
     public void mainMenu(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
         m.selectEdition(new Stage());
     }
 
+    //Variable for every currency label in application.
     @FXML private Label currency1;
     @FXML private Label currency2;
     @FXML private Label currency3;
@@ -129,6 +140,11 @@ public class FinanceController implements Initializable {
     @FXML private Label currency25;
     @FXML private Label currency26;
 
+    /**
+     * Sets the global currency in the application to whatever the user desires.
+     * @return currency as String.
+     * @throws IOException
+     */
     public String setCurrency() throws IOException{
         Path filePath = Path.of("Data/DataFiles/currency.txt");
         byte[] fileBytes = Files.readAllBytes(filePath);
@@ -367,9 +383,14 @@ public class FinanceController implements Initializable {
 
     @FXML
     private Button darkModeButton;
-
     @FXML
-    void toggleDarkMode(ActionEvent event) {
+    private Button secretButton;
+
+    /**
+     * Toggles dark mode by changing stylesheets.
+     */
+    @FXML
+    void toggleDarkMode() {
         Scene scene = darkModeButton.getScene();
         if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/financeDark.css")) {
             scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
@@ -378,10 +399,11 @@ public class FinanceController implements Initializable {
         }
     }
 
+    /**
+     * Tiny Easter egg changing theme color to pink.
+     */
     @FXML
-    private Button secretButton;
-    @FXML
-    void toggleSecret(ActionEvent event) {
+    void toggleSecret() {
         Scene scene = secretButton.getScene();
         if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/secret.css")) {
             scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/secret.css");
@@ -458,6 +480,11 @@ public class FinanceController implements Initializable {
     @FXML
     private ImageView gov1;
 
+    /**
+     * Initializes the calendar, budget/budget graphs, activities and animations for finance&Me.
+     * @param url The location used to resolve relative paths for the root object.
+     * @param resourceBundle the resource bundle used to localize the root object.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
@@ -500,6 +527,9 @@ public class FinanceController implements Initializable {
 
     }
 
+    /**
+     * Populates the budget from database.
+     */
     public void populateBudget(){
         Database database = new Database("personalTransactions");
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));

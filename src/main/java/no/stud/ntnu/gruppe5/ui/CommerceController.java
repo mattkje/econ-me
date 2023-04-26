@@ -41,11 +41,11 @@ import no.stud.ntnu.gruppe5.logic.*;
 
 
 /**
- * Controller class for all  finance&me related tabs. Each section is under the same java file
- * This includes: Overview, Transactions, Budget and Financial Help
+ * Controller class for all commerce&me related tabs. Each section is under the same java file
+ * This includes: Overview, Transactions and Budget.
  */
 public class CommerceController implements Initializable {
-    // ObservableList to populate table in transactions tab
+    // ObservableList to populate table in transaction tab
     private ObservableList<Transaction> observableList;
 
     public String currencyAsString;
@@ -83,18 +83,18 @@ public class CommerceController implements Initializable {
      * @throws IOException Expection
      */
     public void logOut(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
     }
 
     public void settings(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.openSettings(new Stage());
     }
 
     public void mainMenu(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
         m.selectEdition(new Stage());
@@ -218,8 +218,8 @@ public class CommerceController implements Initializable {
 
 
     /**
-     * Allows the user to add income to the transactionList .
-     * This represents both the popupwindow and the action that adds it to the txt database and list
+     * Allows the user to add income to the transactionList.
+     * This represents both the popup-window and the action that adds it to the txt database and list
      *
      * @param event clickable button
      * @throws IOException Exception

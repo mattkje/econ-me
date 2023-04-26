@@ -23,11 +23,12 @@ import javafx.util.Duration;
 
 /**
  * Controller for the login page of the application.
- * Check if login is correct and corresponds with the
+ * Check if the login is correct and corresponds with the
  * accountsandpasswords database in resources
  */
 public class LoginController implements Initializable {
 
+    private String accountsAndPasswords = "Data/DataFiles/accountsAndPasswords.txt";
     @FXML
     private ImageView econTitle;
     @FXML
@@ -43,6 +44,11 @@ public class LoginController implements Initializable {
     @FXML
     private TextField name;
 
+    /**
+     * This method is inherited from Initializable. When this class is used, this code is initialized.
+     * @param url The location of the FXML file that contains the controller
+     * @param resourceBundle The resource bundle of the FXML file
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         TranslateTransition translate = new TranslateTransition();
@@ -60,21 +66,24 @@ public class LoginController implements Initializable {
         fade.setToValue(1);
         fade.play();
         loginButton.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ENTER){
+            if (event.getCode() == KeyCode.ENTER) {
                 loginButton.fire();
-            }});
+            }
+        });
         password.setOnKeyPressed(textEvent -> {
             if (textEvent.getCode() == KeyCode.ENTER) {
                 loginButton.fire();
-            }});
+            }
+        });
     }
 
-    public void userLogin() throws IOException {
-        checkLogin();
-    }
-
+    /**
+     * This method closes brings the user back to the login screen.
+     *
+     * @throws IOException Exception
+     */
     public void back() throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.changeScene("fxmlLogin.fxml");
     }
 
@@ -83,14 +92,11 @@ public class LoginController implements Initializable {
      *
      * @throws IOException Exception
      */
+    @FXML
     private void checkLogin() throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
 
-        BufferedReader reader = null;
-        try {
-            reader = new BufferedReader(
-                    new FileReader(
-                            "Data/DataFiles/accountsAndPasswords.txt"));
+        try (BufferedReader reader = new BufferedReader(new FileReader(accountsAndPasswords))) {
             String line = reader.readLine();
             boolean userExist = false;
 
@@ -110,7 +116,6 @@ public class LoginController implements Initializable {
                 // Reads next line of text from an input source
                 line = reader.readLine();
             }
-            reader.close();
             if (!userExist) {
                 // Informs the user that it is not an account
                 wrongLogin.setText("User does not exist");
@@ -118,17 +123,6 @@ public class LoginController implements Initializable {
         } catch (
                 IOException e) {
             e.printStackTrace();
-
-        } finally {
-            // close the reader in finally
-            try {
-                if (reader != null) {
-                    reader.close();
-                }
-            } catch (IOException e) {
-                // handle the exception
-            }
-
         }
     }
 
@@ -139,7 +133,7 @@ public class LoginController implements Initializable {
      * @throws IOException Exception
      */
     public void createNewUser(ActionEvent event) throws IOException {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         m.changeScene("createNewUser.fxml");
     }
 
@@ -151,14 +145,10 @@ public class LoginController implements Initializable {
      * @param actionEvent User clicks on "create user" button
      */
     public void setNewUser(ActionEvent actionEvent) {
-        MainUI m = new MainUI();
+        EconMeApplication m = new EconMeApplication();
         if (!username.getText().isEmpty() && !name.getText().isEmpty()
                 && !password.getText().isEmpty()) {
-            BufferedReader reader = null;
-            try {
-                reader = new BufferedReader(
-                        new FileReader(
-                                "Data/DataFiles/accountsAndPasswords.txt"));
+            try (BufferedReader reader = new BufferedReader(new FileReader(accountsAndPasswords))) {
                 String line = reader.readLine();
                 boolean userExist = false;
 
@@ -170,48 +160,26 @@ public class LoginController implements Initializable {
                     line = reader.readLine();
                 }
                 if (!userExist) {
-                    FileWriter fileWriter = new FileWriter(
-                            "Data/DataFiles/accountsAndPasswords.txt", true);
-                    // Jumps to next line
-                    fileWriter.write("\n");
-                    // Writes the object as a string using toDatabaseFormat()
-                    fileWriter.write(name.getText() + "," + username.getText() + "," + password.getText());
-                    fileWriter.flush();
-                    fileWriter.close();
-                    m.changeScene("fxmlLogin.fxml");
-                    wrongUser.setText("Successfully added new user");
-
+                    try (FileWriter fileWriter = new FileWriter(
+                            "Data/DataFiles/accountsAndPasswords.txt", true)) {
+                        // Jumps to next line
+                        fileWriter.write("\n");
+                        // Writes the object as a string using toDatabaseFormat()
+                        fileWriter.write(name.getText() + "," + username.getText()
+                                + "," + password.getText());
+                        fileWriter.flush();
+                        m.changeScene("fxmlLogin.fxml");
+                        wrongUser.setText("Successfully added new user");
+                    }
                 } else {
                     wrongUser.setText("User already exists");
                 }
             } catch (
                     IOException e) {
                 e.printStackTrace();
-            } finally {
-                // close the reader in finally
-                try {
-                    if (reader != null) {
-                        reader.close();
-                    }
-                } catch (IOException e) {
-                    // handle the exception
-                }
-
             }
         } else {
             wrongUser.setText("Please fill all fields!");
         }
     }
-
-    /**
-     * Returns the full name from ActionEvent.
-     *
-     * @param actionEvent Clickable
-     * @return the full name as String
-     */
-    public String getFullName(ActionEvent actionEvent) {
-        return name.getText();
-    }
-
-
 }

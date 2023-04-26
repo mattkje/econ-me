@@ -21,7 +21,7 @@
       </ImageView>
       <TextField fx:id="username" layoutX="158.0" layoutY="444.0" prefHeight="42.0" prefWidth="314.0" promptText="Username" style="-fx-background-color: #e7e7e7; -fx-background-radius: 7px;" />
       <PasswordField fx:id="password" layoutX="158.0" layoutY="523.0" prefHeight="42.0" prefWidth="314.0" promptText="Password" style="-fx-background-radius: 7px; -fx-background-color: #e7e7e7;" />
-      <Button fx:id="loginButton" layoutX="240.0" layoutY="579.0" mnemonicParsing="false" onAction="#userLogin" prefHeight="42.0" prefWidth="151.0" style="-fx-background-radius: 30px;" text="Login" textFill="#eeeeee">
+      <Button fx:id="loginButton" layoutX="240.0" layoutY="579.0" mnemonicParsing="false" onAction="#checkLogin" prefHeight="42.0" prefWidth="151.0" style="-fx-background-radius: 30px;" text="Login" textFill="#eeeeee">
          <font>
             <Font name="Microsoft JhengHei" size="16.0" />
          </font>
