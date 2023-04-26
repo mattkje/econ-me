@@ -25,7 +25,6 @@ import no.stud.ntnu.gruppe5.logic.Database;
 public class SettingsController implements Initializable {
 
     private static final Logger logger = Logger.getLogger(SettingsController.class.getName());
-    private String errorMessage = "An error has occurred";
     private String themes = "/no/stud/ntnu/gruppe5/Themes/";
 
     /**
@@ -121,6 +120,10 @@ public class SettingsController implements Initializable {
     @FXML
     private TextField currencyTextField;
 
+    /**
+     * This lets the user change the currency of the application by entering a String into
+     * a TextField. This currency will then be used throughout the application.
+     */
     @FXML
     private void setCurrency() {
         String currency = currencyTextField.getText();
@@ -128,7 +131,7 @@ public class SettingsController implements Initializable {
         try {
             database.writeCurrencyToFile(currency);
         } catch (IOException e) {
-            logger.log(Level.SEVERE, errorMessage, e);
+            logger.log(Level.SEVERE, "An error has occurred", e);
             e.printStackTrace();
         }
     }
