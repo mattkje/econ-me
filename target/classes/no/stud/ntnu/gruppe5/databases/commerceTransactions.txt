@@ -1,2 +1,0 @@
-2023-03-20,Rema 1000,250.0,food,Rema 1000,false
-2023-03-21,Leie,6000.0,rent,Johan Hagen,false

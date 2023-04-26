@@ -1,0 +1,1 @@
+2023-04-19,Income,6535231.67,Gross Profit,ad,true

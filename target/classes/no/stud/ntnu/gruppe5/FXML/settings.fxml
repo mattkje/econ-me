@@ -5,8 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlSettingsController">
-<Text layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Preview v1" />
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.SettingsController">
    <center>
       <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -101,6 +100,7 @@
                         </Label>
                         <TextField fx:id="currencyTextField" layoutX="42.0" layoutY="290.0" prefHeight="31.0" prefWidth="169.0" />
                         <Button layoutX="217.0" layoutY="290.0" mnemonicParsing="false" onAction="#setCurrency" prefHeight="32.0" prefWidth="56.0" text="Set" />
+                        <Label fx:id="noTheme" layoutX="354.0" layoutY="64.0" prefHeight="17.0" style="-fx-text-fill: red;" />
                      </children></AnchorPane>
             </content>
           </Tab>

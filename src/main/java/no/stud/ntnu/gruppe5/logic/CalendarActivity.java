@@ -10,9 +10,8 @@ public class CalendarActivity {
     private LocalDate date;
 
     private String activityTitle;
-    private String activity; // change to userName(?)
+    private String activity;
 
-    // TODO: Fiks parameterene så de passer vår kode
     /**
      *  Constructor for a single calendarActivity .
      *
@@ -27,10 +26,6 @@ public class CalendarActivity {
 
     public LocalDate getDate() {
         return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
     }
 
     public String getActivity() {

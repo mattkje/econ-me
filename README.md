@@ -23,7 +23,15 @@ All databases are pre-loaded as .txt files with custom information for testing p
 Alternatively download the application as an .exe file here: (Insert link when available)
 
 ## Visuals
-ADD A GIF HERE OF US USING THE APPLICATION LATER
+<div style="display:flex;">
+    <img src="https://drive.google.com/uc?id=1akjbRND9diHXuUdxQNu4pV6jIHSw1Gua" width="50%">
+    <img src="https://drive.google.com/uc?id=1Gl5RStHjP5GdoJvS4lJw9run5VfOsJlw" width="50%">
+</div>
+<div style="display:flex;">
+    <img src="https://drive.google.com/uc?id=1b1E4ebwSXFlOsmQYRjvjSv5vzxE6Wvvq" width="50%">
+    <img src="https://drive.google.com/uc?id=1KPZ0Wf6XSapT2d30ceVMCraMMRaEXvsv" width="50%">
+</div>
+
 
 ## Support
 All bugs can be reported to haakokar@ntnu.no

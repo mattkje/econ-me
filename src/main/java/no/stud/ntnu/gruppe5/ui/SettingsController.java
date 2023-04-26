@@ -1,0 +1,120 @@
+package no.stud.ntnu.gruppe5.ui;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import no.stud.ntnu.gruppe5.logic.Database;
+
+/**
+ * Represents the controller for the functions of the Settings UI. Allows for changing
+ * color and change the currency of the application. This class implements from "Initializable"
+ * which allows the code in the initialize method to be run when called.
+ */
+public class SettingsController implements Initializable {
+
+    private static final Logger logger = Logger.getLogger(SettingsController.class.getName());
+    private String errorMessage = "An error has occurred";
+    private String themes = "/no/stud/ntnu/gruppe5/Themes/";
+
+    /**
+     * This method closes the window for Settings by closing its stage.
+     *
+     * @param event an event that is triggered when the back button in SettingsFXML is pressed
+     */
+    public void back(ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
+    @FXML
+    private ComboBox<String> themeComboBox;
+
+    @FXML
+    private ComboBox<String> commerce;
+
+    /**
+     * This method inherits the initialize method of the initializable class. It adds all
+     * the different themes of the application to a box for the user to choose from
+     *
+     * @param location The location of the FXML file
+     * @param resources The resources associated with the FXML file
+     */
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        themeComboBox.getItems().addAll("Green", "Blue", "Red", "Yellow");
+        commerce.getItems().addAll("Blue", "Gray");
+    }
+
+    @FXML
+    private void handleSaveButton() {
+        String selectedTheme = themeComboBox.getSelectionModel().getSelectedItem();
+        if(selectedTheme == null){
+            noTheme.setText("No theme selected");
+        }else{
+            String themePath = switch (selectedTheme) {
+                case "Green" -> themes + "finance.css";
+                case "Blue" -> themes + "financeBlue.css";
+                case "Red" -> themes + "financeRed.css";
+                case "Yellow" -> themes + "financeYellow.css";
+                default -> "";
+            };
+
+            try (FileWriter writer = new FileWriter("Data/Themes/theme.txt")) {
+                writer.write(themePath);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            Platform.exit();
+        }
+
+    }
+
+    @FXML
+    private void handleSaveButton2() {
+        String selectedTheme = commerce.getSelectionModel().getSelectedItem();
+        if(selectedTheme == null){
+            noTheme.setText("No theme selected");
+        }else {
+            String themePath = switch (selectedTheme) {
+                case "Blue" -> themes + "commerce.css";
+                case "Gray" -> themes + "commerceGray.css";
+                default -> "";
+            };
+
+            try (FileWriter writer = new FileWriter("Data/Themes/commerceTheme.txt")) {
+                writer.write(themePath);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            Platform.exit();
+        }
+    }
+
+
+    @FXML
+    private TextField currencyTextField;
+
+    @FXML
+    private void setCurrency() {
+        String currency = currencyTextField.getText();
+        Database database = new Database("currency");
+        try {
+            database.writeCurrencyToFile(currency);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, errorMessage, e);
+            e.printStackTrace();
+        }
+    }
+}

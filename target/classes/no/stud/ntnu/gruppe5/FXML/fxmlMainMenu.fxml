@@ -8,7 +8,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #333333;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.FxmlMainMenuController">
+<AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #333333;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.MenuController">
    <ImageView fitHeight="432.0" fitWidth="929.0" layoutX="-192.0" layoutY="501.0" pickOnBounds="true" preserveRatio="true">
       <image>
          <Image url="@../Media/skyline.png" />
@@ -16,7 +16,7 @@
       <effect>
          <ColorAdjust brightness="-1.0" />
       </effect></ImageView>
-   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: Preview v1" />
+   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: 2023.04.26" />
    <ImageView fx:id="menuBG1" fitHeight="726.0" fitWidth="669.0" layoutX="24.0" pickOnBounds="true" preserveRatio="true">
       <image>
          <Image url="@../Media/mainMenu1.png" />
