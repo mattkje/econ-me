@@ -1,7 +1,6 @@
 package no.stud.ntnu.gruppe5.logic;
 
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
 
 /**
  *  Represents a calendar activity to be placed in a calendar.
@@ -34,10 +33,6 @@ public class CalendarActivity {
 
     public String getActivityTitle(){
         return activityTitle;
-    }
-
-    public void setActivity(String activity) {
-        this.activity = activity;
     }
 
 

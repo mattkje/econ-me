@@ -2,15 +2,13 @@ package no.stud.ntnu.gruppe5.logic;
 
 
 import java.io.*;
-import java.net.URISyntaxException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.text.DecimalFormat;
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * This class contains all necessary commands to read and write from text files.
@@ -21,6 +19,9 @@ public class Database {
 
     // The filename without .txt
     private String fileName;
+    private static final Logger logger = Logger.getLogger(Database.class.getName());
+    private String errorMessage = "An error has occurred";
+    private String path = "Data/DataFiles/";
 
     /**
      * Constructor of an instance of a Database.
@@ -32,6 +33,15 @@ public class Database {
     }
 
     /**
+     * Returns filename.
+     *
+     * @return filename as string.
+     */
+    public String getFileName() {
+        return this.fileName;
+    }
+
+    /**
      * Allows for adding object as string to the database file.
      * Find the working directory and rewrites the file, this method only works
      * for objects of Transaction.
@@ -40,28 +50,14 @@ public class Database {
      */
 
     public void writeObjectToFile(Transaction transaction) {
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                new FileWriter("Data/DataFiles/" + this.getFileName(), true);
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), true)) {
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(transaction.toDatabaseFormat());
             // Jumps to next line
             fileWriter.write("\n");
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
     }
 
@@ -74,12 +70,7 @@ public class Database {
      *                    in the chosen txt file
      */
     public void replaceFile(TransactionList transaction){
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                    new FileWriter("Data/DataFiles/" + this.getFileName(),
-                            false);
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), false)) {
             // Writes the object as a string using toDatabaseFormat()
             for(Transaction transaction1 : transaction.getTransactionArrayList()){
                 fileWriter.write(transaction1.toDatabaseFormat());
@@ -87,21 +78,19 @@ public class Database {
                 fileWriter.flush();
             }
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
     }
 
+    /**
+     * This method makes a new TransactionList object that replaces the current one in the txt database.
+     * The method does this by checking all Transaction objects in the current TransactionList and
+     * makes a new TransactionList by adding every single Transaction that is not equal the one given
+     * to the method parameter.
+     *
+     * @param transaction Transaction object to be deleted from database
+     */
     public void deleteTransaction(Transaction transaction){
         TransactionList newTransactionList = new TransactionList();
         for(Transaction transaction1 : convertFiletoArrayListOfTransactions().getTransactionArrayList()) {
@@ -115,12 +104,20 @@ public class Database {
         replaceFile(newTransactionList);
     }
 
+    /**
+     * This method makes a new ActivityArrayList object that replaces the current one in the txt database.
+     * The method does this by checking all CalendarActivity objects in the current ActivityList and
+     * makes a new ActivityArrayList by adding every single CalendarActivity that is not equal the one given
+     * to the method parameter.
+     *
+     * @param calendarActivity CalendarActivity object to be deleted from database
+     */
     public void deleteActivity(CalendarActivity calendarActivity){
         ArrayList<CalendarActivity> calendarActivityArrayList = new ArrayList<>();
         for(CalendarActivity calendarActivity1 : convertFiletoArrayListOfActivities()){
             if(!calendarActivity1.getActivityTitle().equals(calendarActivity.getActivityTitle()) &&
-            !calendarActivity1.getActivity().equals(calendarActivity.getActivity()) &&
-            !calendarActivity1.getDate().equals(calendarActivity.getDate())){
+                    !calendarActivity1.getActivity().equals(calendarActivity.getActivity()) &&
+                    !calendarActivity1.getDate().equals(calendarActivity.getDate())){
                 calendarActivityArrayList.add(calendarActivity1);
             }else{
                 convertFiletoArrayListOfActivities().remove(calendarActivity1);
@@ -130,37 +127,37 @@ public class Database {
     }
 
     /**
-     * Takes each line from a database and converts to object of type Transaction.
+     * This method reads of a txt file in the database and converts that into an object of
+     * TransactionList. It does this by reading each line and making them a String, then splitting
+     * each line by ",". The code then takes all the info and makes an object of Transaction for
+     * each line.
+     *
+     * @return returns an object of TransactionList which is filled with Transaction objects
      */
     public TransactionList convertFiletoArrayListOfTransactions() {
         TransactionList transactionList = new TransactionList();
-        try {
-            BufferedReader reader = new BufferedReader(
-                new FileReader(
-                        "Data/DataFiles/" + this.getFileName()));
+        try (BufferedReader reader = new BufferedReader(new FileReader(path + this.getFileName()))){
             String line = reader.readLine();
-
             while (line != null) {
                 String[] fields = line.split(",");
                 Transaction tempTransaction =
-                    new Transaction(LocalDate.parse(fields[0]), fields[1], Double.parseDouble(fields[2]),
-                        fields[3], fields[4], Boolean.parseBoolean(fields[5]));
+                        new Transaction(LocalDate.parse(fields[0]), fields[1], Double.parseDouble(fields[2]),
+                                fields[3], fields[4], Boolean.parseBoolean(fields[5]));
                 transactionList.addTransactions(tempTransaction);
                 // Reads next line of text from an input source
                 line = reader.readLine();
             }
-
-            reader.close();
         } catch (
-            IOException e) {
+                IOException e) {
             e.printStackTrace();
-
         }
         return transactionList;
     }
 
     /**
      * Sums the value of the amount in any given Transaction database.
+     *
+     * @return returns the sum of the amounts of all Transaction objects in the current ListTransaction
      */
     public double sumAmountInDatabase() {
         double sum = 0;
@@ -171,31 +168,12 @@ public class Database {
     }
 
     /**
-     * Sum the value of the amount in a given month.
+     * Gets the sum of the user's balance by calculating the sum of all income minus the
+     * sum of all expenses.
      *
-     * @param localDate date of month
-     * @return sum of amount of a month
+     * @param transactionList TransactionList object to be calculated
+     * @return returns a double containing the balance sum
      */
-    public double sumAmountByCustomMonth(LocalDate localDate) {
-        double sum = 0;
-        for (Transaction i : this.convertFiletoArrayListOfTransactions().getTransactionArrayList()) {
-            if (i.getDate().getMonth() == localDate.getMonth()
-                && i.getDate().getYear() == localDate.getYear()) {
-                sum = sum + i.getAmount();
-            }
-        }
-        return sum;
-    }
-
-    /**
-     * Returns filename.
-     *
-     * @return filename as string.
-     */
-    public String getFileName() {
-        return this.fileName;
-    }
-
     public double getSumOfBalance(TransactionList transactionList) {
         double bulk = 0.00;
         for (int i = 0; i < transactionList.getTransactionsIncome().size(); i++) {
@@ -208,32 +186,34 @@ public class Database {
         return Double.parseDouble(String.format(Locale.US, "%.2f", bulk));
     }
 
-    public ArrayList<String> writeBudgetDatabaseToArrayListString(){
-        ArrayList<String> budgetList = new ArrayList<String>();
-        try {
-            BufferedReader reader = new BufferedReader(
-                    new FileReader(
-                            "Data/DataFiles/" + this.getFileName()));
+    /**
+     * This method reads the database txt, gets each line of the txt and splits them by ",".
+     * Then adds all splits into a List of Strings.
+     *
+     * @return returns a list of all budget info in database
+     */
+    public List<String> writeBudgetDatabaseToArrayListString(){
+        List<String> budgetList = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(path + this.getFileName()))) {
             String line = reader.readLine();
             String[] fields = line.split(",");
-            for (String f: fields) {
-                budgetList.add(f);
-            }
-            reader.close();
-        } catch (
-                IOException e) {
+            budgetList.addAll(Arrays.asList(fields));
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
         }
         return budgetList;
     }
 
-    public void writeBudgetToDatabase(ArrayList<String> budgetList ){
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                    new FileWriter("Data/DataFiles/" + this.getFileName(),
-                            false);
+    /**
+     * This method takes in a String List as a parameter to write it into the database txt.
+     * It writes each of the Strings in this list into the database and replaces the one already
+     * in the database.
+     *
+     * @param budgetList A list of String that contains information on the budget
+     */
+    public void writeBudgetToDatabase(List<String> budgetList){
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), false)) {
             // Writes the object as a string using toDatabaseFormat()
             for (String s : budgetList){
                 fileWriter.write(s);
@@ -241,27 +221,22 @@ public class Database {
             // Jumps to next line
             fileWriter.write("\n");
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
-
     }
-    public ArrayList<CalendarActivity> convertFiletoArrayListOfActivities() {
-        ArrayList<CalendarActivity> activityList = new ArrayList<CalendarActivity>();
-        try {
-            BufferedReader reader = new BufferedReader(
-                    new FileReader(
-                            "Data/DataFiles/" + this.getFileName()));
+
+    /**
+     * This method reads of a Database txt and adds the activities into a list of activities.
+     * It does this by reading each line of the txt as a String, then splits these Strings by ",".
+     * Each "," gives a field of a CalendarActivity, the method then creates a CalendarActivity object
+     * of each line and lastly puts them all into a List.
+     *
+     * @return returns the List of Calendar Activity objects in the database txt file
+     */
+    public List<CalendarActivity> convertFiletoArrayListOfActivities() {
+        List<CalendarActivity> activityList = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(path + this.getFileName()))){
             String line = reader.readLine();
 
             while (line != null) {
@@ -272,8 +247,6 @@ public class Database {
                 // Reads next line of text from an input source
                 line = reader.readLine();
             }
-
-            reader.close();
         } catch (
                 IOException e) {
             e.printStackTrace();
@@ -282,91 +255,70 @@ public class Database {
         return activityList;
     }
 
-    public void replaceActivity(ArrayList<CalendarActivity> calendarActivities){
-        FileWriter fileWriter = null;
-        try {
-            fileWriter = new FileWriter("Data/DataFiles/" + this.getFileName(), false);
+    /**
+     * This method replaces the database txt file's content with the inserted List of CalendarActivity.
+     *
+     * @param calendarActivities List of CalendarActivity to replace the current database txt
+     */
+    public void replaceActivity(List<CalendarActivity> calendarActivities){
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), false)) {
             for(CalendarActivity calendarActivity : calendarActivities){
                 fileWriter.write(calendarActivity.getDate()+"," +calendarActivity.getActivityTitle()+","+calendarActivity.getActivity());
                 fileWriter.write("\n");
             }
-
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        }finally{
-            try{
-                if(fileWriter != null){
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            }catch(IOException e){
-                e.printStackTrace();
-            }
         }
-
     }
 
+    /**
+     * Writes a single CalendarActivity object into the designated database path. It is saved
+     * in the database by get methods and "," as splits. For each new CalendarActivity a "\n" is added.
+     *
+     * @param calendarActivity The CalendarActivity object to be added to the database
+     */
     public void writeActivityToFile(CalendarActivity calendarActivity) {
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                    new FileWriter("Data/DataFiles/" + this.getFileName(),
-                            true);
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), true)) {
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(calendarActivity.getDate()+"," +calendarActivity.getActivityTitle()+","+calendarActivity.getActivity());
             // Jumps to next line
             fileWriter.write("\n");
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
     }
 
+    /**
+     * Writes a single FinancialHealth object into the designated database path. It is saved
+     * in the database by get methods and "," as splits. For each new FinancialHealth a "\n" is added.
+     *
+     * @param financialHealth The FinancialHealth object to be added to the database
+     */
     public void writeFinancialHealthToFile(FinancialHealth financialHealth) {
-        FileWriter fileWriter = null;
-        try {
-            // Sets file location
-            fileWriter =
-                    new FileWriter("Data/DataFiles/" + this.getFileName(),
-                            true);
+        try (FileWriter fileWriter = new FileWriter(path + this.getFileName(), true)){
             // Writes the object as a string using toDatabaseFormat()
             fileWriter.write(financialHealth.toDatabaseFormat());
             // Jumps to next line
             fileWriter.write("\n");
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Checks if the writes is empty and if not it removes it contents
-                if (fileWriter != null) {
-                    fileWriter.flush();
-                    fileWriter.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
     }
 
+    /**
+     * This method reads the FinancialHealth database and returns a List of FinancialHealth objects.
+     * It does this by reading each line, then making a new object of FinancialHealth. The object is then
+     * added to a List of FinancialHealth that is returned in the end.
+     *
+     * @return returns all FinancialHealth objects saved in the database into a List
+     */
     public List<FinancialHealth> readFinancialHealthFromFile() {
         List<FinancialHealth> financialHealthList = new ArrayList<>(10);
-        BufferedReader bufferedReader = null;
-        try {
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path + this.getFileName()))) {
             // Sets file location
-            bufferedReader = new BufferedReader(new FileReader("Data/DataFiles/" + this.getFileName()));
             String line = bufferedReader.readLine();
             while (line != null) {
                 // Converts the line read from the file to a FinancialHealth object
@@ -376,26 +328,23 @@ public class Database {
                 line = bufferedReader.readLine();
             }
         } catch (IOException e) {
-            System.out.println("An error occured");
+            logger.log(Level.SEVERE, errorMessage, e);
             e.printStackTrace();
-        } finally {
-            try {
-                // Closes the reader
-                if (bufferedReader != null) {
-                    bufferedReader.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
         return financialHealthList;
     }
 
+    /**
+     * This method writes a String of currency into the currency database txt file.
+     *
+     * @param currency Currency to be added to the database
+     */
     public void writeCurrencyToFile(String currency) throws IOException {
-        FileWriter writer = null;
-        writer = new FileWriter("Data/DataFiles/currency.txt");
-        writer.write(currency);
-        writer.close();
+        try(FileWriter writer = new FileWriter(path + "currency.txt")) {
+            writer.write(currency);
+        }catch(IOException e){
+            logger.log(Level.SEVERE, errorMessage, e);
+            e.printStackTrace();
+        }
     }
-
 }

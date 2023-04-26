@@ -58,6 +58,15 @@ public class SettingsController implements Initializable {
     }
 
     @FXML
+    private Label noTheme;
+
+    /**
+     * This method takes care of saving the theme that the user has chosen from the settings.
+     * It is activated whenever the save button of the Finance&Me theme is chosen.
+     * When the user has chosen one of the colors in the ComboBox it is saved in the database so that
+     * the program opens with the theme chosen.
+     */
+    @FXML
     private void handleSaveButton() {
         String selectedTheme = themeComboBox.getSelectionModel().getSelectedItem();
         if(selectedTheme == null){
@@ -81,6 +90,12 @@ public class SettingsController implements Initializable {
 
     }
 
+    /**
+     * This method takes care of saving the theme that the user has chosen from the settings.
+     * It is activated whenever the save button of the Commerce&Me theme is chosen.
+     * When the user has chosen one of the colors in the ComboBox it is saved in the database so that
+     * the program opens with the theme chosen.
+     */
     @FXML
     private void handleSaveButton2() {
         String selectedTheme = commerce.getSelectionModel().getSelectedItem();

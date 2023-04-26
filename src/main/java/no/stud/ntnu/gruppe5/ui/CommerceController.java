@@ -726,7 +726,7 @@ public class CommerceController implements Initializable {
         transaction.setItems(observableList);
         transaction.getSortOrder().add(date);
         Database budgetDatabase = new Database("commerceBudget");
-        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
+        List<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
         List<DoubleField> fieldList =
                 Arrays.asList(rent, utilities, payments, insurance, employee, inventory, subscriptions,
                         luxury, savings, other);
@@ -1009,7 +1009,7 @@ public class CommerceController implements Initializable {
 
     public void populateActivityNotification() {
         Database database = new Database("upcomingCommerceActivities");
-        ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
+        List<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
         LocalDate currentDate = LocalDate.now();
 
         ArrayList<CalendarActivity> upcomingActivities = new ArrayList<>();

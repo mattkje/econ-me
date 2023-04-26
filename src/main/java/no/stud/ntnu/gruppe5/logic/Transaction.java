@@ -11,17 +11,17 @@ import java.time.LocalDate;
  */
 public class Transaction {
     // Date of transaction as LocalDate
-    private final LocalDate date;
+    private LocalDate date;
     // Description of transaction
-    private final String description;
+    private String description;
     // Amount of the transaction as double
     private double amount;
     // Category of the transaction as string
-    private final String category;
+    private String category;
     // Name of sender - Company or person
-    private final String sender;
+    private String sender;
     // Checks if the value is positive or negative for the account
-    private final boolean isIncome;
+    private boolean isIncome;
 
     /**
      * Constructor for a single Transaction.
@@ -125,7 +125,7 @@ public class Transaction {
      */
     public String toDatabaseFormat() {
         return this.getDateAsString() + "," + this.getDescription() + ","
-            + this.getAmountForDatabase()
-            + "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
+                + this.getAmountForDatabase()
+                + "," + this.getCategory() + "," + this.getSender() + "," + this.getIsIncome();
     }
 }

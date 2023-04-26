@@ -1,8 +1,9 @@
 package no.stud.ntnu.gruppe5.logic;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalDate;
+
 
 /**
  * List containing all transactions.
@@ -13,7 +14,7 @@ import java.time.LocalDate;
  */
 public class TransactionList {
     // List of transactions
-    private final ArrayList<Transaction> transactionArrayList;
+    private ArrayList<Transaction> transactionArrayList;
 
     /**
      * Constructs an empty arrayList of type Transaction.
@@ -97,10 +98,10 @@ public class TransactionList {
      * @return returns the newest Transaction
      */
     public Transaction getLatestTransaction() {
-        if(transactionArrayList.isEmpty()){
+        if (transactionArrayList.isEmpty()) {
             return null;
         }
-        return transactionArrayList.get(transactionArrayList.size()-1);
+        return transactionArrayList.get(transactionArrayList.size() - 1);
     }
 
     /**
@@ -110,9 +111,9 @@ public class TransactionList {
      * @return returns a String with info of a Transaction
      */
     public String toStringFr(Transaction transaction) {
-        return transaction.getDate() + ", " + transaction.getAmount() + ", " + transaction.getSender()
-            + ", " + transaction.getDescription() + ", "
-            + transaction.getCategory() + ", " + transaction.getIsIncome();
+        return transaction.getDate() + ", " + transaction.getAmount()
+                + ", " + transaction.getSender() + ", " + transaction.getDescription() + ", "
+                + transaction.getCategory() + ", " + transaction.getIsIncome();
     }
 
     /**
@@ -127,6 +128,7 @@ public class TransactionList {
     /**
      * Gets Transaction by given month and year, it puts all the matching transactions in an
      * ArrayList of Transaction that will be returned.
+     *
      * @param month month value, must be a number between 1-12. Month is 1 if given something else
      * @param year year value
      * @return returns an ArrayList of Transaction with the matching given conditions
@@ -134,11 +136,12 @@ public class TransactionList {
     public List<Transaction> getTransactionsByMonth(int month, int year) {
         ArrayList<Transaction> matchingTransactions = new ArrayList<>();
         for (Transaction transaction : transactionArrayList) {
-            if(month < 1 || month > 12){
+
+            if (month < 1 || month > 12) {
                 month = 1;
             }
-            if (transaction.getDate().getMonth().getValue() == month &&
-                    transaction.getDate().getYear() == year) {
+            if (transaction.getDate().getMonth().getValue() == month
+                    && transaction.getDate().getYear() == year) {
                 matchingTransactions.add(transaction);
             }
         }
@@ -152,71 +155,186 @@ public class TransactionList {
      * spent their money on last month. If the category does not match any of the given categories,
      * the expense will be put in other.
      *
-     * @return returns an ArrayList of Double with all expenses of each category.
+     * @return returns a List of Double with all expenses of each category.
      */
-    public List<Double> getExpensesByCategory() {
-        double other = 0;
-        double savings = 0;
-        double rent = 0;
-        double utilities = 0;
-        double food = 0;
-        double insurance = 0;
-        double kindergarden = 0;
-        double personalCare = 0;
-        double subscriptions = 0;
-        double luxuries = 0;
-        ArrayList<Double> expensesByCategory = new ArrayList<>();
-        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
-            if (transaction.getCategory().equalsIgnoreCase("rent") && !transaction.getIsIncome()) {
-                rent += transaction.getAmount();
-            }else if (transaction.getCategory().equalsIgnoreCase("utilities") &&
-                    !transaction.getIsIncome()) {
-                utilities += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("food") && !transaction.getIsIncome()) {
-                food += transaction.getAmount();
-            }else if (transaction.getCategory().equalsIgnoreCase("insurance") &&
-                    !transaction.getIsIncome()) {
-                insurance += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("kindergarden") &&
-                    !transaction.getIsIncome()) {
-                kindergarden += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("personal care") &&
-                    !transaction.getIsIncome()) {
-                personalCare += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("subscriptions") &&
-                    !transaction.getIsIncome()) {
-                subscriptions += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("luxuries") &&
-                    !transaction.getIsIncome()) {
-                luxuries += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("savings") &&
-                    !transaction.getIsIncome()) {
-                savings += transaction.getAmount();
-            } else {
-                if (!transaction.getIsIncome()) {
-                    other += transaction.getAmount();
-                }
-            }
 
-        }
-        expensesByCategory.add(-rent);
-        expensesByCategory.add(-utilities);
-        expensesByCategory.add(-food);
-        expensesByCategory.add(-insurance);
-        expensesByCategory.add(-kindergarden);
-        expensesByCategory.add(-personalCare);
-        expensesByCategory.add(-subscriptions);
-        expensesByCategory.add(-luxuries);
-        expensesByCategory.add(-savings);
-        expensesByCategory.add(-other);
+    public List<Double> getExpensesByCategory() {
+        ArrayList<Double> expensesByCategory = new ArrayList<>();
+        expensesByCategory.add(-calculateRentExpenses());
+        expensesByCategory.add(-calculateUtilitiesExpenses());
+        expensesByCategory.add(-calculateFoodExpenses());
+        expensesByCategory.add(-calculateInsuranceExpenses());
+        expensesByCategory.add(-calculateKindergartenExpenses());
+        expensesByCategory.add(-calculatePersonalCareExpenses());
+        expensesByCategory.add(-calculateSubscriptionsExpenses());
+        expensesByCategory.add(-calculateLuxuriesExpenses());
+        expensesByCategory.add(-calculateSavingsExpenses());
+        expensesByCategory.add(-calculateOtherExpenses());
         return expensesByCategory;
     }
 
     /**
+     * Calculates the total rent.
+     *
+     * @return returns total rent
+     */
+    private double calculateRentExpenses() {
+        double rent = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("rent") && !transaction.getIsIncome()) {
+                rent += transaction.getAmount();
+            }
+        }
+        return rent;
+    }
+
+    /**
+     * Calculates the total utility expenses.
+     *
+     * @return returns the total utility expenses
+     */
+    private double calculateUtilitiesExpenses() {
+        double utilities = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("utilities")
+                    && !transaction.getIsIncome()) {
+                utilities += transaction.getAmount();
+            }
+        }
+        return utilities;
+    }
+
+    /**
+     * Caulculates the total food expenses.
+     *
+     * @return returns the total food expenses
+     */
+    private double calculateFoodExpenses() {
+        double food = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("food") && !transaction.getIsIncome()) {
+                food += transaction.getAmount();
+            }
+        }
+        return food;
+    }
+
+    /**
+     * Calculates the total insurance expenses.
+     *
+     * @return returns the total insurance expenses
+     */
+    private double calculateInsuranceExpenses() {
+        double insurance = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("insurance")
+                    && !transaction.getIsIncome()) {
+                insurance += transaction.getAmount();
+            }
+        }
+        return insurance;
+    }
+
+    /**
+     * Caulculates the total kindergarten expenses.
+     *
+     * @return returns the total kindergarten expenses
+     */
+    private double calculateKindergartenExpenses() {
+        double kindergarden = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("kindergarden")
+                    && !transaction.getIsIncome()) {
+                kindergarden += transaction.getAmount();
+            }
+        }
+        return kindergarden;
+    }
+
+    /**
+     * Calculates the total personal care expenses.
+     *
+     * @return returns the total personal care expenses
+     */
+    private double calculatePersonalCareExpenses() {
+        double personalCare = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("personal care")
+                    && !transaction.getIsIncome()) {
+                personalCare += transaction.getAmount();
+            }
+        }
+        return personalCare;
+    }
+
+    /**
+     * Calculates the total subscription expenses.
+     *
+     * @return returns the total subscription expenses
+     */
+    private double calculateSubscriptionsExpenses() {
+        double subscriptions = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("subscriptions")
+                    && !transaction.getIsIncome()) {
+                subscriptions += transaction.getAmount();
+            }
+        }
+        return subscriptions;
+    }
+
+    /**
+     * Calculates the total luxuries expenses.
+     *
+     * @return returns the total luxuries expenses
+     */
+    private double calculateLuxuriesExpenses() {
+        double luxuries = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equalsIgnoreCase("luxuries")
+                    && !transaction.getIsIncome()) {
+                luxuries += transaction.getAmount();
+            }
+        }
+        return luxuries;
+    }
+
+    /**
+     * Calculates the total savings expenses.
+     *
+     * @return returns total savings expenses
+     */
+    private double calculateSavingsExpenses() {
+        double savings = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (transaction.getCategory().equals("savings") && !transaction.getIsIncome()) {
+                savings += transaction.getAmount();
+            }
+        }
+        return savings;
+    }
+
+    /**
+     * Calculates the total other expenses.
+     *
+     * @return returns the total other expenses
+     */
+    private double calculateOtherExpenses() {
+        double other = 0;
+        for (Transaction transaction : getLastMonthExpensesAndIncome()) {
+            if (!transaction.getIsIncome()) {
+                other += transaction.getAmount();
+            }
+        }
+        return other;
+    }
+
+    /**
      * Returns a list of Doubles that represents each a category of income. It checks for matching
-     * categories within all incomes and adds them up to be a single double. That double is then
-     * put inside an ArrayList of Doubles that will be able to show the user what he/she has
-     * earned last month. If the category does not match any of the given categories,
+     * categories within all incomes and adds them up to be a single double.
+     * That double is then put inside an ArrayList of Doubles that will
+     * be able to show the user what he/she has earned last month.
+     * If the category does not match any of the given categories,
      * the income will be put in other.
      *
      * @return returns an ArrayList of Double with all incomes of each category.
@@ -229,8 +347,8 @@ public class TransactionList {
         for (Transaction transaction : getLastMonthExpensesAndIncome()) {
             if (transaction.getCategory().equalsIgnoreCase("work") && transaction.getIsIncome()) {
                 salary += transaction.getAmount();
-            } else if (transaction.getCategory().equalsIgnoreCase("investments") &&
-                    transaction.getIsIncome()) {
+            } else if (transaction.getCategory().equalsIgnoreCase("investments")
+                    && transaction.getIsIncome()) {
                 investments += transaction.getAmount();
             } else {
                 if (transaction.getIsIncome()) {

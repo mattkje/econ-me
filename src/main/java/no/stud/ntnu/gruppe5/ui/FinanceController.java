@@ -513,7 +513,7 @@ public class FinanceController implements Initializable {
         // FILLS THE EXISTING BUDGET BASED ON PREVIOUS ENTRY
 
         Database budgetDatabase = new Database("budget");
-        ArrayList<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
+        List<String> budgetList = budgetDatabase.writeBudgetDatabaseToArrayListString();
         List<DoubleField> fieldList =
                 Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions,
                         luxury, savings, other);
@@ -751,7 +751,7 @@ public class FinanceController implements Initializable {
 
     public void populateActivityNotification() {
         Database database = new Database("upcomingActivities");
-        ArrayList<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
+        List<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
         LocalDate currentDate = LocalDate.now();
 
         ArrayList<CalendarActivity> upcomingActivities = new ArrayList<>();
