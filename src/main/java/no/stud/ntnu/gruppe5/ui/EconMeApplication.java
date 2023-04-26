@@ -10,6 +10,9 @@ import java.io.*;
 import java.net.URL;
 import java.util.Objects;
 
+/**
+ * This class represents ...
+ */
 public class MainUI extends Application {
 
     private static Stage stg;
@@ -20,6 +23,14 @@ public class MainUI extends Application {
 
     String icon = "/no/stud/ntnu/gruppe5/Media/icon.png";
 
+    /**
+     *
+     * @param stage the primary stage for this application, onto which
+     * the application scene can be set.
+     * Applications may create other stages, if needed, but they will not be
+     * primary stages.
+     * @throws IOException
+     */
     @Override
     public void start(Stage stage) throws IOException {
         stg = stage;
@@ -33,11 +44,21 @@ public class MainUI extends Application {
         stage.show();
     }
 
+    /**
+     * This method changes the fxml file in the same scene.
+     * @param fxml name of the requested fxml file.
+     * @throws IOException
+     */
     public void changeScene(String fxml) throws IOException{
         Parent pane = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/no/stud/ntnu/gruppe5/FXML/"+ fxml)));
         stg.getScene().setRoot(pane);
     }
 
+    /**
+     * This method creates a new stage for the main menu.
+     * @param stage New stage for the main menu.
+     * @throws IOException
+     */
     public void selectEdition(Stage stage) throws IOException{
         stg.close();
         stg = stage;
@@ -50,7 +71,11 @@ public class MainUI extends Application {
         stage.show();
     }
 
-
+    /**
+     * This method creates a new stage for finance&Me
+     * @param stage New stage for finance&Me.
+     * @throws IOException
+     */
     public void changeWindow(Stage stage) throws IOException{
         stg.close();
         stg = stage;
@@ -74,6 +99,11 @@ public class MainUI extends Application {
         stage.show();
     }
 
+    /**
+     * This method creates a new stage for commerce&Me.
+     * @param stage New stage for commerce&Me.
+     * @throws IOException
+     */
     public void changeCommerce(Stage stage) throws IOException{
         stg.close();
         stg = stage;
@@ -96,7 +126,11 @@ public class MainUI extends Application {
         stage.show();
     }
 
-
+    /**
+     * This method creates a new stage for settings.
+     * @param stage New stage for settings.
+     * @throws IOException
+     */
     public void openSettings(Stage stage) throws IOException{
         FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/settings.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 630, 720);
@@ -107,10 +141,17 @@ public class MainUI extends Application {
         stage.show();
     }
 
+    /**
+     * This method will close the current stage.
+     */
     public void reset(){
         stg.close();
     }
 
+    /**
+     * This method will launch the GUI.
+     * @param args
+     */
     public static void main(String[] args) {
         launch();
     }
