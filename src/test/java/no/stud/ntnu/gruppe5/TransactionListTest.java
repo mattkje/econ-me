@@ -25,9 +25,11 @@ class TransactionListTest {
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
         assertEquals(List.of(transaction1, transaction2, transaction3), transactionList.getTransactionArrayList());
-        assertEquals("2023-04-26, 100.0, test sender, test description, test category, true\n" +
-                "2023-04-26, -200.0, test sender2, test description2, test category2, false\n" +
-                "2023-04-26, 300.0, test sender3, test description3, test category3, true\n",
+        assertEquals("""
+                2023-04-26, 100.0, test sender, test description, test category, true
+                2022-04-26, -200.0, test sender2, test description2, test category2, false
+                2021-04-26, 300.0, test sender3, test description3, test category3, true
+                """,
             transactionList.getAllTransactionList());
         assertEquals("2023-04-26, 100.0, test sender, test description, test category, true",
             transactionList.toStringFr(transaction1));
