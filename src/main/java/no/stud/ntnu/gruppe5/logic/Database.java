@@ -370,4 +370,15 @@ public class Database {
         accountInfo.add(password);
         return accountInfo;
     }
+
+    public void changePassword(String string) {
+        List<String> account = readAccountsAndPasswords();
+        try(FileWriter writer = new FileWriter(path + "activeAccount.txt", false)) {
+            writer.write(account.get(0)+"\n");
+            writer.write(account.get(1)+"\n");
+            writer.write(string);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

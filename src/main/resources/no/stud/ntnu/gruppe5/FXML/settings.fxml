@@ -13,15 +13,15 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TextField layoutX="38.0" layoutY="288.0" promptText="Old password" />
-                        <TextField layoutX="38.0" layoutY="319.0" promptText="New password" />
-                        <TextField layoutX="38.0" layoutY="352.0" promptText="Repeat new password" />
+                        <TextField fx:id="changeOldPassword" layoutX="38.0" layoutY="288.0" promptText="Old password" />
+                        <TextField fx:id="changeNewPassword" layoutX="38.0" layoutY="319.0" promptText="New password" />
+                        <TextField fx:id="changeRepeatPassword" layoutX="38.0" layoutY="352.0" promptText="Repeat new password" />
                         <Label layoutX="40.0" layoutY="254.0" style="-fx-background-color: transparent;" text="Change password">
                            <font>
                               <Font name="Segoe UI Semibold" size="18.0" />
                            </font>
                         </Label>
-                        <Button layoutX="39.0" layoutY="388.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="148.0" text="Submit">
+                        <Button layoutX="39.0" layoutY="388.0" mnemonicParsing="false" onAction="#changePassword" prefHeight="25.0" prefWidth="148.0" text="Submit">
                            <font>
                               <Font name="Segoe UI Semibold" size="18.0" />
                            </font>
@@ -50,7 +50,7 @@
                               <RowConstraints />
                            </rowConstraints>
                         </GridPane>
-                        <Button layoutX="524.0" layoutY="572.0" mnemonicParsing="false" text="Delete user" />
+                        <Button layoutX="524.0" layoutY="572.0" mnemonicParsing="false" onAction="#deleteUser" text="Delete user" />
                         <Label layoutX="90.0" layoutY="12.0" style="-fx-text-fill: red;" text="This tab is a concept, none of the options are currently fuctional" textFill="#db0f0f">
                            <font>
                               <Font size="16.0" />

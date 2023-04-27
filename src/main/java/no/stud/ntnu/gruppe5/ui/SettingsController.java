@@ -1,8 +1,13 @@
 package no.stud.ntnu.gruppe5.ui;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
@@ -145,4 +150,75 @@ public class SettingsController implements Initializable {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private TextField changeOldPassword;
+    @FXML
+    private TextField changeNewPassword;
+    @FXML
+    private TextField changeRepeatPassword;
+
+    @FXML
+    private void changePassword() {
+        StringBuilder newAccounts = new StringBuilder();
+        if(activeAccount.readAccountsAndPasswords().get(2).equals(changeOldPassword.getText()) &&
+            (changeNewPassword.getText().equals(changeRepeatPassword.getText()))){
+            activeAccount.changePassword(changeNewPassword.getText());
+            try(BufferedReader reader = new BufferedReader(new FileReader("Data/DataFiles/accountsAndPasswords.txt"))) {
+                String line = reader.readLine();
+                while(line != null){
+                    String[] info = line.split(",");
+                    if(!info[0].equals(activeAccount.readAccountsAndPasswords().get(0)) &&
+                        !info[1].equals(activeAccount.readAccountsAndPasswords().get(1)) &&
+                        !info[2].equals(activeAccount.readAccountsAndPasswords().get(2))){
+                        newAccounts.append(line).append("\n");
+                        }
+                    line = reader.readLine();
+                    }
+
+                } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        try(FileWriter writer = new FileWriter("Data/DataFiles/accountsAndPasswords.txt", false)) {
+            writer.write(newAccounts.toString());
+            writer.write(activeAccount.readAccountsAndPasswords().get(0)+"," +
+                activeAccount.readAccountsAndPasswords().get(1)+"," +
+                activeAccount.readAccountsAndPasswords().get(2));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    private void deleteUser() {
+        StringBuilder newAccounts = new StringBuilder();
+        activeAccount.changePassword(changeNewPassword.getText());
+        try(BufferedReader reader = new BufferedReader(new FileReader("Data/DataFiles/accountsAndPasswords.txt"))) {
+            String line = reader.readLine();
+            while(line != null){
+                String[] info = line.split(",");
+                if(!info[0].equals(activeAccount.readAccountsAndPasswords().get(0)) &&
+                    !info[1].equals(activeAccount.readAccountsAndPasswords().get(1)) &&
+                    !info[2].equals(activeAccount.readAccountsAndPasswords().get(2))){
+                    newAccounts.append(line).append("\n");
+                }
+                line = reader.readLine();
+            }
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        try(FileWriter writer = new FileWriter("Data/DataFiles/accountsAndPasswords.txt", false)) {
+            String newAccount = newAccounts.toString();
+            newAccount = newAccount.substring(0, newAccount.length() - 1);
+            writer.write(newAccount);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Platform.exit();
+    }
+
+
 }
+
