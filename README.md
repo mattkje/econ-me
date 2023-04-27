@@ -24,12 +24,19 @@ Alternatively download the application as an .exe file here: (Insert link when a
 
 ## Visuals
 <div style="display:flex;">
-    <img src="https://drive.google.com/uc?id=1akjbRND9diHXuUdxQNu4pV6jIHSw1Gua" width="50%">
-    <img src="https://drive.google.com/uc?id=1Gl5RStHjP5GdoJvS4lJw9run5VfOsJlw" width="50%">
+    <img src="https://drive.google.com/uc?id=1yOTod4qgrila_vnAg0tZuOHVNQ4N5EoI" width="50%">
+    <img src="https://drive.google.com/uc?id=1BcqYFGALrvBPjAvewTMIboaoeqpiTv9B" width="50%">
 </div>
 <div style="display:flex;">
-    <img src="https://drive.google.com/uc?id=1b1E4ebwSXFlOsmQYRjvjSv5vzxE6Wvvq" width="50%">
-    <img src="https://drive.google.com/uc?id=1KPZ0Wf6XSapT2d30ceVMCraMMRaEXvsv" width="50%">
+    <img src="https://drive.google.com/uc?id=11Ss8LU58s3powGL_FdWDn8KDJsPNUxog" width="50%">
+    <img src="https://drive.google.com/uc?id=16fvirBOCREQ6USTKR4xoaMj36GiCwKWc" width="50%">
+</div>
+<div style="display:flex;">
+    <img src="https://drive.google.com/uc?1v9ptagOvAZNMwA65iy47R0p4bBXb6rVO" width="50%">
+    <img src="https://drive.google.com/uc?id=1q0HyMsm3lB5OviREZVyPh2qrirLS93eU" width="50%">
+</div>
+<div style="display:flex;">
+    <img src="https://drive.google.com/uc?id=" width="50%">
 </div>
 
 
