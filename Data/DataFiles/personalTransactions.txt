@@ -1,5 +1,31 @@
 2023-01-24,Netflix,199.0,subscriptions,Netflix,false
-2022-12-01,Apotek1,32876.0,Salary,Apotek1,true
-2022-12-01,Hybel.no,7500.0,rent,Johan B.,false
+2023-01-01,Apotek1,32876.0,Salary,Apotek1,true
+2023-02-01,Apotek1,32876.0,Salary,Apotek1,true
+2023-03-01,Apotek1,32876.0,Salary,Apotek1,true
+2023-04-01,Apotek1,32876.0,Salary,Apotek1,true
+2022-12-01,Hybel.no,7500.0,rent,Hybel.no,false
+2023-01-01,Hybel.no,7500.0,rent,Hybel.no,false
+2023-02-01,Hybel.no,7500.0,rent,Hybel.no,false
+2023-03-01,Hybel.no,7500.0,rent,Hybel.no,false
+2023-04-01,Hybel.no,7500.0,rent,Hybel.no,false
 2022-12-01,Gjensidige,2050.0,insurance,Gjensidige AS,false
-2022-12-16,Rema 1000,692.0,food,Rema 1000,false
+2022-01-09,Rema 1000,99.0,food,Rema 1000,false
+2022-01-02,Rema 1000,30.0,food,Rema 1000,false
+2023-01-29,Rema 1000,640.0,food,Rema 1000,false
+2023-01-16,Rema 1000,872.0,food,Rema 1000,false
+2023-02-09,Rema 1000,1320.0,food,Rema 1000,false
+2023-02-28,Rema 1000,692.0,food,Rema 1000,false
+2023-02-01,Rema 1000,1928.0,food,Rema 1000,false
+2023-02-22,Rema 1000,230.0,food,Rema 1000,false
+2023-02-21,Rema 1000,453.0,food,Rema 1000,false
+2023-03-31,Rema 1000,526.0,food,Rema 1000,false
+2023-03-16,Rema 1000,152.0,food,Rema 1000,false
+2023-03-17,Rema 1000,202.0,food,Rema 1000,false
+2023-04-05,Rema 1000,178.0,food,Rema 1000,false
+2023-04-10,Rema 1000,872.0,food,Rema 1000,false
+2023-04-10,Elkjop,14999.0,other,ELGIGANTEN,false
+2023-01-20,Egon - Tyholt,1798.0,Food,Egon,false
+2023-01-21,Norsk Tipping Transfer,300.0,Investments,Norsk Tipping,true
+2023-02-16,Narvesen - Valentinlyst,35.0,Food,Narvesen,false
+2023-03-30,Nordnet Transfer,4200.0,Other,You,false
+2023-04-18,Flyt,749.0,Other,AutoPASS.no,false
