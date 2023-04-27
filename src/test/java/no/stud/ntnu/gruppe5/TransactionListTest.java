@@ -10,6 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class TransactionListTest {
+    TransactionList transactionList = new TransactionList();
     Transaction transaction1 = new Transaction(LocalDate.of(2023,4,26), "test description", 100.0,
         "test category", "test sender", true);
     Transaction transaction2 = new Transaction(LocalDate.of(2022, 4, 26), "test description2", 200.0,
@@ -17,9 +18,9 @@ class TransactionListTest {
     Transaction transaction3 = new Transaction(LocalDate.of(2021, 4, 26), "test description3", 300.0,
         "test category3", "test sender3", true);
 
+
     @Test
     void testGetAllTransactionListAndToStringFr() {
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
@@ -34,7 +35,6 @@ class TransactionListTest {
 
     @Test
     void testGetSingularTransactionFromTransactionList(){
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
@@ -45,7 +45,6 @@ class TransactionListTest {
 
     @Test
     void testGetTransactionsIncomeAndTransactionsExpenses(){
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
@@ -55,7 +54,6 @@ class TransactionListTest {
 
     @Test
     void testGetTransactionByMonth(){
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
@@ -71,7 +69,6 @@ class TransactionListTest {
      */
     @Test
     void testGetExpensesAndIncomeByCategory(){
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
@@ -84,7 +81,6 @@ class TransactionListTest {
      */
     @Test
     void testGetLastMonthExpensesAndIncome(){
-        TransactionList transactionList = new TransactionList();
         transactionList.addTransactions(transaction1);
         transactionList.addTransactions(transaction2);
         transactionList.addTransactions(transaction3);
