@@ -52,7 +52,7 @@ public class SettingsController implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        themeComboBox.getItems().addAll("Green", "Blue", "Red", "Yellow");
+        themeComboBox.getItems().addAll("Green", "Blue", "Red", "Yellow", "Pink");
         commerce.getItems().addAll("Blue", "Gray");
     }
 
@@ -76,6 +76,7 @@ public class SettingsController implements Initializable {
                 case "Blue" -> themes + "financeBlue.css";
                 case "Red" -> themes + "financeRed.css";
                 case "Yellow" -> themes + "financeYellow.css";
+                case "Pink" -> themes + "financePink.css";
                 default -> "";
             };
 

@@ -7,12 +7,16 @@
 
 #accountName{
     -fx-background-color: #5e5e5e;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #accountInfo{
     -fx-background-color: #5e5e5e;
     -fx-padding: 20px;
     -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 #savingsMonth{
     -fx-background-color: #918f8f;
@@ -27,6 +31,8 @@
     -fx-background-radius: 40px;
     -fx-padding: 20;
     -fx-vgap: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 .tool-bar{
@@ -117,6 +123,8 @@
     -fx-stroke: transparent;
     -fx-fill: #5e5e5e;
     -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #year {
@@ -256,5 +264,29 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold
 }
+
+#upcomingActivityBox .table-cell {
+    -fx-border-color: transparent;
+}
+
+.table-row-cell, .table-cell {
+    -fx-border-width: 0;
+}
+
+.tool-bar{
+    -fx-background-color: #424242;
+}
+
+.context-menu {
+    -fx-font-size: 14px;
+    -fx-background-color: #2d2d2d;
+    -fx-padding: 10;
+    -fx-pref-width: 100;
+}
+
+.menu-item {
+    -fx-text-fill: #ffffff;
+}
+
 
 

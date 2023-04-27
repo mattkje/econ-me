@@ -7,6 +7,7 @@
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
@@ -18,18 +19,17 @@
                     <content>
                         <BorderPane>
                             <top>
-                                <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                                <ToolBar fx:id="titleBar" nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                                     <items>
-                                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
-                                        <HBox prefHeight="30.0" prefWidth="222.0" />
+                                        <HBox prefHeight="30.0" prefWidth="282.0" />
                                         <Text fx:id="month" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                             <font>
-                                                <Font size="22.0" />
+                                                <Font name="Segoe UI Semibold" size="22.0" />
                                             </font>
                                         </Text>
                                         <Text fx:id="year" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                             <font>
-                                                <Font size="22.0" />
+                                                <Font name="Segoe UI Semibold" size="22.0" />
                                             </font>
                                         </Text>
                                     </items>
@@ -95,6 +95,13 @@
                                     </BorderPane>
                                 </VBox>
                             </center>
+                     <bottom>
+                        <ToolBar prefHeight="40.0" prefWidth="1092.0" BorderPane.alignment="CENTER">
+                          <items>
+                                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
+                          </items>
+                        </ToolBar>
+                     </bottom>
                         </BorderPane>
                     </content>
                 </Tab>
@@ -111,7 +118,7 @@
                                  </HBox>
                                     <TextField fx:id="searchParameter" promptText="Search" style="-fx-background-radius: 10px;">
                                     </TextField>
-                                    <Button mnemonicParsing="false" onAction="#searchTransactions" prefHeight="19.0" prefWidth="48.0" text="Search">
+                                    <Button mnemonicParsing="false" onAction="#searchTransactions" prefHeight="24.0" prefWidth="74.0" text="Search">
                                  <font>
                                     <Font name="Segoe UI Semibold" size="11.0" />
                                  </font>
@@ -156,7 +163,7 @@
                             <Tab text="Overview">
                                 <BorderPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                     <top>
-                                        <ToolBar prefHeight="46.0" prefWidth="1000.0">
+                                        <ToolBar prefHeight="46.0" prefWidth="971.0">
                                             <items>
                                                 <Label text="Budget">
                                                     <font>
@@ -239,8 +246,8 @@
                             <Tab text="Edit Budget">
                                 <BorderPane nodeOrientation="LEFT_TO_RIGHT">
                                     <top>
-                                        <ToolBar>
-                                            <Label text="Edit budget">
+                                        <ToolBar prefHeight="50.0" prefWidth="971.0">
+                                            <Label alignment="CENTER" prefHeight="26.0" prefWidth="137.0" text="Edit budget">
                                                 <font>
                                                     <Font name="Segoe UI Semibold" size="25.0" />
                                                 </font></Label>
@@ -469,10 +476,7 @@
                </graphic></Button>
 
 
-                <HBox prefHeight="40.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Button fx:id="secretButton" mnemonicParsing="false" onAction="#toggleSecret" prefHeight="46.0" prefWidth="53.0" style="-fx-background-color: transparent;" />
-               </children></HBox>
+                <HBox prefHeight="40.0" HBox.hgrow="ALWAYS" />
             <ImageView fitHeight="34.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../Media/FinanceMe.png" />
@@ -481,6 +485,13 @@
             <HBox prefHeight="0.0" prefWidth="31.0" />
 
             </items>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.22922636568546295" />
+               </color>
+            </DropShadow>
+         </effect>
         </ToolBar>
     </top>
 </BorderPane>

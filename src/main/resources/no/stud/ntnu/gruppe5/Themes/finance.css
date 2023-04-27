@@ -17,12 +17,16 @@
 
 #accountName{
     -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #accountInfo{
     -fx-background-color: #ffffff;
     -fx-padding: 20px;
     -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 #savingsMonth{
     -fx-background-color: #ffffff;
@@ -37,6 +41,8 @@
     -fx-background-radius: 40px;
     -fx-padding: 20px;
     -fx-vgap: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #darkModeButtonImage {
@@ -143,12 +149,16 @@
     -fx-stroke: transparent;
     -fx-fill: #ffffff;
     -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #todayRectangle {
     -fx-stroke: transparent;
     -fx-fill: #8defc5;
     -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.126), 0, 6.8025, 0, 3);
+
 }
 
 #calendarText {
@@ -281,3 +291,35 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold
 }
+
+#upcomingActivityBox .table-cell {
+    -fx-border-color: transparent;
+}
+
+.table-row-cell, .table-cell {
+    -fx-border-width: 0;
+}
+
+.tool-bar{
+    -fx-background-color: #ffffff;
+}
+
+.context-menu {
+    -fx-font-size: 14px;
+    -fx-background-color: #F5F5F5;
+    -fx-padding: 10;
+    -fx-pref-width: 100;
+}
+
+.menu-item {
+    -fx-text-fill: #333333;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #a1ffd0; /* Blue */
+}
+
+.context-menu .menu-item:selected {
+    -fx-background-color: #ffffff; /* Light Gray */
+}
+

@@ -7,6 +7,7 @@
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 <?import no.stud.ntnu.gruppe5.logic.*?>
 
@@ -20,7 +21,6 @@
                             <top>
                                 <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                            <items>
-                                       <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
                               <HBox prefHeight="30.0" prefWidth="222.0" />
                                          <Text fx:id="month" strokeType="OUTSIDE" strokeWidth="0.0" text="####">
                                              <font>
@@ -95,6 +95,13 @@
                             </BorderPane>
                         </VBox>
                      </center>
+                     <bottom>
+                        <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                          <items>
+                                       <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#addActivity" text="Add activity" />
+                          </items>
+                        </ToolBar>
+                     </bottom>
                         </BorderPane>
                     </content>
                 </Tab>
@@ -111,7 +118,7 @@
                                  </HBox>
                                     <TextField fx:id="searchParameter" promptText="Search" style="-fx-background-radius: 10px;">
                                     </TextField>
-                                    <Button mnemonicParsing="false" onAction="#searchTransactions" prefHeight="19.0" prefWidth="48.0" text="Search">
+                                    <Button mnemonicParsing="false" onAction="#searchTransactions" prefHeight="24.0" prefWidth="69.0" text="Search">
                                  <font>
                                     <Font name="Segoe UI Semibold" size="11.0" />
                                  </font>
@@ -216,21 +223,18 @@
                                                 </GridPane>
                                             </center>
                                  <right>
-                                     <FlowPane>
-                                         <AnchorPane>
-                                             <ImageView fitHeight="374.0" fitWidth="367.0" layoutX="-43.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-                                                 <image>
-                                                     <Image url="@../Media/wallet2.png" />
-                                                 </image>
-                                             </ImageView>
-                                             <ImageView fx:id="gov1" fitHeight="258.0" fitWidth="279.0" layoutX="33.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-                                                 <image>
-                                                     <Image url="@../Media/gov2.png" />
-                                                 </image>
-                                             </ImageView>
-                                         </AnchorPane>
-                                     </FlowPane>
-
+                                     <AnchorPane>
+                                         <ImageView fitHeight="374.0" fitWidth="367.0" layoutX="-43.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="26.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                             <image>
+                                                 <Image url="@../Media/wallet2.png" />
+                                             </image>
+                                         </ImageView>
+                                         <ImageView fx:id="gov1" fitHeight="258.0" fitWidth="279.0" layoutX="33.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="30.0">
+                                             <image>
+                                                 <Image url="@../Media/gov2.png" />
+                                             </image>
+                                         </ImageView>
+                                     </AnchorPane>
                                  </right>
                                         </BorderPane>
                                     </center>
@@ -419,7 +423,7 @@
                         <BorderPane>
                             <center>
                                 <VBox alignment="TOP_CENTER">
-                                    <Label text="Current company value:" BorderPane.alignment="CENTER">
+                                    <Label prefHeight="0.0" prefWidth="399.0" style="-fx-padding: 10px;" text="Current company value:">
                                         <font>
                                             <Font size="26.0" />
                                         </font>
@@ -473,21 +477,21 @@
                                         <Label fx:id="dateValue5" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                                         <DoubleField fx:id="lastValue5" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="5" />
                                         <Label fx:id="currency31" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="5" />
-                                        <Label fx:id="dateValue6" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                                        <DoubleField fx:id="lastValue6" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-                                        <Label fx:id="currency32" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="6" />
-                                        <Label fx:id="dateValue7" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                                        <DoubleField fx:id="lastValue7" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="7" />
-                                        <Label fx:id="currency33" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="7" />
-                                        <Label fx:id="dateValue8" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="8" />
-                                        <DoubleField fx:id="lastValue8" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="8" />
-                                        <Label fx:id="currency34" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="8" />
-                                        <Label fx:id="dateValue9" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="9" />
-                                        <DoubleField fx:id="lastValue9" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="9" />
-                                        <Label fx:id="currency35" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="9" />
-                                        <Label fx:id="dateValue10" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="10" />
-                                        <DoubleField fx:id="lastValue10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="10" />
-                                        <Label fx:id="currency36" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="10" />
+                                        <Label fx:id="dateValue6" opacity="0.8" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                        <DoubleField fx:id="lastValue6" disable="true" opacity="0.8" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 0.8;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                                        <Label fx:id="currency32" opacity="0.8" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                                        <Label fx:id="dateValue7" opacity="0.6" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                        <DoubleField fx:id="lastValue7" disable="true" opacity="0.6" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 0.6;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+                                        <Label fx:id="currency33" opacity="0.6" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="7" />
+                                        <Label fx:id="dateValue8" opacity="0.3" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                        <DoubleField fx:id="lastValue8" disable="true" opacity="0.3" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 0.3;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="8" />
+                                        <Label fx:id="currency34" opacity="0.3" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="8" />
+                                        <Label fx:id="dateValue9" opacity="0.2" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                        <DoubleField fx:id="lastValue9" disable="true" opacity="0.2" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 0.2;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="9" />
+                                        <Label fx:id="currency35" opacity="0.2" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="9" />
+                                        <Label fx:id="dateValue10" opacity="0.1" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                                        <DoubleField fx:id="lastValue10" disable="true" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 0.1;" text="No value" GridPane.columnIndex="2" GridPane.rowIndex="10" />
+                                        <Label fx:id="currency36" opacity="0.1" text="NOK" GridPane.columnIndex="3" GridPane.rowIndex="10" />
                                     </GridPane>
                                 </VBox>
                             </center>
@@ -500,7 +504,6 @@
                                               </font>
                                           </Label>
                                           <HBox HBox.hgrow="ALWAYS" />
-                                          <Button mnemonicParsing="false" onAction="#newFinancialHealth" text="New value" />
                                       </items>
                                   </ToolBar>
                             </top>
@@ -533,6 +536,13 @@
                                     </AnchorPane>
                                 </FlowPane>
                             </right>
+                     <bottom>
+                        <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                          <items>
+                                          <Button mnemonicParsing="false" onAction="#newFinancialHealth" text="New value" />
+                          </items>
+                        </ToolBar>
+                     </bottom>
                         </BorderPane>
                     </content>
                 </Tab>
@@ -550,16 +560,16 @@
                                 </items></ToolBar>
                         </top>
                   <right>
-                      <FlowPane style="-fx-padding: 0 100 0 0;">
-                          <StackPane>
-                              <AnchorPane>
+                      <FlowPane prefHeight="379.0" prefWidth="439.0" style="-fx-padding: 0 100 0 0;">
+                          <StackPane prefHeight="379.0" prefWidth="126.0">
+                              <AnchorPane prefHeight="379.0" prefWidth="442.0">
                                   <children>
-                                      <ImageView fitHeight="272.0" fitWidth="267.0" layoutX="69.0" layoutY="111.0" pickOnBounds="true" preserveRatio="true">
+                                      <ImageView fitHeight="272.0" fitWidth="267.0" layoutX="115.0" layoutY="71.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="-68.66666666666669" AnchorPane.leftAnchor="115.0" AnchorPane.rightAnchor="-46.0" AnchorPane.topAnchor="71.0">
                                           <image>
                                               <Image url="@../Media/gov.png" />
                                           </image>
                                       </ImageView>
-                                      <ImageView fx:id="gov2" fitHeight="282.0" fitWidth="285.0" layoutY="37.0" pickOnBounds="true" preserveRatio="true">
+                                      <ImageView fx:id="gov2" fitHeight="282.0" fitWidth="285.0" layoutX="55.0" layoutY="-6.0" pickOnBounds="true" preserveRatio="true">
                                           <image>
                                               <Image url="@../Media/gov2.png" />
                                           </image>
@@ -569,28 +579,28 @@
                       </FlowPane>
                   </right>
                   <center>
-                     <GridPane prefHeight="200.0" prefWidth="100.0" style="-fx-vgap: 20; -fx-padding: 20;">
+                     <GridPane prefHeight="384.0" prefWidth="504.0" style="-fx-vgap: 20; -fx-padding: 20;">
                         <children>
-                           <Label prefHeight="34.0" prefWidth="215.0" text="Calculate Tax">
+                           <Label prefHeight="215.0" prefWidth="312.0" text="Calculate Tax">
                               <font>
-                                 <Font name="Segoe UI Semibold" size="20.0" />
+                                 <Font name="Segoe UI Semibold" size="26.0" />
                               </font></Label>
-                            <DoubleField fx:id="grossIncome" prefHeight="25.0" prefWidth="265.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <DoubleField fx:id="grossIncome" prefHeight="118.0" prefWidth="279.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                               <font>
                                  <Font size="20.0" />
                               </font></DoubleField>
-                           <Label text="Gross income" GridPane.rowIndex="1">
+                           <Label prefHeight="59.0" prefWidth="171.0" text="Gross income" GridPane.rowIndex="1">
                               <font>
-                                 <Font size="20.0" />
+                                 <Font size="26.0" />
                               </font></Label>
                             <GridPane GridPane.rowIndex="4">
                                 <Label fx:id="taxRate" prefHeight="44.0" prefWidth="138.0" text="Taxes" GridPane.rowIndex="1">
                                  <font>
-                                    <Font size="20.0" />
+                                    <Font size="26.0" />
                                  </font></Label>
-                                <Label prefHeight="43.0" prefWidth="115.0" text="Tax rate (%)" GridPane.rowIndex="0">
+                                <Label prefHeight="49.0" prefWidth="140.0" text="Tax rate (%)" GridPane.rowIndex="0">
                                  <font>
-                                    <Font size="20.0" />
+                                    <Font size="25.0" />
                                  </font></Label>
                               <columnConstraints>
                                  <ColumnConstraints />
@@ -619,15 +629,6 @@
                                     <RowConstraints />
                                 </rowConstraints>
                             </GridPane>
-                           <Label text="Net income" GridPane.rowIndex="7">
-                              <font>
-                                 <Font size="20.0" />
-                              </font></Label>
-                            <Label fx:id="netIncome" prefHeight="70.0" prefWidth="288.0" style="-fx-opacity: 1; -fx-background-color: transparent;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="7">
-                              <font>
-                                 <Font size="33.0" />
-                              </font></Label>
-                           <Button mnemonicParsing="false" onAction="#refresh" prefHeight="35.0" prefWidth="96.0" style="-fx-background-radius: 20;" text="Calculate" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                         </children>
                         <columnConstraints>
                            <ColumnConstraints />
@@ -649,6 +650,41 @@
                   <left>
                      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER" />
                   </left>
+                  <bottom>
+                     <ToolBar prefHeight="106.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+                       <items>
+                           <Label alignment="CENTER" prefHeight="30.0" prefWidth="336.0" text="Net income:">
+                              <font>
+                                 <Font size="20.0" />
+                              </font>
+                           </Label>
+                            <Label fx:id="netIncome" alignment="CENTER" prefHeight="58.0" prefWidth="288.0" style="-fx-opacity: 1; -fx-background-color: #e8e8e8; -fx-background-radius: 20px;" text="0.00">
+                              <font>
+                                 <Font size="33.0" />
+                              </font>
+                              <effect>
+                                 <DropShadow height="0.0" offsetY="4.0" radius="0.0" width="0.0">
+                                    <color>
+                                       <Color opacity="0.1547277867794037" />
+                                    </color>
+                                 </DropShadow>
+                              </effect>
+                           </Label>
+                           <Button mnemonicParsing="false" onAction="#refresh" prefHeight="59.0" prefWidth="96.0" style="-fx-background-radius: 20;" text="Calculate">
+                              <font>
+                                 <Font name="Segoe UI Semibold" size="14.0" />
+                              </font>
+                              <effect>
+                                 <DropShadow height="13.21" radius="4.16" width="5.43">
+                                    <color>
+                                       <Color opacity="0.3667621910572052" />
+                                    </color>
+                                 </DropShadow>
+                              </effect>
+                           </Button>
+                       </items>
+                     </ToolBar>
+                  </bottom>
                     </BorderPane>
                 </Tab>
             </tabs>
@@ -715,6 +751,13 @@
             <HBox prefHeight="0.0" prefWidth="31.0" />
 
             </items>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.2550143301486969" />
+               </color>
+            </DropShadow>
+         </effect>
         </ToolBar>
     </top>
 </BorderPane>

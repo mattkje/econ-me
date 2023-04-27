@@ -383,8 +383,6 @@ public class FinanceController implements Initializable {
 
     @FXML
     private Button darkModeButton;
-    @FXML
-    private Button secretButton;
 
     /**
      * Toggles dark mode by changing stylesheets.
@@ -396,19 +394,6 @@ public class FinanceController implements Initializable {
             scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
         } else {
             scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
-        }
-    }
-
-    /**
-     * Tiny Easter egg changing theme color to pink.
-     */
-    @FXML
-    void toggleSecret() {
-        Scene scene = secretButton.getScene();
-        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/secret.css")) {
-            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/secret.css");
-        } else {
-            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/secret.css");
         }
     }
 
@@ -819,6 +804,23 @@ public class FinanceController implements Initializable {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy");
         String formattedDate = formatter.format(today);
         todaysDate.setText(formattedDate);
+
+        ContextMenu contextMenu = new ContextMenu();
+        MenuItem deleteMenuItem = new MenuItem("Delete");
+        deleteMenuItem.setOnAction(event -> {
+            Database database1 = new Database("upcomingActivities");
+            // Get the selected item and remove it from the observable list
+            CalendarActivity selectedItem = upcomingActivityBox.getSelectionModel().getSelectedItem();
+            upcomingActivities.remove(selectedItem);
+
+            // Delete the item from the database
+            database1.deleteActivity(selectedItem);
+            upcomingActivityBox.setItems(FXCollections.observableArrayList(upcomingActivities));
+        });
+        contextMenu.getItems().add(deleteMenuItem);
+
+        // Set the context menu on the table view
+        upcomingActivityBox.setContextMenu(contextMenu);
 
     }
 

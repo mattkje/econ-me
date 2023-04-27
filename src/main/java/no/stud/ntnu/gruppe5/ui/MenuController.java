@@ -2,22 +2,17 @@ package no.stud.ntnu.gruppe5.ui;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -26,7 +21,7 @@ import javafx.util.Duration;
  */
 public class MenuController implements Initializable {
 
-
+    private String version = "2023.04.27";
     @FXML
     private ImageView menuBg1;
     @FXML
@@ -100,6 +95,7 @@ public class MenuController implements Initializable {
         translate7.setByX(-15);
         translate7.setAutoReverse(true);
         translate7.play();
+        setVersion();
     }
 
     /**
@@ -120,52 +116,42 @@ public class MenuController implements Initializable {
     }
 
     /**
-     *  Displays about us page on a new window.
+     *  Displays about us page on a new alert window.
      *
      * @param event clickable button
      * @throws IOException Expection
      */
     public void programInfo(ActionEvent event) throws IOException {
-        BorderPane borderPane = new BorderPane();
-        borderPane.setPrefSize(300, 300);
-        borderPane.setPadding(new Insets(10));
 
-        Text version = new Text();
-        version.setText("Version: Preview v1 \n \n Created by:");
-        version.setFill(Color.WHITE);
-        version.setTextAlignment(TextAlignment.CENTER);
-        version.setFont(Font.font("Segue UI", 25));
+        Alert alertDialog = new Alert(Alert.AlertType.INFORMATION);
+        alertDialog.setGraphic(null);
         ImageView logo = new ImageView("/no/stud/ntnu/gruppe5/Media/gruppe5.png");
-        VBox vbox = new VBox();
-        vbox.setAlignment(Pos.CENTER);
-        vbox.getChildren().addAll(version, logo);
-        borderPane.setCenter(vbox);
         Label text = new Label("""
-                Attribution to icons used in the project:
-                
-                https://www.flaticon.com/free-icons/skyscraper      | Skyscraper icons created by itim2101    | Flaticon
-                https://www.flaticon.com/free-icons/money           | Money icons created by Freepik          | Flaticon
-                https://www.flaticon.com/free-icons/tax             | Tax icons created by Freepik            | Flaticon
-                https://www.flaticon.com/free-icons/home-button     | Home button icons created by Freepik    | Flaticon
-                https://www.flaticon.com/free-icons/info            | Info icons created by Freepik           | Flaticon
-                https://www.flaticon.com/free-icons/logout          | Logout icons created by Pixel perfect   | Flaticon
-                https://www.flaticon.com/free-icons/setting         | Setting icons created by Phoenix Group  | Flaticon
-                https://www.flaticon.com/free-icons/moon            | Moon icons created by Good Ware         | Flaticon
+        Attribution to icons used in the project:
+      
+        https://www.flaticon.com/free-icons/skyscraper - Skyscraper icons created by itim2101 - Flaticon
+        https://www.flaticon.com/free-icons/money - Money icons created by Freepik - Flaticon
+        https://www.flaticon.com/free-icons/tax - Tax icons created by Freepik - Flaticon
+        https://www.flaticon.com/free-icons/home-button - Home button icons created by Freepik - Flaticon
+        https://www.flaticon.com/free-icons/info - Info icons created by Freepik - Flaticon
+        https://www.flaticon.com/free-icons/logout - Logout icons created by Pixel perfect - Flaticon
+        https://www.flaticon.com/free-icons/setting - Setting icons created by Phoenix Group - Flaticon
+        https://www.flaticon.com/free-icons/moon - Moon icons created by Good Ware - Flaticon
         """);
         text.setTextFill(Color.WHITE);
-        borderPane.setBottom(text);
-        borderPane.setStyle("-fx-background-color: #4f4f4f");
+        ButtonType buttonTypeOne = new ButtonType("Dismiss", ButtonBar.ButtonData.OK_DONE);
 
-        // Create a new Scene with the GridPane as the root node
-        Scene scene = new Scene(borderPane);
+        alertDialog.setTitle("About");
+        alertDialog.setGraphic(logo);
+        alertDialog.setHeaderText("Version: " + version + " \n \n Created by:");
+        alertDialog.setContentText(text.getText());
+        alertDialog.getButtonTypes().setAll(buttonTypeOne);
+        DialogPane dialogPane = alertDialog.getDialogPane();
+        dialogPane.getStylesheets().add(getClass().getResource("/no/stud/ntnu/gruppe5/Themes/mainMenu.css").toExternalForm());
+        dialogPane.getStyleClass().add("custom-alert-dialog");
 
-        // Create a new Stage to hold the Scene
-        Stage popupStage = new Stage();
-        popupStage.setScene(scene);
+        alertDialog.showAndWait();
 
-        // Set the title of the Stage and show it
-        popupStage.setTitle("About");
-        popupStage.show();
     }
 
     /**
@@ -201,6 +187,13 @@ public class MenuController implements Initializable {
         EconMeApplication m = new EconMeApplication();
         m.reset();
         m.changeCommerce(new Stage());
+    }
+
+    @FXML
+    private Text versionText;
+
+    public void setVersion(){
+        versionText.setText("Version: " + version);
     }
 
 }

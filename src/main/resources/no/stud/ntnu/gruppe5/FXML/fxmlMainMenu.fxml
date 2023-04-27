@@ -5,7 +5,6 @@
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
 <AnchorPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" style="-fx-background-color: #333333;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.MenuController">
@@ -16,8 +15,8 @@
       <effect>
          <ColorAdjust brightness="-1.0" />
       </effect></ImageView>
-   <Text fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: 2023.04.26" />
-   <ImageView fx:id="menuBG1" fitHeight="726.0" fitWidth="669.0" layoutX="24.0" pickOnBounds="true" preserveRatio="true">
+   <Text fx:id="versionText" fill="#FFFFFF" layoutX="14.0" layoutY="703.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Version: 2023.04.26" />
+   <ImageView fx:id="menuBg1" fitHeight="726.0" fitWidth="669.0" layoutX="24.0" pickOnBounds="true" preserveRatio="true">
       <image>
          <Image url="@../Media/mainMenu1.png" />
       </image>
@@ -25,7 +24,7 @@
          <ColorAdjust hue="0.15" saturation="0.09" />
       </effect>
    </ImageView>
-   <ImageView fx:id="menuBG2" fitHeight="738.0" fitWidth="635.0" layoutX="43.0" pickOnBounds="true" preserveRatio="true">
+   <ImageView fx:id="menuBg2" fitHeight="738.0" fitWidth="635.0" layoutX="43.0" pickOnBounds="true" preserveRatio="true">
       <image>
          <Image url="@../Media/mainMenu2.png" />
       </image>
@@ -106,64 +105,35 @@
          <VBox prefHeight="29.0" prefWidth="630.0" BorderPane.alignment="CENTER" />
       </center>
    </BorderPane>
-   <Pane layoutX="60.0" layoutY="487.0" prefHeight="71.0" prefWidth="284.0" style="-fx-background-color: #36aad0; -fx-background-radius: 20px;">
-      <children>
-         <ImageView fitHeight="26.0" fitWidth="208.0" layoutX="40.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-               <Image url="@../Media/CommerceMe.png" />
-            </image>
-            <effect>
-               <ColorAdjust />
-            </effect>
-         </ImageView>
-      </children>
-      <effect>
-         <DropShadow height="1.0" offsetY="5.0" radius="0.0" width="0.0">
-            <color>
-               <Color green="0.7666666507720947" blue="1.0" opacity="0.6399999856948853" />
-            </color>
-         </DropShadow>
-      </effect>
-   </Pane>
-   <Pane layoutX="60.0" layoutY="239.0" prefHeight="71.0" prefWidth="284.0" style="-fx-background-color: #3edd9c; -fx-background-radius: 20px;">
-      <children>
-         <ImageView fitHeight="26.0" fitWidth="199.0" layoutX="60.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-               <Image url="@../Media/FinanceMe.png" />
-            </image>
-            <effect>
-               <ColorAdjust />
-            </effect>
-         </ImageView>
-      </children>
-      <effect>
-         <DropShadow height="1.0" offsetY="5.0" radius="0.0" width="0.0">
-            <color>
-               <Color red="0.29411765933036804" green="0.686274528503418" blue="0.5254902243614197" opacity="0.4300000071525574" />
-            </color>
-         </DropShadow>
-      </effect>
-   </Pane>
-   <Button fx:id="commerceMe" layoutX="351.0" layoutY="428.0" mnemonicParsing="false" onAction="#commerceMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND;">
+   <Button fx:id="commerceMe" layoutX="55.0" layoutY="428.0" mnemonicParsing="false" onAction="#commerceMe" prefHeight="193.0" prefWidth="563.0" style="-fx-background-radius: 50px; -fx-border-width: 10px; -fx-cursor: HAND; -fx-background-color: transparent;">
       <graphic>
-         <AnchorPane prefHeight="160.0" prefWidth="154.0">
+         <AnchorPane prefHeight="181.0" prefWidth="676.0">
             <children>
-               <ImageView fx:id="cloud2" fitHeight="61.0" fitWidth="56.0" layoutX="11.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+               <Pane layoutY="92.0" prefHeight="68.0" prefWidth="376.0" style="-fx-background-color: #36aad0; -fx-background-radius: 20px;">
+                  <children>
+                     <ImageView fitHeight="49.0" fitWidth="244.0" layoutX="31.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../Media/CommerceMe.png" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </Pane>
+               <ImageView fx:id="cloud2" fitHeight="61.0" fitWidth="56.0" layoutX="320.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/cloud.png" />
                   </image>
                </ImageView>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fitHeight="181.0" fitWidth="192.0" layoutX="305.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/skyscraper.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="cloud3" fitHeight="71.0" fitWidth="55.0" layoutX="89.0" layoutY="57.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="cloud3" fitHeight="71.0" fitWidth="55.0" layoutX="408.0" layoutY="81.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/cloud.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="cloud1" fitHeight="65.0" fitWidth="63.0" layoutX="39.0" layoutY="95.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="cloud1" fitHeight="65.0" fitWidth="63.0" layoutX="357.0" layoutY="108.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/cloud.png" />
                   </image>
@@ -177,26 +147,35 @@
          <Image url="@../Media/gruppe5.png" />
       </image>
    </ImageView>
-   <Button fx:id="financeMe" layoutX="351.0" layoutY="180.0" mnemonicParsing="false" onAction="#financeMe" prefHeight="189.0" prefWidth="192.0" style="-fx-background-radius: 50px; -fx-cursor: HAND; -fx-padding: 0 0 0 20;">
+   <Button fx:id="financeMe" layoutX="60.0" layoutY="180.0" mnemonicParsing="false" onAction="#financeMe" prefHeight="189.0" prefWidth="563.0" style="-fx-background-radius: 50px; -fx-cursor: HAND; -fx-padding: 0 0 0 20; -fx-background-color: transparent;">
       <graphic>
-         <AnchorPane prefHeight="129.0" prefWidth="164.0">
+         <AnchorPane prefHeight="189.0" prefWidth="565.0">
             <children>
-               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="301.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet4.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="money2" fitHeight="150.0" fitWidth="200.0" layoutX="5.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="money2" fitHeight="150.0" fitWidth="200.0" layoutX="301.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet3.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="money1" fitHeight="150.0" fitWidth="200.0" layoutX="11.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="money1" fitHeight="150.0" fitWidth="200.0" layoutX="317.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet2.png" />
                   </image>
                </ImageView>
-               <ImageView fitHeight="150.0" fitWidth="155.0" layoutX="3.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+               <Pane layoutX="-20.0" layoutY="77.0" prefHeight="68.0" prefWidth="396.0" style="-fx-background-color: #03fc96; -fx-background-radius: 20px;">
+                  <children>
+                     <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="37.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../Media/FinanceMe.png" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </Pane>
+               <ImageView fitHeight="150.0" fitWidth="155.0" layoutX="301.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../Media/wallet1.png" />
                   </image>

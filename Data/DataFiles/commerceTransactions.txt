@@ -1,1 +1,2 @@
 2023-04-19,Income,6535231.67,Gross Profit,ad,true
+2023-04-19,vsvs,23.0,Costs of Goods Sold,adc,true
