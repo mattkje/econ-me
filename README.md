@@ -32,11 +32,11 @@ Alternatively download the application as an .exe file here: (Insert link when a
     <img src="https://drive.google.com/uc?id=16fvirBOCREQ6USTKR4xoaMj36GiCwKWc" width="50%">
 </div>
 <div style="display:flex;">
-    <img src="https://drive.google.com/uc?1v9ptagOvAZNMwA65iy47R0p4bBXb6rVO" width="50%">
-    <img src="https://drive.google.com/uc?id=1q0HyMsm3lB5OviREZVyPh2qrirLS93eU" width="50%">
+    <img src="https://drive.google.com/uc?id=1v9ptagOvAZNMwA65iy47R0p4bBXb6rVO" width="50%">
+    <img src="https://drive.google.com/uc?id=1H1rt_PbBxg-_utALBW3d5C0CC-RbmLoL" width="50%">
 </div>
 <div style="display:flex;">
-    <img src="https://drive.google.com/uc?id=" width="50%">
+    <img src="https://drive.google.com/uc?id=1q0HyMsm3lB5OviREZVyPh2qrirLS93eU" width="50%">
 </div>
 
 
