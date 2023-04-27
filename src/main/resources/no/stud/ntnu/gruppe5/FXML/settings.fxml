@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.SettingsController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.SettingsController">
    <center>
       <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -36,8 +36,8 @@
                               <font>
                                  <Font name="Segoe UI Semibold" size="18.0" />
                               </font></Label>
-                            <Label layoutX="478.0" layoutY="273.0" text="Full Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                            <Label layoutX="429.0" layoutY="277.0" text="username" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <Label fx:id="credentialsFullName" layoutX="478.0" layoutY="273.0" text="Full Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label fx:id="credentialsUsername" layoutX="429.0" layoutY="277.0" text="username" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                             <Label layoutX="251.0" layoutY="271.0" text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                             <Label layoutX="241.0" layoutY="263.0" text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                            <columnConstraints>

@@ -347,4 +347,27 @@ public class Database {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Reads of activeAccount.txt to get information on what user is active.
+     *
+     * @return returns a List of userID, username and password
+     */
+    public List<String> readAccountsAndPasswords() {
+        String userId;
+        String username;
+        String password;
+        List<String> accountInfo = new ArrayList<>();
+        try(BufferedReader reader = new BufferedReader(new FileReader(path + "activeAccount.txt"))){
+            userId = reader.readLine();
+            username = reader.readLine();
+            password = reader.readLine();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        accountInfo.add(userId);
+        accountInfo.add(username);
+        accountInfo.add(password);
+        return accountInfo;
+    }
 }

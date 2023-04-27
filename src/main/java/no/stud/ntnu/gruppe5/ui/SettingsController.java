@@ -3,6 +3,7 @@ package no.stud.ntnu.gruppe5.ui;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -37,11 +38,17 @@ public class SettingsController implements Initializable {
         stage.close();
     }
 
+    Database activeAccount = new Database("Data/DataFiles/activeAccount.txt");
+
     @FXML
     private ComboBox<String> themeComboBox;
 
     @FXML
     private ComboBox<String> commerce;
+    @FXML
+    private Label credentialsFullName;
+    @FXML
+    private Label credentialsUsername;
 
     /**
      * This method inherits the initialize method of the initializable class. It adds all
@@ -54,6 +61,8 @@ public class SettingsController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         themeComboBox.getItems().addAll("Green", "Blue", "Red", "Yellow", "Pink");
         commerce.getItems().addAll("Blue", "Gray");
+        credentialsFullName.setText(activeAccount.readAccountsAndPasswords().get(0));
+        credentialsUsername.setText(activeAccount.readAccountsAndPasswords().get(1));
     }
 
     @FXML

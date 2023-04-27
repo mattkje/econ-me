@@ -1,6 +1,7 @@
 package no.stud.ntnu.gruppe5.ui;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -20,6 +21,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import no.stud.ntnu.gruppe5.logic.Database;
 
 /**
  * Controller for the login page of the application.
@@ -102,6 +104,13 @@ public class LoginController implements Initializable {
 
             while (line != null) {
                 String[] fields = line.split(",");
+                try(FileWriter writer = new FileWriter("Data/DataFiles/activeAccount.txt")) {
+                    for(String info : fields){
+                        writer.write(info);
+                        writer.write("\n");
+                        writer.flush();
+                    }
+                }
                 if (fields[1].equals(username.getText().trim())) {
                     userExist = true;
                     if (fields[2].equals(password.getText())) {
