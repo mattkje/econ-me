@@ -11,6 +11,8 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Predicate;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
@@ -52,6 +54,9 @@ public class FinanceController implements Initializable {
     // ObservableList to populate table in transaction tab
     private ObservableList<Transaction> observableList;
 
+    private static final Logger logger = Logger.getLogger(FinanceController.class.getName());
+
+    private static final String ERROR_MESSAGE = "An error has occurred";
     //
     ZonedDateTime dateFocus;
     //
@@ -485,7 +490,8 @@ public class FinanceController implements Initializable {
         try {
             setCurrency();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+            e.printStackTrace();
         }
         populateEditBudgetGraph();
         populateActivityNotification();

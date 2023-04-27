@@ -133,8 +133,8 @@ public class LoginController implements Initializable {
                 // Informs the user that it is not an account
                 wrongLogin.setText("User does not exist");
             }
-        } catch (
-                IOException e) {
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, ERROR_MESSAGE, e);
             e.printStackTrace();
         }
     }
@@ -183,8 +183,8 @@ public class LoginController implements Initializable {
                 } else {
                     wrongUser.setText("User already exists");
                 }
-            } catch (
-                    IOException e) {
+            } catch (IOException e) {
+                logger.log(Level.SEVERE, ERROR_MESSAGE, e);
                 e.printStackTrace();
             }
         } else {

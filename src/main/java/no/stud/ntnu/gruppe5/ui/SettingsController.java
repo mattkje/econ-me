@@ -176,7 +176,8 @@ public class SettingsController implements Initializable {
                     }
 
                 } catch (IOException e) {
-                throw new RuntimeException(e);
+                logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+                e.printStackTrace();
             }
         }
         try(FileWriter writer = new FileWriter(ACCOUNTS_AND_PASSWORDS, false)) {
@@ -185,7 +186,8 @@ public class SettingsController implements Initializable {
                 activeAccount.readAccountsAndPasswords().get(1)+"," +
                 activeAccount.readAccountsAndPasswords().get(2));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+            e.printStackTrace();
         }
     }
 
@@ -206,14 +208,16 @@ public class SettingsController implements Initializable {
             }
 
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+                e.printStackTrace();
             }
         try(FileWriter writer = new FileWriter(ACCOUNTS_AND_PASSWORDS, false)) {
             String newAccount = newAccounts.toString();
             newAccount = newAccount.substring(0, newAccount.length() - 1);
             writer.write(newAccount);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+            e.printStackTrace();
         }
         EconMeApplication m = new EconMeApplication();
         m.reset();
