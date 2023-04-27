@@ -54,8 +54,6 @@ public class CommerceController implements Initializable {
 
     private static final String ERROR_MESSAGE = "An error has occurred";
 
-    public String currencyAsString;
-
     //
     ZonedDateTime dateFocus;
     //
@@ -78,28 +76,25 @@ public class CommerceController implements Initializable {
 
 
 
-    private boolean isDarkTheme = false;
-    private ArrayList<CalendarActivity> newActivity;
-    private String activity;
+
 
     /**
      * Lets the user log out of the application.
      *
-     * @param event clickable button
      * @throws IOException Expection
      */
-    public void logOut(ActionEvent event) throws IOException {
+    public void logOut() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
     }
 
-    public void settings(ActionEvent event) throws IOException {
+    public void settings() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.openSettings(new Stage());
     }
 
-    public void mainMenu(ActionEvent event) throws IOException {
+    public void mainMenu() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
@@ -179,7 +174,25 @@ public class CommerceController implements Initializable {
     private Label currency35;
     @FXML
     private Label currency36;
-    public String setCurrency() throws IOException{
+
+    private static final String DATE_PROMPT_LABEL = "Date:";
+    private static final String DATE_PROMPT_TEXT = "Date";
+    private static final String DESCRIPTION_PROMPT_LABEL = "Description:";
+
+    private static final String DESCRIPTION_PROMPT_TEXT = "Description";
+    private static final String SUBMIT = "Submit";
+
+    private static final String ALL_FILLED = "All fields must be filled";
+
+    private static final String COMMERCE_TRANSACTIONS = "commerceTransactions";
+
+    /**
+     * This method reads the contents of currency.txt form the "Data/DataFiles" directory
+     * and sets its content as the text for 36 currency lables
+     *
+     * @throws IOException if an I/O error occurs while reading the file
+     */
+    public void setCurrency() throws IOException{
         Path filePath = Path.of("Data/DataFiles/currency.txt");
         byte[] fileBytes = Files.readAllBytes(filePath);
         String currencyAsString = new String(fileBytes);
@@ -219,7 +232,6 @@ public class CommerceController implements Initializable {
         currency34.setText(currencyAsString);
         currency35.setText(currencyAsString);
         currency36.setText(currencyAsString);
-        return currencyAsString;
     }
 
 
@@ -280,9 +292,9 @@ public class CommerceController implements Initializable {
         // Create a button to submit the form
         Button submitButton = new Button(SUBMIT);
         submitButton.setOnAction(event2 -> {
-            Double amount = 0.0;
-            LocalDate date = datePicker.getValue();
-            String description = descriptionTextField.getText();
+            double incomeAmount = 0.0;
+            LocalDate incomeDate = datePicker.getValue();
+            String incomeDescription = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
                 incomeAmount = Double.parseDouble(amountDoubleField.getText());
             }
@@ -379,11 +391,11 @@ public class CommerceController implements Initializable {
         // Create a button to submit the form
         Button submitButton = new Button(SUBMIT);
         submitButton.setOnAction(event2 -> {
-            Double amount = 0.0;
-            LocalDate date = datePicker.getValue();
-            String description = descriptionTextField.getText();
+            double expenseAmount = 0.0;
+            LocalDate expenseDate = datePicker.getValue();
+            String expenseDescription = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
-                amount = Double.valueOf(amountDoubleField.getText());
+                expenseAmount = Double.parseDouble(amountDoubleField.getText());
             }
             String expenseCategory = comboBox.getValue();
             String expenseSender = senderTextField.getText();
@@ -426,7 +438,7 @@ public class CommerceController implements Initializable {
     private Button darkModeButton;
 
     @FXML
-    void toggleDarkMode(ActionEvent event) {
+    void toggleDarkMode() {
         Scene scene = darkModeButton.getScene();
         String financeDarkPath = "/no/stud/ntnu/gruppe5/Themes/financeDark.css";
         if (scene.getStylesheets().contains(financeDarkPath)) {
@@ -543,10 +555,11 @@ public class CommerceController implements Initializable {
     @FXML
     private DoubleField lastValue10;
 
-    public void newFinancialHealth(ActionEvent event)throws IOException{
+    public void newFinancialHealth(){
 
         // Create a GridPane to hold the controls
-        GridPane gridPane = new GridPane();
+        GridPane gridPane;
+        gridPane = new GridPane();
         gridPane.setPrefSize(350, 300);
         gridPane.setHgap(10);
         gridPane.setVgap(10);
@@ -972,21 +985,16 @@ public class CommerceController implements Initializable {
                 if (calculatedDate > dateOffset) {
                     int currentDate = calculatedDate - dateOffset;
                     if (currentDate <= monthMaxDate) {
-                        Text date = new Text(String.valueOf(currentDate));
-                        date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
-                        date.setId("calendarText");
-                        //double textTranslationY = -(rectangleHeight / 2) * 0.75;
-                        //  date.setTranslateY(textTranslationY);
-                        stackPane.getChildren().add(date);
+                        Text dateText = new Text(String.valueOf(currentDate));
+                        dateText.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+                        dateText.setId("calendarText");
+                        stackPane.getChildren().add(dateText);
 
                         HBox dateBox = new HBox();
                         dateBox.setAlignment(Pos.BOTTOM_RIGHT);
                         dateBox.setPadding(new Insets(10));
-                        //double textTranslationX = (rectangleWidth / 2) * 0.75;
-                        //dateBox.setTranslateX(textTranslationX);
-                        //dateBox.setTranslateY(textTranslationY);
 
-                        dateBox.getChildren().add(date);
+                        dateBox.getChildren().add(dateText);
                         stackPane.getChildren().add(dateBox);
 
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
@@ -994,7 +1002,6 @@ public class CommerceController implements Initializable {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
                                     stackPane);
                         }
-
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
                             && today.getDayOfMonth() == currentDate) {
@@ -1088,12 +1095,8 @@ public class CommerceController implements Initializable {
             Text text = new Text(calendarActivities.get(k).getActivity());
             calendarActivityBox.getChildren().add(title);
 
-            title.setOnMouseEntered(mouseEvent -> {
-                title.setFill(Color.DARKCYAN);
-            });
-            title.setOnMouseExited(mouseEvent -> {
-                title.setFill(Color.BLACK);
-            });
+            title.setOnMouseEntered(mouseEvent -> title.setFill(Color.DARKCYAN));
+            title.setOnMouseExited(mouseEvent -> title.setFill(Color.BLACK));
 
             title.setOnMouseClicked(mouseEvent -> {
                 //On Text clicked
@@ -1103,7 +1106,7 @@ public class CommerceController implements Initializable {
                 alertDialog.setTitle("This day");
                 alertDialog.setHeaderText(title.getText());
                 alertDialog.setContentText(text.getText());
-                Optional<ButtonType> respons = alertDialog.showAndWait();
+                alertDialog.showAndWait();
             });
         }
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
@@ -1163,7 +1166,7 @@ public class CommerceController implements Initializable {
         budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
 
-    public void addActivity(ActionEvent event) throws IOException {
+    public void addActivity() {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
         gridPane.setPrefSize(350, 300);

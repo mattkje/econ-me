@@ -688,7 +688,9 @@ public class FinanceController implements Initializable {
         transaction.setItems(filteredList);
     }
 
-
+    /**
+     * Draws the calendar interface with the set dates.
+     */
     private void drawCalendar() {
         year.setText(String.valueOf(dateFocus.getYear()));
         month.setText(String.valueOf(dateFocus.getMonth()));
