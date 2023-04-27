@@ -6,41 +6,41 @@ import java.time.LocalDate;
  *  Represents a calendar activity to be placed in a calendar.
  */
 public class CalendarActivity {
-    private LocalDate date;
+  private LocalDate date;
 
-    private String activityTitle;
-    private String activity;
+  private String activityTitle;
+  private String activity;
 
-    /**
-     *  Constructor for a single calendarActivity .
-     *
-     * @param date Time of activity
-     * @param activity Name of activity
-     */
-    public CalendarActivity(LocalDate date, String activityTitle, String activity) {
-        this.date = date;
-        this.activityTitle = activityTitle;
-        this.activity = activity;
-    }
+  /**
+  *  Constructor for a single calendarActivity .
+  *
+  * @param date Time of activity
+  * @param activity Name of activity
+  */
+  public CalendarActivity(LocalDate date, String activityTitle, String activity) {
+    this.date = date;
+    this.activityTitle = activityTitle;
+    this.activity = activity;
+  }
 
-    public LocalDate getDate() {
-        return date;
-    }
+  public LocalDate getDate() {
+    return date;
+  }
 
-    public String getActivity() {
-        return activity;
-    }
+  public String getActivity() {
+    return activity;
+  }
 
-    public String getActivityTitle(){
-        return activityTitle;
-    }
+  public String getActivityTitle() {
+    return activityTitle;
+  }
 
 
-    @Override
-    public String toString() {
-        return "CalenderActivity{"
+  @Override
+  public String toString() {
+    return "CalenderActivity{"
             + "date=" + date
             + ", activity='" + activity + '\''
             + '}';
-    }
+  }
 }
