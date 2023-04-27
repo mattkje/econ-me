@@ -93,25 +93,13 @@ public class TransactionList {
     }
 
     /**
-     * returns the newest Transaction object added to the ArrayList.
-     *
-     * @return returns the newest Transaction
-     */
-    public Transaction getLatestTransaction() {
-        if (transactionArrayList.isEmpty()) {
-            return null;
-        }
-        return transactionArrayList.get(transactionArrayList.size() - 1);
-    }
-
-    /**
      * Makes a String of an object of Transaction so that it can be used in a database.
      *
      * @param transaction object of Transaction to make into String
      * @return returns a String with info of a Transaction
      */
     public String toStringFr(Transaction transaction) {
-        return transaction.getDate() + ", " + transaction.getAmount()
+        return transaction.getDate() + ", " + transaction.getAmountForDatabase()
                 + ", " + transaction.getSender() + ", " + transaction.getDescription() + ", "
                 + transaction.getCategory() + ", " + transaction.getIsIncome();
     }
