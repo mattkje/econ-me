@@ -452,7 +452,7 @@
                                         </rowConstraints>
                                         <Label fx:id="dateValue1" prefHeight="45.0" prefWidth="204.0" style="-fx-background-color: transparent" text="00.00" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                             <font>
-                                                <Font size="30.0" />
+                                                <Font size="25.0" />
                                             </font>
                                         </Label>
                                         <DoubleField fx:id="lastValue1" disable="true" prefHeight="65.0" prefWidth="259.0" style="-fx-background-color: white; -fx-text-fill: black; -fx-opacity: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">

@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.SettingsController">
+<BorderPane fx:id="titleScreen" prefHeight="720.0" prefWidth="630" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="no.stud.ntnu.gruppe5.ui.SettingsController">
    <center>
       <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -51,11 +51,6 @@
                            </rowConstraints>
                         </GridPane>
                         <Button layoutX="524.0" layoutY="572.0" mnemonicParsing="false" onAction="#deleteUser" text="Delete user" />
-                        <Label layoutX="90.0" layoutY="12.0" style="-fx-text-fill: red;" text="This tab is a concept, none of the options are currently fuctional" textFill="#db0f0f">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                        </Label>
                      </children></AnchorPane>
             </content>
           </Tab>

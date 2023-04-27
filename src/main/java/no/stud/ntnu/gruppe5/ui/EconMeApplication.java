@@ -6,8 +6,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import java.io.*;
-import java.net.URL;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Objects;
 
 /**
@@ -31,7 +33,7 @@ public class EconMeApplication extends Application {
      * the application scene can be set.
      * Applications may create other stages, if needed, but they will not be
      * primary stages.
-     * @throws IOException
+     * @throws IOException Exception
      */
     @Override
     public void start(Stage stage) throws IOException {
@@ -49,7 +51,7 @@ public class EconMeApplication extends Application {
     /**
      * This method changes the fxml file in the same scene.
      * @param fxml name of the requested fxml file.
-     * @throws IOException
+     * @throws IOException Exception
      */
     public void changeScene(String fxml) throws IOException{
         Parent pane = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/no/stud/ntnu/gruppe5/FXML/"+ fxml)));
@@ -59,7 +61,7 @@ public class EconMeApplication extends Application {
     /**
      * This method creates a new stage for the main menu.
      * @param stage New stage for the main menu.
-     * @throws IOException
+     * @throws IOException Exception
      */
     public void selectEdition(Stage stage) throws IOException{
         stg.close();
@@ -76,7 +78,7 @@ public class EconMeApplication extends Application {
     /**
      * This method creates a new stage for finance&Me
      * @param stage New stage for finance&Me.
-     * @throws IOException
+     * @throws IOException Exception
      */
     public void changeWindow(Stage stage) throws IOException{
         stg.close();
@@ -89,7 +91,6 @@ public class EconMeApplication extends Application {
         stage.setMinWidth(1280);
         stage.setScene(scene);
         stage.setResizable(true);
-        URL url = getClass().getClassLoader().getResource("Data/Themes/theme.txt");
         File file = new File("Data/Themes/theme.txt");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             cssFilePath = reader.readLine();
@@ -104,7 +105,7 @@ public class EconMeApplication extends Application {
     /**
      * This method creates a new stage for commerce&Me.
      * @param stage New stage for commerce&Me.
-     * @throws IOException
+     * @throws IOException Exception
      */
     public void changeCommerce(Stage stage) throws IOException{
         stg.close();
@@ -131,7 +132,7 @@ public class EconMeApplication extends Application {
     /**
      * This method creates a new stage for settings.
      * @param stage New stage for settings.
-     * @throws IOException
+     * @throws IOException Exception
      */
     public void openSettings(Stage stage) throws IOException{
         FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/no/stud/ntnu/gruppe5/FXML/settings.fxml"));
@@ -152,7 +153,7 @@ public class EconMeApplication extends Application {
 
     /**
      * This method will launch the GUI.
-     * @param args
+     * @param args an array of command-line arguments for the application.
      */
     public static void main(String[] args) {
         launch();

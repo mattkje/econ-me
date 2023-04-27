@@ -12,13 +12,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Predicate;
 
+import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
-import javafx.animation.TranslateTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -50,7 +49,7 @@ import javafx.scene.chart.CategoryAxis;
  * This includes: Overview, Transactions and Budget
  */
 public class FinanceController implements Initializable {
-    // ObservableList to populate table in transactions tab
+    // ObservableList to populate table in transaction tab
     private ObservableList<Transaction> observableList;
 
     //
@@ -74,17 +73,11 @@ public class FinanceController implements Initializable {
     private StackedBarChart<String, Double> editBudgetGraph;
 
 
-    private boolean isDarkTheme = false;
-    private ArrayList<CalendarActivity> newActivity;
-    private String activity;
-
     /**
      * Lets the user log out of the application.
-     *
-     * @param event clickable button
      * @throws IOException Expection
      */
-    public void logOut(ActionEvent event) throws IOException {
+    public void logOut() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
@@ -92,20 +85,18 @@ public class FinanceController implements Initializable {
 
     /**
      * Opens the settings stage.
-     * @param event
-     * @throws IOException
+     * @throws IOException Expection
      */
-    public void settings(ActionEvent event) throws IOException {
+    public void settings() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.openSettings(new Stage());
     }
 
     /**
      * Returns to the main menu stage.
-     * @param event
-     * @throws IOException
+     * @throws IOException Expection
      */
-    public void mainMenu(ActionEvent event) throws IOException {
+    public void mainMenu() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.reset();
         m.start(new Stage());
@@ -142,10 +133,10 @@ public class FinanceController implements Initializable {
 
     /**
      * Sets the global currency in the application to whatever the user desires.
-     * @return currency as String.
-     * @throws IOException
+     *
+     * @throws IOException Expection
      */
-    public String setCurrency() throws IOException{
+    public void setCurrency() throws IOException{
         Path filePath = Path.of("Data/DataFiles/currency.txt");
         byte[] fileBytes = Files.readAllBytes(filePath);
         String currencyAsString = new String(fileBytes);
@@ -175,17 +166,30 @@ public class FinanceController implements Initializable {
         currency24.setText(currencyAsString);
         currency25.setText(currencyAsString);
         currency26.setText(currencyAsString);
-        return currencyAsString;
     }
 
+
     /**
-     * Allows the user to add income to the transactionList .
+     *
+     */
+    private static final String DATE_PROMPT_LABEL = "Date:";
+    private static final String DATE_PROMPT_TEXT = "Date";
+    private static final String DESCRIPTION_PROMPT_LABEL = "Description:";
+
+    private static final String DESCRIPTION_PROMPT_TEXT = "Description";
+    private static final String SUBMIT = "Submit";
+
+    private static final String ALL_FILLED = "All fields must be filled";
+
+    private static final String PERSONAL_TRANSACTIONS = "personalTransactions";
+
+    /**
+     * Allows the user to add income to the transactionList.
      * This represents both the popupwindow and the action that adds it to the txt database and list
      *
-     * @param event clickable button
      * @throws IOException Exception
      */
-    public void addIncome(ActionEvent event) throws IOException {
+    public void addIncome() throws IOException {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
         // Width: 350 px Height: 300 px
@@ -204,15 +208,15 @@ public class FinanceController implements Initializable {
 
         // Add a DatePicker
         DatePicker datePicker = new DatePicker();
-        datePicker.setPromptText("Date");
+        datePicker.setPromptText(DATE_PROMPT_TEXT);
         datePicker.setEditable(false);
-        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(new Label(DATE_PROMPT_LABEL), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
         // Add a TextField for description
         TextField descriptionTextField = new TextField();
-        descriptionTextField.setPromptText("Description");
-        gridPane.add(new Label("Description:"), 0, 2);
+        descriptionTextField.setPromptText(DESCRIPTION_PROMPT_TEXT);
+        gridPane.add(new Label(DESCRIPTION_PROMPT_LABEL), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
         // Add a DoubleField for amount.
@@ -234,28 +238,27 @@ public class FinanceController implements Initializable {
         gridPane.add(senderTextField, 1, 5);
 
         // Create a button to submit the form
-        Button submitButton = new Button("Submit");
+        Button submitButton = new Button(SUBMIT);
         submitButton.setOnAction(event2 -> {
-            Double amount = 0.0;
-            LocalDate date = datePicker.getValue();
-            System.out.println(date);
-            String description = descriptionTextField.getText();
+            double incomeAmount = 0.0;
+            LocalDate incomeDate = datePicker.getValue();
+            String incomeDescription = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
-                amount = Double.valueOf(amountDoubleField.getText());
+                incomeAmount = Double.parseDouble(amountDoubleField.getText());
             }
-            String category = comboBox.getValue();
-            String sender = senderTextField.getText();
+            String incomeCategory = comboBox.getValue();
+            String incomeSender = senderTextField.getText();
 
-            if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
-                    || sender.isEmpty()) {
-                errorMessage.setText("All fields must be filled");
+            if (incomeDate == null || incomeDescription.isEmpty() || incomeAmount == 0.0 || incomeCategory.isEmpty()
+                    || incomeSender.isEmpty()) {
+                errorMessage.setText(ALL_FILLED);
             } else {
-                if (amount < 0) {
-                    amount = -amount;
+                if (incomeAmount < 0) {
+                    incomeAmount = -incomeAmount;
                 }
                 Transaction transaction1 =
-                        new Transaction(date, description, amount, category, sender, true);
-                Database database = new Database("personalTransactions");
+                        new Transaction(incomeDate, incomeDescription, incomeAmount, incomeCategory, incomeSender, true);
+                Database database = new Database(PERSONAL_TRANSACTIONS);
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 populateBudget();
@@ -284,11 +287,10 @@ public class FinanceController implements Initializable {
     /**
      * Allows the user to add an expense to their transactions.
      * Adds it to the observable list and the database.
-     *
-     * @param event Clickable button
+     * 
      * @throws IOException Excpetion
      */
-    public void addExpense(ActionEvent event) throws IOException {
+    public void addExpense() throws IOException {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
         gridPane.setPrefSize(350, 300);
@@ -304,15 +306,15 @@ public class FinanceController implements Initializable {
 
         // Add a DatePicker
         DatePicker datePicker = new DatePicker();
-        datePicker.setPromptText("Date");
+        datePicker.setPromptText(DATE_PROMPT_TEXT);
         datePicker.setEditable(false);
-        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(new Label(DATE_PROMPT_LABEL), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
         // Add a TextField for description
         TextField descriptionTextField = new TextField();
-        descriptionTextField.setPromptText("Description");
-        gridPane.add(new Label("Description:"), 0, 2);
+        descriptionTextField.setPromptText(DESCRIPTION_PROMPT_TEXT);
+        gridPane.add(new Label(DESCRIPTION_PROMPT_LABEL), 0, 2);
         gridPane.add(descriptionTextField, 1, 2);
 
         // Add a DoubleField for amount.
@@ -335,28 +337,27 @@ public class FinanceController implements Initializable {
         gridPane.add(senderTextField, 1, 5);
 
         // Create a button to submit the form
-        Button submitButton = new Button("Submit");
+        Button submitButton = new Button(SUBMIT);
         submitButton.setOnAction(event2 -> {
-            Double amount = 0.0;
-            LocalDate date = datePicker.getValue();
-            System.out.println(date);
-            String description = descriptionTextField.getText();
+            double expenseAmount = 0.0;
+            LocalDate expenseDate = datePicker.getValue();
+            String expenseDescription = descriptionTextField.getText();
             if (!amountDoubleField.getText().isEmpty()) {
-                amount = Double.valueOf(amountDoubleField.getText());
+                expenseAmount = Double.parseDouble(amountDoubleField.getText());
             }
-            String category = comboBox.getValue();
-            String sender = senderTextField.getText();
+            String expenseCategory = comboBox.getValue();
+            String expenseSender = senderTextField.getText();
 
-            if (date == null || description.isEmpty() || amount == 0.0 || category.isEmpty()
-                    || sender.isEmpty()) {
-                errorMessage.setText("All fields must be filled");
+            if (expenseDate == null || expenseDescription.isEmpty() || expenseAmount == 0.0 || expenseCategory.isEmpty()
+                    || expenseSender.isEmpty()) {
+                errorMessage.setText(ALL_FILLED);
             } else {
-                if (amount < 0) {
-                    amount = -amount;
+                if (expenseAmount < 0) {
+                    expenseAmount = -expenseAmount;
                 }
                 Transaction transaction1 =
-                        new Transaction(date, description, amount, category, sender, false);
-                Database database = new Database("personalTransactions");
+                        new Transaction(expenseDate, expenseDescription, expenseAmount, expenseCategory, expenseSender, false);
+                Database database = new Database(PERSONAL_TRANSACTIONS);
                 database.writeObjectToFile(transaction1);
                 observableList.add(transaction1);
                 populateBudget();
@@ -390,10 +391,11 @@ public class FinanceController implements Initializable {
     @FXML
     void toggleDarkMode() {
         Scene scene = darkModeButton.getScene();
-        if (scene.getStylesheets().contains("/no/stud/ntnu/gruppe5/Themes/financeDark.css")) {
-            scene.getStylesheets().remove("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
+        String financeDarkPath = "/no/stud/ntnu/gruppe5/Themes/financeDark.css";
+        if (scene.getStylesheets().contains(financeDarkPath)) {
+            scene.getStylesheets().remove(financeDarkPath);
         } else {
-            scene.getStylesheets().add("/no/stud/ntnu/gruppe5/Themes/financeDark.css");
+            scene.getStylesheets().add(financeDarkPath);
         }
     }
 
@@ -472,11 +474,11 @@ public class FinanceController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        date.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("date"));
-        description.setCellValueFactory(new PropertyValueFactory<Transaction, String>("description"));
-        amount.setCellValueFactory(new PropertyValueFactory<Transaction, Double>("amount"));
-        category.setCellValueFactory(new PropertyValueFactory<Transaction, String>("category"));
-        sender.setCellValueFactory(new PropertyValueFactory<Transaction, String>("sender"));
+        date.setCellValueFactory(new PropertyValueFactory<>(DATE_PROMPT_TEXT));
+        description.setCellValueFactory(new PropertyValueFactory<>(DESCRIPTION_PROMPT_TEXT));
+        amount.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        category.setCellValueFactory(new PropertyValueFactory<>("category"));
+        sender.setCellValueFactory(new PropertyValueFactory<>("sender"));
         dateFocus = ZonedDateTime.now();
         today = ZonedDateTime.now();
         drawCalendar();
@@ -496,14 +498,14 @@ public class FinanceController implements Initializable {
 
         scale3.setNode(gov1);
         scale3.setDuration(Duration.millis(5000));
-        scale3.setCycleCount(TranslateTransition.INDEFINITE);
+        scale3.setCycleCount(Animation.INDEFINITE);
         scale3.setByX(0.2);
         scale3.setByY(0.2);
         scale3.setAutoReverse(true);
         scale3.play();
         rotation3.setNode(gov1);
         rotation3.setDuration(Duration.millis(7000));
-        rotation3.setCycleCount(TranslateTransition.INDEFINITE);
+        rotation3.setCycleCount(Animation.INDEFINITE);
         rotation3.setFromAngle(-10);
         rotation3.setToAngle(10);
         rotation3.setAutoReverse(true);
@@ -513,10 +515,10 @@ public class FinanceController implements Initializable {
     }
 
     /**
-     * Populates the budget from database.
+     * Populates the budget from Database.
      */
     public void populateBudget(){
-        Database database = new Database("personalTransactions");
+        Database database = new Database(PERSONAL_TRANSACTIONS);
         account.setText(String.valueOf(database.getSumOfBalance(database.convertFiletoArrayListOfTransactions())));
 
         this.observableList = FXCollections.observableArrayList();
@@ -560,7 +562,7 @@ public class FinanceController implements Initializable {
             monthlyAmount += t.getAmount();
         }
 
-        savingsMonth.setText(monthlyAmount + "");
+        savingsMonth.setText(String.valueOf(monthlyAmount));
         if (savingsMonth.getText().contains("-")){
             savingsMonth.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
         }
@@ -575,7 +577,7 @@ public class FinanceController implements Initializable {
                 yearlyAmount += t.getAmount();
             }
         }
-        savingsYear.setText(yearlyAmount + "");
+        savingsYear.setText(String.valueOf(yearlyAmount));
         if (savingsYear.getText().contains("-")){
             savingsYear.setStyle("-fx-text-fill: #ff0000; -fx-background-radius: 40; -fx-padding: 20");
         }
@@ -584,7 +586,7 @@ public class FinanceController implements Initializable {
         MenuItem editMenuItem = new MenuItem("Edit");
         MenuItem deleteMenuItem = new MenuItem("Delete");
         deleteMenuItem.setOnAction(event -> {
-            Database database1 = new Database("personalTransactions");
+            Database database1 = new Database(PERSONAL_TRANSACTIONS);
             // Get the selected item and remove it from the observable list
             Transaction selectedItem = transaction.getSelectionModel().getSelectedItem();
             observableList.remove(selectedItem);
@@ -593,24 +595,27 @@ public class FinanceController implements Initializable {
             database1.deleteTransaction(selectedItem);
         });
         editMenuItem.setOnAction(event -> {
-            Database database1 = new Database("personalTransactions");
+            Database database1 = new Database(PERSONAL_TRANSACTIONS);
             // Get the selected item and remove it from the observable list
             Transaction selectedItem = transaction.getSelectionModel().getSelectedItem();
-            observableList.remove(selectedItem);
-
-            // Delete the item from the database
-            database1.deleteTransaction(selectedItem);
-            if(selectedItem.getIsIncome() == true){
-                try {
-                    addIncome(new ActionEvent());
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }else{
-                try {
-                    addExpense(new ActionEvent());
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
+            if(selectedItem != null){
+                observableList.remove(selectedItem);
+                // Delete the item from the database
+                database1.deleteTransaction(selectedItem);
+                if(selectedItem.getIsIncome()){
+                    try {
+                        addIncome();
+                    } catch (IOException e) {
+                        logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+                        e.printStackTrace();
+                    }
+                }else{
+                    try {
+                        addExpense();
+                    } catch (IOException e) {
+                        logger.log(Level.SEVERE, ERROR_MESSAGE, e);
+                        e.printStackTrace();
+                    }
                 }
             }
         });
@@ -622,7 +627,7 @@ public class FinanceController implements Initializable {
 
 
     public void populateEditBudgetGraph() {
-        Database database = new Database("personalTransactions");
+        Database database = new Database(PERSONAL_TRANSACTIONS);
         TransactionList transactionList = database.convertFiletoArrayListOfTransactions();
         // Get the current date and calculate the last 3 months
         LocalDate currentDate = LocalDate.now();
@@ -636,8 +641,8 @@ public class FinanceController implements Initializable {
         String incomeCategory = "Income";
 
         // Iterate through the last 3 months and accumulate the transactions
-        for (LocalDate month : lastThreeMonths) {
-            List<Transaction> tl = transactionList.getTransactionsByMonth(month.getMonthValue(), month.getYear());
+        for (LocalDate activityMonth : lastThreeMonths) {
+            List<Transaction> tl = transactionList.getTransactionsByMonth(activityMonth.getMonthValue(), activityMonth.getYear());
             TransactionList filteredTransactions = new TransactionList();
             for (Transaction t : tl) {
                 filteredTransactions.addTransactions(t);
@@ -651,13 +656,13 @@ public class FinanceController implements Initializable {
             double totalExpenses = monthlyExpenses.stream().mapToDouble(Transaction::getAmount).sum();
 
             XYChart.Series<String, Double> expensesSeries = new XYChart.Series<>();
-            expensesSeries.setName(expensesCategory + " " + month.getMonth());
-            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + month.getMonth(), totalExpenses * -1));
+            expensesSeries.setName(expensesCategory + " " + activityMonth.getMonth());
+            expensesSeries.getData().add(new XYChart.Data<>(expensesCategory + " " + activityMonth.getMonth(), totalExpenses * -1));
 
 
             XYChart.Series<String, Double> incomeSeries = new XYChart.Series<>();
-            incomeSeries.setName(incomeCategory + " " + month.getMonth());
-            incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + month.getMonth(), totalIncome));
+            incomeSeries.setName(incomeCategory + " " + activityMonth.getMonth());
+            incomeSeries.getData().add(new XYChart.Data<>(incomeCategory + " " + activityMonth.getMonth(), totalIncome));
 
             editBudgetGraph.getData().addAll(expensesSeries, incomeSeries);
 
@@ -667,14 +672,11 @@ public class FinanceController implements Initializable {
 
     /**
      * Allows the user to search after transactions based on the description.
-     *
-     * @param event clickable button
-     * @throws IOException Exception
      */
-    public void searchTransactions(ActionEvent event) throws IOException {
+    public void searchTransactions(){
         FilteredList<Transaction> filteredList = new FilteredList<>(observableList);
         Predicate<Transaction> containsSearch =
-                transaction -> transaction.getDescription().toLowerCase()
+                searchTransaction -> searchTransaction.getDescription().toLowerCase()
                         .contains(searchParameter.getText().toLowerCase());
         filteredList.setPredicate(containsSearch);
         transaction.setItems(filteredList);
@@ -690,7 +692,6 @@ public class FinanceController implements Initializable {
         double strokeWidth = 1;
         double spacingH = calendar.getHgap();
         double spacingV = calendar.getVgap();
-
 
         //List of activities for a given month
         Map<Integer, List<CalendarActivity>> calendarActivityMap =
@@ -724,21 +725,16 @@ public class FinanceController implements Initializable {
                 if (calculatedDate > dateOffset) {
                     int currentDate = calculatedDate - dateOffset;
                     if (currentDate <= monthMaxDate) {
-                        Text date = new Text(String.valueOf(currentDate));
-                        date.setFont(Font.font("Arial", FontWeight.BOLD, 12));
-                        date.setId("calendarText");
-                        //double textTranslationY = -(rectangleHeight / 2) * 0.75;
-                        //  date.setTranslateY(textTranslationY);
-                        stackPane.getChildren().add(date);
+                        Text dateText = new Text(String.valueOf(currentDate));
+                        dateText.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+                        dateText.setId("calendarText");
+                        stackPane.getChildren().add(dateText);
 
                         HBox dateBox = new HBox();
                         dateBox.setAlignment(Pos.BOTTOM_RIGHT);
                         dateBox.setPadding(new Insets(10));
-                        //double textTranslationX = (rectangleWidth / 2) * 0.75;
-                        //dateBox.setTranslateX(textTranslationX);
-                        //dateBox.setTranslateY(textTranslationY);
 
-                        dateBox.getChildren().add(date);
+                        dateBox.getChildren().add(dateText);
                         stackPane.getChildren().add(dateBox);
 
                         List<CalendarActivity> calendarActivities = calendarActivityMap.get(currentDate);
@@ -746,7 +742,6 @@ public class FinanceController implements Initializable {
                             createCalendarActivity(calendarActivities, rectangleHeight, rectangleWidth,
                                     stackPane);
                         }
-
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth()
                             && today.getDayOfMonth() == currentDate) {
@@ -764,8 +759,14 @@ public class FinanceController implements Initializable {
     @FXML
     private Label todaysDate;
 
+    private static final String UPCOMING_ACTIVITIES = "upcomingActivities";
+
+    /**
+     * Populates the upcoming activity notification box with upcoming activities.
+     * Retrieves the activities from the database then adds them to the table view.
+     */
     public void populateActivityNotification() {
-        Database database = new Database("upcomingActivities");
+        Database database = new Database(UPCOMING_ACTIVITIES);
         List<CalendarActivity> calendarActivityArrayList = database.convertFiletoArrayListOfActivities();
         LocalDate currentDate = LocalDate.now();
 
@@ -776,12 +777,8 @@ public class FinanceController implements Initializable {
             }
         }
 
-        LocalDate[] lastThreeMonths = new LocalDate[3];
-        for (int i = 0; i < 3; i++) {
-            lastThreeMonths[i] = currentDate.minusMonths(i);
-        }
         TableColumn<CalendarActivity, LocalDate> dateCol = new TableColumn<>("Coming up:");
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("date"));
+        dateCol.setCellValueFactory(new PropertyValueFactory<>(DATE_PROMPT_TEXT));
         dateCol.setId("dateCol");
 
         // create a column for the activity date
@@ -808,7 +805,7 @@ public class FinanceController implements Initializable {
         ContextMenu contextMenu = new ContextMenu();
         MenuItem deleteMenuItem = new MenuItem("Delete");
         deleteMenuItem.setOnAction(event -> {
-            Database database1 = new Database("upcomingActivities");
+            Database database1 = new Database(UPCOMING_ACTIVITIES);
             // Get the selected item and remove it from the observable list
             CalendarActivity selectedItem = upcomingActivityBox.getSelectionModel().getSelectedItem();
             upcomingActivities.remove(selectedItem);
@@ -823,9 +820,6 @@ public class FinanceController implements Initializable {
         upcomingActivityBox.setContextMenu(contextMenu);
 
     }
-
-
-
 
         private void createCalendarActivity(List<CalendarActivity> calendarActivities,
                                         double rectangleHeight, double rectangleWidth,
@@ -845,12 +839,8 @@ public class FinanceController implements Initializable {
             Text text = new Text(calendarActivities.get(k).getActivity());
             calendarActivityBox.getChildren().add(title);
 
-            title.setOnMouseEntered(mouseEvent -> {
-                title.setFill(Color.DARKCYAN);
-            });
-            title.setOnMouseExited(mouseEvent -> {
-                title.setFill(Color.BLACK);
-            });
+            title.setOnMouseEntered(mouseEvent -> title.setFill(Color.DARKCYAN));
+            title.setOnMouseExited(mouseEvent -> title.setFill(Color.BLACK));
 
             title.setOnMouseClicked(mouseEvent -> {
                 //On Text clicked
@@ -860,7 +850,7 @@ public class FinanceController implements Initializable {
                 alertDialog.setTitle("This day");
                 alertDialog.setHeaderText(title.getText());
                 alertDialog.setContentText(text.getText());
-                Optional<ButtonType> respons = alertDialog.showAndWait();
+                alertDialog.showAndWait();
             });
         }
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
@@ -875,10 +865,10 @@ public class FinanceController implements Initializable {
 
         for (CalendarActivity activity : calendarActivities) {
             int activityMonth = activity.getDate().getMonthValue();
-            Date date = new Date();
-            LocalDate localDate = date. toInstant(). atZone(ZoneId. systemDefault()). toLocalDate();
-            int month = localDate. getMonthValue();
-            if (activityMonth == month){
+            Date curentDate = new Date();
+            LocalDate localDate = curentDate. toInstant(). atZone(ZoneId. systemDefault()). toLocalDate();
+            int currentMonth = localDate. getMonthValue();
+            if (activityMonth == currentMonth){
                 int activityDate = activity.getDate().getDayOfMonth();
                 if (!calendarActivityMap.containsKey(activityDate)) {
                     calendarActivityMap.put(activityDate, List.of(activity));
@@ -896,9 +886,9 @@ public class FinanceController implements Initializable {
     }
 
     private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth() {
-        List<CalendarActivity> calendarActivities = new ArrayList<>();
+        List<CalendarActivity> calendarActivities;
 
-        Database activities = new Database("upcomingActivities");
+        Database activities = new Database(UPCOMING_ACTIVITIES);
 
         calendarActivities = activities.convertFiletoArrayListOfActivities();
 
@@ -907,12 +897,13 @@ public class FinanceController implements Initializable {
     }
 
 
-
-    public void setBudget(ActionEvent actionEvent) {
+    /**
+     * Lets the user set the budget.
+     */
+    public void setBudget() {
         Database budgetDatabase = new Database("budget");
         List<DoubleField> fieldList = Arrays.asList(rent, utilities, food, insurance, kindergarten, personal, subscriptions, luxury, savings, other);
-        int index = 0;
-        ArrayList<String> stringArrayList = new ArrayList<String>();
+        ArrayList<String> stringArrayList = new ArrayList<>();
 
         for (DoubleField d : fieldList) {
             stringArrayList.add(d.getText() + ",");
@@ -920,11 +911,10 @@ public class FinanceController implements Initializable {
         budgetDatabase.writeBudgetToDatabase(stringArrayList);
     }
 
-    private TextField activityText;
-
-    private TextField activityTitle;
-
-    public void addActivity(ActionEvent event) throws IOException {
+    /**
+     * Lets the user add an activity to the calendar.
+     */
+    public void addActivity() {
         // Create a GridPane to hold the controls
         GridPane gridPane = new GridPane();
         gridPane.setPrefSize(350, 300);
@@ -940,34 +930,34 @@ public class FinanceController implements Initializable {
 
         // Add a DatePicker
         DatePicker datePicker = new DatePicker();
-        datePicker.setPromptText("Date");
+        datePicker.setPromptText(DATE_PROMPT_TEXT);
         datePicker.setEditable(false);
-        gridPane.add(new Label("Date:"), 0, 1);
+        gridPane.add(new Label(DATE_PROMPT_LABEL), 0, 1);
         gridPane.add(datePicker, 1, 1);
 
         TextField titleTextField = new TextField();
-        titleTextField.setPromptText("Description");
-        gridPane.add(new Label("Description:"), 0, 2);
+        titleTextField.setPromptText(DESCRIPTION_PROMPT_TEXT);
+        gridPane.add(new Label(DESCRIPTION_PROMPT_LABEL), 0, 2);
         gridPane.add(titleTextField, 1, 2);
 
         // Add a TextField for description
         TextField textTextfield = new TextField();
-        textTextfield.setPromptText("Description");
-        gridPane.add(new Label("Description:"), 0, 3);
+        textTextfield.setPromptText(DESCRIPTION_PROMPT_TEXT);
+        gridPane.add(new Label(DESCRIPTION_PROMPT_LABEL), 0, 3);
         gridPane.add(textTextfield, 1, 3);
 
         // Create a button to submit the form
-        Button submitButton = new Button("Submit");
+        Button submitButton = new Button(SUBMIT);
         submitButton.setOnAction(event1 -> {
-            LocalDate date = datePicker.getValue();
+            LocalDate activityDate = datePicker.getValue();
             String activityTitle = titleTextField.getText();
             String activityText = textTextfield.getText();
 
-            if (date == null || activityTitle.isEmpty() || activityText.isEmpty()) {
-                errorMessage.setText("All fields must be filled");
+            if (activityDate == null || activityTitle.isEmpty() || activityText.isEmpty()) {
+                errorMessage.setText(ALL_FILLED);
             } else {
-                CalendarActivity calendarActivity1 = new CalendarActivity(date, activityTitle, activityText);
-                Database database = new Database("upcomingActivities");
+                CalendarActivity calendarActivity1 = new CalendarActivity(activityDate, activityTitle, activityText);
+                Database database = new Database(UPCOMING_ACTIVITIES);
                 database.writeActivityToFile(calendarActivity1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
             }

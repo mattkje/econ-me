@@ -1,14 +1,10 @@
 package no.stud.ntnu.gruppe5.ui;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Iterator;
-import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -31,7 +27,11 @@ import no.stud.ntnu.gruppe5.logic.Database;
 public class SettingsController implements Initializable {
 
     private static final Logger logger = Logger.getLogger(SettingsController.class.getName());
-    private String themes = "/no/stud/ntnu/gruppe5/Themes/";
+    private static final String ERROR_MESSAGE = "An error has occurred";
+
+    private static final String THEMES = "/no/stud/ntnu/gruppe5/Themes/";
+
+    private static final String ACCOUNTS_AND_PASSWORDS = "Data/DataFiles/accountsAndPasswords.txt";
 
     /**
      * This method closes the window for Settings by closing its stage.
@@ -86,11 +86,11 @@ public class SettingsController implements Initializable {
             noTheme.setText("No theme selected");
         }else{
             String themePath = switch (selectedTheme) {
-                case "Green" -> themes + "finance.css";
-                case "Blue" -> themes + "financeBlue.css";
-                case "Red" -> themes + "financeRed.css";
-                case "Yellow" -> themes + "financeYellow.css";
-                case "Pink" -> themes + "financePink.css";
+                case "Green" -> THEMES + "finance.css";
+                case "Blue" -> THEMES + "financeBlue.css";
+                case "Red" -> THEMES + "financeRed.css";
+                case "Yellow" -> THEMES + "financeYellow.css";
+                case "Pink" -> THEMES + "financePink.css";
                 default -> "";
             };
 
@@ -117,8 +117,8 @@ public class SettingsController implements Initializable {
             noTheme.setText("No theme selected");
         }else {
             String themePath = switch (selectedTheme) {
-                case "Blue" -> themes + "commerce.css";
-                case "Gray" -> themes + "commerceGray.css";
+                case "Blue" -> THEMES + "commerce.css";
+                case "Gray" -> THEMES + "commerceGray.css";
                 default -> "";
             };
 
@@ -130,7 +130,6 @@ public class SettingsController implements Initializable {
             Platform.exit();
         }
     }
-
 
     @FXML
     private TextField currencyTextField;
@@ -164,7 +163,7 @@ public class SettingsController implements Initializable {
         if(activeAccount.readAccountsAndPasswords().get(2).equals(changeOldPassword.getText()) &&
             (changeNewPassword.getText().equals(changeRepeatPassword.getText()))){
             activeAccount.changePassword(changeNewPassword.getText());
-            try(BufferedReader reader = new BufferedReader(new FileReader("Data/DataFiles/accountsAndPasswords.txt"))) {
+            try(BufferedReader reader = new BufferedReader(new FileReader(ACCOUNTS_AND_PASSWORDS))) {
                 String line = reader.readLine();
                 while(line != null){
                     String[] info = line.split(",");
@@ -180,7 +179,7 @@ public class SettingsController implements Initializable {
                 throw new RuntimeException(e);
             }
         }
-        try(FileWriter writer = new FileWriter("Data/DataFiles/accountsAndPasswords.txt", false)) {
+        try(FileWriter writer = new FileWriter(ACCOUNTS_AND_PASSWORDS, false)) {
             writer.write(newAccounts.toString());
             writer.write(activeAccount.readAccountsAndPasswords().get(0)+"," +
                 activeAccount.readAccountsAndPasswords().get(1)+"," +
@@ -191,10 +190,10 @@ public class SettingsController implements Initializable {
     }
 
     @FXML
-    private void deleteUser() {
+    private void deleteUser(ActionEvent event) throws IOException {
         StringBuilder newAccounts = new StringBuilder();
         activeAccount.changePassword(changeNewPassword.getText());
-        try(BufferedReader reader = new BufferedReader(new FileReader("Data/DataFiles/accountsAndPasswords.txt"))) {
+        try(BufferedReader reader = new BufferedReader(new FileReader(ACCOUNTS_AND_PASSWORDS))) {
             String line = reader.readLine();
             while(line != null){
                 String[] info = line.split(",");
@@ -209,14 +208,18 @@ public class SettingsController implements Initializable {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        try(FileWriter writer = new FileWriter("Data/DataFiles/accountsAndPasswords.txt", false)) {
+        try(FileWriter writer = new FileWriter(ACCOUNTS_AND_PASSWORDS, false)) {
             String newAccount = newAccounts.toString();
             newAccount = newAccount.substring(0, newAccount.length() - 1);
             writer.write(newAccount);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        Platform.exit();
+        EconMeApplication m = new EconMeApplication();
+        m.reset();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+        m.start(new Stage());
     }
 
 

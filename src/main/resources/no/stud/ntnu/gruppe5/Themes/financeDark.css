@@ -288,5 +288,19 @@
     -fx-text-fill: #ffffff;
 }
 
+.table-view .scroll-bar:vertical {
+    -fx-opacity: 0;
+}
 
+.table-view .scroll-bar:horizontal {
+    -fx-opacity: 0;
+}
+
+.table-view .corner {
+    -fx-opacity: 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: #5e5e5e;
+}
 

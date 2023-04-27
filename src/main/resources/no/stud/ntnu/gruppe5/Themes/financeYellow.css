@@ -323,3 +323,19 @@
 .context-menu .menu-item:selected {
     -fx-background-color: #ffffff; /* Light Gray */
 }
+
+.table-view .scroll-bar:vertical {
+    -fx-opacity: 0;
+}
+
+.table-view .scroll-bar:horizontal {
+    -fx-opacity: 0;
+}
+
+.table-view .corner {
+    -fx-opacity: 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: #ffffff;
+}

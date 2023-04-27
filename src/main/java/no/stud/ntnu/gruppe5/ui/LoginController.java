@@ -1,16 +1,18 @@
 package no.stud.ntnu.gruppe5.ui;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
 import javafx.animation.TranslateTransition;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -21,16 +23,20 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import no.stud.ntnu.gruppe5.logic.Database;
 
 /**
  * Controller for the login page of the application.
  * Check if the login is correct and corresponds with the
- * accountsandpasswords database in resources
+ * "accountsandpasswords.txt" database.
  */
 public class LoginController implements Initializable {
 
-    private String accountsAndPasswords = "Data/DataFiles/accountsAndPasswords.txt";
+    private static final String ACCOUNTS_AND_PASSWORDS = "Data/DataFiles/accountsAndPasswords.txt";
+
+    private static final Logger logger = Logger.getLogger(LoginController.class.getName());
+
+    private static final String ERROR_MESSAGE = "An error has occurred";
+
     @FXML
     private ImageView econTitle;
     @FXML
@@ -56,7 +62,7 @@ public class LoginController implements Initializable {
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(econTitle);
         translate.setDuration(Duration.millis(3000));
-        translate.setCycleCount(TranslateTransition.INDEFINITE);
+        translate.setCycleCount(Animation.INDEFINITE);
         translate.setByY(-15);
         translate.setAutoReverse(true);
         translate.play();
@@ -91,14 +97,12 @@ public class LoginController implements Initializable {
 
     /**
      * Checks if the user given exists in the database.
-     *
-     * @throws IOException Exception
      */
     @FXML
-    private void checkLogin() throws IOException {
+    private void checkLogin(){
         EconMeApplication m = new EconMeApplication();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(accountsAndPasswords))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(ACCOUNTS_AND_PASSWORDS))) {
             String line = reader.readLine();
             boolean userExist = false;
 
@@ -138,10 +142,9 @@ public class LoginController implements Initializable {
     /**
      * Creates a new user by changing the scene to "createNewUser.fxml".
      *
-     * @param event Clickable button
      * @throws IOException Exception
      */
-    public void createNewUser(ActionEvent event) throws IOException {
+    public void createNewUser() throws IOException {
         EconMeApplication m = new EconMeApplication();
         m.changeScene("createNewUser.fxml");
     }
@@ -150,14 +153,12 @@ public class LoginController implements Initializable {
      * Sets a new user and checks if the entered username already exist in the database.
      * Gives the user feedback if the user already exists. Creates and stores new user
      * in database "accountsAndPasswords.txt" if successful
-     *
-     * @param actionEvent User clicks on "create user" button
      */
-    public void setNewUser(ActionEvent actionEvent) {
+    public void setNewUser() {
         EconMeApplication m = new EconMeApplication();
         if (!username.getText().isEmpty() && !name.getText().isEmpty()
                 && !password.getText().isEmpty()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(accountsAndPasswords))) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(ACCOUNTS_AND_PASSWORDS))) {
                 String line = reader.readLine();
                 boolean userExist = false;
 
@@ -169,8 +170,7 @@ public class LoginController implements Initializable {
                     line = reader.readLine();
                 }
                 if (!userExist) {
-                    try (FileWriter fileWriter = new FileWriter(
-                            "Data/DataFiles/accountsAndPasswords.txt", true)) {
+                    try (FileWriter fileWriter = new FileWriter(ACCOUNTS_AND_PASSWORDS, true)) {
                         // Jumps to next line
                         fileWriter.write("\n");
                         // Writes the object as a string using toDatabaseFormat()
