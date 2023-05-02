@@ -1068,6 +1068,8 @@ public class CommerceController implements Initializable {
             // Delete the item from the database
             database1.deleteActivity(selectedItem);
             upcomingActivityBox.setItems(FXCollections.observableArrayList(upcomingActivities));
+            calendar.getChildren().clear();
+            drawCalendar();
         });
         contextMenu.getItems().add(deleteMenuItem);
 
@@ -1212,6 +1214,9 @@ public class CommerceController implements Initializable {
                 Database database = new Database(UPCOMING_COMMERCE_ACTIVITIES);
                 database.writeActivityToFile(calendarActivity1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+                calendar.getChildren().clear();
+                drawCalendar();
+                populateActivityNotification();
             }
         });
 

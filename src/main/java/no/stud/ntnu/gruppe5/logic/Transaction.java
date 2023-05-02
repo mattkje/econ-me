@@ -85,9 +85,6 @@ public class Transaction {
      * @return amount as double
      */
     public double getAmount() {
-        if (!isIncome) {
-            this.amount = -this.amount;
-        }
         return this.amount;
     }
 

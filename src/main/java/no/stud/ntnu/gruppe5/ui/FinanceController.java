@@ -821,6 +821,9 @@ public class FinanceController implements Initializable {
             // Delete the item from the database
             database1.deleteActivity(selectedItem);
             upcomingActivityBox.setItems(FXCollections.observableArrayList(upcomingActivities));
+            calendar.getChildren().clear();
+            drawCalendar();
+            populateActivityNotification();
         });
         contextMenu.getItems().add(deleteMenuItem);
 
@@ -968,6 +971,9 @@ public class FinanceController implements Initializable {
                 Database database = new Database(UPCOMING_ACTIVITIES);
                 database.writeActivityToFile(calendarActivity1);
                 ((Stage) submitButton.getScene().getWindow()).close(); // Close the window
+                calendar.getChildren().clear();
+                drawCalendar();
+                populateActivityNotification();
             }
         });
 
